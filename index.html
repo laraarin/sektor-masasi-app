@@ -351,6 +351,75 @@
   .mf.up{color:var(--good)}
   .mf.down{color:var(--bad)}
   .mf.dim{color:var(--faint)}
+  /* ---- Pro grafik ---- */
+  .pc-card:not(.pro) .pc-only{display:none!important}
+  .pc-card.pro .legacy-only{display:none!important}
+  .modal-card.pc-card.pro{width:min(1500px,97vw);height:min(920px,94vh);display:flex;flex-direction:column;padding:14px 16px 10px}
+  .pc-card.pro .modal-head{margin-bottom:8px;align-items:center}
+  .pc-card .dim{color:var(--faint)}
+  .pc-card .up{color:var(--good)} .pc-card .down{color:var(--bad)}
+  .pc-fav{margin-left:8px;background:var(--surface);border:1px solid var(--line-cool);color:var(--muted);border-radius:6px;padding:3px 9px;font-size:12px;cursor:pointer;vertical-align:middle}
+  .pc-fav:hover{color:var(--text)}
+  .pc-fav.on{color:var(--accent);border-color:var(--accent);background:rgba(233,165,60,.08)}
+  .pc-fav.heart.on{color:#E0607E;border-color:#E0607E;background:rgba(224,96,126,.08)}
+  .pc-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:8px}
+  .pc-grp{display:flex;gap:4px;flex-wrap:wrap}
+  .pc-bar .rbtn{padding:3px 9px;font-size:11px;cursor:pointer}
+  .pc-sym{background:var(--surface);border:1px solid var(--line-cool);color:var(--text);border-radius:6px;padding:4px 8px;font-family:var(--mono);font-size:12px;width:120px;outline:none}
+  .pc-sym:focus{border-color:var(--accent-2)}
+  .pc-warn{font-family:var(--mono);font-size:11px;color:var(--accent)}
+  .pc-main{flex:1;min-height:0;display:grid;grid-template-columns:38px minmax(0,1fr) 300px;gap:8px}
+  .pc-tools{display:flex;flex-direction:column;gap:4px}
+  .pc-tool{width:36px;height:34px;border-radius:7px;border:1px solid var(--line-cool);background:var(--surface);color:var(--muted);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  .pc-tool:hover{color:var(--text);border-color:var(--accent-2)}
+  .pc-tool.on{color:var(--accent);border-color:var(--accent);background:rgba(233,165,60,.1)}
+  .pc-sep{height:1px;background:var(--line-cool);margin:4px 3px}
+  .pc-chartwrap{position:relative;min-width:0;min-height:0;border:1px solid var(--line-cool);border-radius:8px;background:rgba(0,0,0,.18);overflow:hidden}
+  :root[data-theme="light"] .pc-chartwrap{background:rgba(87,79,58,.04)}
+  #pcChart{position:absolute;inset:0}
+  #pcOverlay{position:absolute;top:0;left:0;pointer-events:none;z-index:3}
+  .pc-legend{position:absolute;top:6px;left:8px;z-index:4;font-family:var(--mono);font-size:11px;color:var(--muted);pointer-events:none;line-height:1.55}
+  .pc-legend b{color:var(--text);font-weight:600}
+  .pc-hint{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);z-index:4;background:var(--surface-2);border:1px solid var(--accent);color:var(--text);font-size:12px;padding:5px 12px;border-radius:7px;pointer-events:none;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+  .pc-hint[hidden],.pc-edit[hidden]{display:none}
+  .pc-edit{position:absolute;top:44px;right:70px;z-index:5;width:240px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px;box-shadow:0 12px 30px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:7px;font-size:12px}
+  .pc-edit-h{display:flex;align-items:center;gap:8px}.pc-edit-h .pc-x{margin-left:auto}
+  .pc-edit input:not([type=checkbox]),.pc-edit textarea{width:100%;background:var(--surface);border:1px solid var(--line-cool);color:var(--text);border-radius:6px;padding:5px 7px;font-size:12px;font-family:inherit;outline:none;resize:vertical}
+  .pc-edit input:focus,.pc-edit textarea:focus{border-color:var(--accent-2)}
+  .pc-edit label{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:6px;color:var(--muted)}
+  .pc-edit label.pc-chk{display:flex;gap:6px}
+  .pc-sws{display:flex;gap:6px}
+  .pc-sw{width:20px;height:20px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+  .pc-sw.on{border-color:var(--text)}
+  .pc-edit-f{display:flex;align-items:center;justify-content:space-between;font-size:11px}
+  .pc-edit-f .btn{padding:3px 8px;font-size:12px}
+  .pc-side{display:flex;flex-direction:column;min-height:0;border:1px solid var(--line-cool);border-radius:8px;background:var(--surface);overflow:hidden}
+  .pc-tabs{display:flex;border-bottom:1px solid var(--line-cool)}
+  .pc-tab{flex:1;background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);padding:8px 2px;font-size:12px;cursor:pointer;white-space:nowrap}
+  .pc-tab:hover{color:var(--text)}
+  .pc-tab.on{color:var(--accent);border-bottom-color:var(--accent)}
+  .pc-tab .fc{font-family:var(--mono);font-size:10px;opacity:.75}
+  .pc-sbody{flex:1;overflow:auto;padding:4px 8px 8px}
+  .pc-news{padding:9px 2px;border-bottom:1px solid var(--line-cool);font-size:12.5px;line-height:1.38}
+  .pc-news a{color:var(--text);text-decoration:none}.pc-news a:hover{color:var(--accent-2)}
+  .pc-meta{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:3px}
+  .pc-go{cursor:pointer;text-decoration:underline dotted}.pc-go:hover{color:var(--accent-2)}
+  .pc-nrow{display:flex;gap:8px;align-items:flex-start;padding:7px 5px;border-bottom:1px solid var(--line-cool);cursor:pointer;border-radius:6px}
+  .pc-nrow:hover,.pc-nrow.on{background:var(--surface-2)}
+  .pc-nic{font-family:var(--mono);font-weight:700;width:14px;text-align:center;flex:none}
+  .pc-nmain{flex:1;min-width:0;font-size:12.5px;word-break:break-word;white-space:pre-wrap}
+  .pc-x{background:none;border:none;color:var(--faint);cursor:pointer;font-size:12px;padding:2px 4px}.pc-x:hover{color:var(--text)}
+  .pc-wh{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:12px 2px 4px}
+  .pc-wrow{display:grid;grid-template-columns:1fr auto 62px 26px;gap:6px;font-family:var(--mono);font-size:12px;padding:5px 5px;border-radius:6px;cursor:pointer;align-items:center}
+  .pc-wrow>span{text-align:right}.pc-wrow .pc-nc{color:var(--faint);font-size:10.5px}
+  .pc-wrow:hover,.pc-wrow.on{background:var(--surface-2)}
+  .pc-empty{color:var(--muted);font-size:12px;padding:18px 6px;text-align:center;line-height:1.5}
+  .pc-empty.sm{padding:6px;text-align:left;color:var(--faint)}
+  .pc-card.pro .modal-foot{margin-top:8px}
+  @media(max-width:900px){.pc-main{grid-template-columns:38px minmax(0,1fr);grid-template-rows:minmax(0,1fr) 220px}.pc-side{grid-column:1/-1}}
+  .iconbtn.fav{font-size:14px}
+  .iconbtn.fav.on{color:#E0607E}
+  .fchip.fav.on{border-color:#E0607E;color:#E0607E}
   .sugg{padding:11px 16px 16px;border-top:1px solid var(--line-cool)}
   .sugg .lbl{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
   .chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -785,12 +854,24 @@
 
 <div class="modal" id="chartModal" hidden>
   <div class="modal-bg" id="modalBg"></div>
-  <div class="modal-card">
+  <div class="modal-card pc-card" id="pcCard">
     <button class="modal-x" id="modalX" title="Kapat">✕</button>
     <div class="modal-head" id="modalHead"></div>
-    <div class="modal-range" id="modalRange"></div>
-    <div class="modal-range" id="modalView"></div>
-    <canvas id="chartCanvas" width="520" height="300"></canvas>
+    <div class="pc-bar pc-only" id="pcBar"></div>
+    <div class="pc-main pc-only">
+      <div class="pc-tools" id="pcTools"></div>
+      <div class="pc-chartwrap" id="pcWrap">
+        <div id="pcChart"></div>
+        <canvas id="pcOverlay"></canvas>
+        <div class="pc-legend" id="pcLegend"></div>
+        <div class="pc-hint" id="pcHint" hidden></div>
+        <div class="pc-edit" id="pcEdit" hidden></div>
+      </div>
+      <div class="pc-side" id="pcSide"></div>
+    </div>
+    <div class="modal-range legacy-only" id="modalRange"></div>
+    <div class="modal-range legacy-only" id="modalView"></div>
+    <canvas id="chartCanvas" class="legacy-only" width="520" height="300"></canvas>
     <div class="modal-foot" id="modalFoot"></div>
   </div>
 </div>
@@ -1236,7 +1317,7 @@ const SEED=[
 ];
 
 let state=loadLocal();
-let ui={openForm:null, sectorFilter:new Set(), starView:null}; // starView: ortak takip listesi görünümü açık mı
+let ui={openForm:null, sectorFilter:new Set(), starView:null, favView:null}; // favView: bireysel ♥ takip görünümü // starView: ortak takip listesi görünümü açık mı
 let fileHandle=null, pendingHandle=null, lastMod=0, writeTimer=null, pollTimer=null;
 let priceHandle=null, pendingPriceHandle=null, priceData=null, priceLastMod=0, pricePoll=null;
 
@@ -1268,7 +1349,7 @@ async function writeNow(){
   try{const f=await fileHandle.getFile();lastMod=f.lastModified;}catch(e){}
 }
 /* ================= GitHub canlı senkron ================= */
-const GH={user:"laraarin",repo:"sektor-masasi",branch:"main",dataFile:"sektor-masasi-veri.json",priceFile:"piyasa-verileri.json",newsFile:"haberler.json",regimeFile:"rejim.json",regimeChartFile:"rejim_spx.png",fonFile:"fon_portfoy.json",taramaFile:"sektor-tarama.json",akisFile:"sektor_akis.json",raporFiles:{BV1:"bv1-rapor.json",BVD:"bvd-rapor.json"},trHisseFile:"tr-hisse-verileri.json",shortFile:"short-interest.json",optionFile:"option-screening.json",sepetFile:"rotasyon-sepet.json"};
+const GH={user:"laraarin",repo:"sektor-masasi",branch:"main",dataFile:"sektor-masasi-veri.json",priceFile:"piyasa-verileri.json",newsFile:"haberler.json",regimeFile:"rejim.json",regimeChartFile:"rejim_spx.png",fonFile:"fon_portfoy.json",taramaFile:"sektor-tarama.json",akisFile:"sektor_akis.json",raporFiles:{BV1:"bv1-rapor.json",BVD:"bvd-rapor.json"},trHisseFile:"tr-hisse-verileri.json",shortFile:"short-interest.json",optionFile:"option-screening.json",sepetFile:"rotasyon-sepet.json",notesFile:"grafik-notlari.json"};
 let ghToken=localStorage.getItem("sm-gh-token")||"";
 let dataSha=null, priceCommit=null, newsCommit=null, ghWriteTimer=null, ghPollTimer=null, ghBusy=false;
 let baseState=null, pendingWrite=false, updating=false, updTimer=null;  // merge + güncelle butonu
@@ -1474,6 +1555,8 @@ function startGitPoll(){
       if(spc&&spc!==sepetCommit){await ghLoadSepet();if(!document.getElementById("fonModal").hidden)renderFon();flash("Rotasyon sepeti güncellendi");}
       const thc=await ghLatestCommit(GH.trHisseFile);
       if(thc&&thc!==trHisseCommit){await ghLoadTRHisse();}
+      const ntc=await ghLatestCommit(GH.notesFile);
+      if(ntc&&ntc!==notesCommit&&!notesPending&&!pc.drag){await ghLoadNotes();}
     }catch(e){}finally{ghBusy=false;}
   },25000);
 }
@@ -1505,7 +1588,7 @@ function setToken(){
   if(ghToken)localStorage.setItem("sm-gh-token",ghToken);else localStorage.removeItem("sm-gh-token");
   if(!ghToken){renderSrcBar();return;}
   flash("Bağlanılıyor…");
-  (async()=>{try{await ghLoadData();await ghLoadPrice();await ghLoadNews();await ghLoadRegime();await ghLoadRegimeChart();await ghLoadFon();await ghLoadTarama();await ghLoadAkis();await ghLoadTRRapor();await ghLoadTRHisse();await ghLoadShort();await ghLoadOption();await ghLoadSepet();startGitPoll();render(true);flash("GitHub'a bağlandı");}catch(e){flash("Hata: "+e.message);renderSrcBar();}})();
+  (async()=>{try{await ghLoadData();await ghLoadPrice();await ghLoadNews();await ghLoadRegime();await ghLoadRegimeChart();await ghLoadFon();await ghLoadTarama();await ghLoadAkis();await ghLoadTRRapor();await ghLoadTRHisse();await ghLoadShort();await ghLoadOption();await ghLoadSepet();await ghLoadNotes();startGitPoll();render(true);flash("GitHub'a bağlandı");}catch(e){flash("Hata: "+e.message);renderSrcBar();}})();
 }
 function startPolling(){
   if(pollTimer)clearInterval(pollTimer);
@@ -1744,13 +1827,24 @@ function drawSparklines(){
     else drawSeries(cv,h.c.slice(-126),{lw:1.3,pad:2});
   });
 }
+// Grafik aç: önce pro grafik (Lightweight Charts + OHLC); kütüphane yüklenemezse eski canvas grafiğine düşer.
 function openChart(ticker){
-  if(!histOf(ticker)){flash("Grafik verisi yok — fiyat-guncelle.bat çalıştır");return;}
-  chartState.ticker=ticker.toUpperCase();
-  document.getElementById("chartModal").hidden=false;
-  renderChart();
+  const t=(ticker||"").toUpperCase();if(!t)return;
+  chartState.ticker=t;
+  pcEnsureLib().then(ok=>{
+    if(chartState.ticker!==t)return;
+    if(ok){pcOpen(t);return;}
+    if(!histOf(t)){flash("Grafik verisi yok — fiyat-guncelle.bat çalıştır");chartState.ticker=null;return;}
+    document.getElementById("pcCard").classList.remove("pro");
+    document.getElementById("chartModal").hidden=false;
+    legacyRenderChart();
+  });
 }
-function closeChart(){document.getElementById("chartModal").hidden=true;chartState.ticker=null;}
+function closeChart(){
+  document.getElementById("chartModal").hidden=true;chartState.ticker=null;
+  if(pc.active){pc.active=false;cancelAnimationFrame(pc.raf);pc.drag=null;pc.pending=null;pc.measure=null;pc.sel=null;pcRenderEdit();}
+}
+function renderChart(){if(pc.active){pcRetheme();return;}if(chartState.ticker&&histOf(chartState.ticker))legacyRenderChart();}
 // Fiyat (sol eksen) + short interest (sağ eksen) — view: both | price | short
 function drawPriceShort(cv,closes,dates,sser,view){
   const ctx=cv.getContext("2d");const W=cv.width,H=cv.height;
@@ -1809,7 +1903,7 @@ function drawPriceShort(cv,closes,dates,sser,view){
   idxs.forEach((idx,j)=>{const d=dates[idx]||"";const lbl=d.slice(8,10)+"."+d.slice(5,7);ctx.textAlign=al[j];
     ctx.fillText(lbl,Math.min(Math.max(X(idx),padL),W-padR),H-6);});
 }
-function renderChart(){
+function legacyRenderChart(){
   const t=chartState.ticker;const q=priceData.quotes[t];const h=q.hist;
   let nm="";for(const s of state.sectors){const c=s.companies.find(c=>c.ticker.toUpperCase()===t);if(c){nm=c.name||"";break;}}
   const rn=(RANGES.find(r=>r[0]===chartState.range)||RANGES[2])[1];
@@ -1851,6 +1945,631 @@ function renderChart(){
   document.getElementById("modalFoot").innerHTML=`<span class="mf ${cc}">${chartState.range} getirisi <b>${ret>0?'+':''}${ret.toFixed(1)}%</b></span>
     <span class="mf">En düşük <b>${ccySym(q)}${mn.toFixed(2)}</b></span><span class="mf">En yüksek <b>${ccySym(q)}${mx.toFixed(2)}</b></span>
     <span class="mf dim">${esc(dates[0])} → ${esc(dates[dates.length-1])}</span>${shortLegend}${regimeLegend}`;
+}
+
+/* =====================================================================
+   PRO GRAFİK — TradingView Lightweight Charts (Apache-2.0) + çizim katmanı
+   Veri: sektor-masasi/ohlc/<TICKER>.json (ohlc-uret.py, 2y günlük OHLC+hacim);
+         yoksa piyasa-verileri.json kapanışlarına (yalnız çizgi) düşer.
+   Çizimler/notlar: grafik-notlari.json (ekipçe ortak, 3-yönlü birleştirme);
+         token yoksa yalnız localStorage. Bireysel takip: localStorage "sm-my-favs".
+   Tarih ankrajları "YYYY-MM-DD"; grafikte mantıksal bar indeksine çevrilir
+   (gelecek tarihler iş günü sayılarak dışa taşar → trend uzatmaları çalışır).
+   ===================================================================== */
+const LWC_URLS=["https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js",
+  "https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"];
+let lwcPromise=null;
+function pcEnsureLib(){
+  if(window.LightweightCharts)return Promise.resolve(true);
+  if(lwcPromise)return lwcPromise;
+  lwcPromise=new Promise(res=>{let i=0;const next=()=>{
+    if(i>=LWC_URLS.length){res(false);return;}
+    const s=document.createElement("script");s.src=LWC_URLS[i++];
+    s.onload=()=>res(!!window.LightweightCharts);s.onerror=()=>{s.remove();next();};
+    document.head.appendChild(s);};next();});
+  return lwcPromise;
+}
+const PC_RANGES=[["1A",21],["3A",63],["6A",126],["YB",-1],["1Y",252],["2Y",0]];
+const PC_COLS=["#7FB069","#D2654E","#E9A53C","#6FA2CE","#B072D6","#9AA3AE"];
+const PC_FIB=[0,0.236,0.382,0.5,0.618,0.786,1];
+const PC_TOOLS=[["cursor","↖","İmleç — çizimi seç / sürükle (Esc)"],["hline","─","Yatay seviye: destek / direnç (Alt+H)"],["zone","▭","Destek/direnç bölgesi (Alt+B)"],
+  ["trend","╱","Trend çizgisi (Alt+T)"],["fib","ƒ","Fibonacci düzeltmesi (Alt+F)"],["note","✎","Tarihe not bırak (Alt+N)"],["measure","⇕","Ölç: fark / % / bar (Alt+M)"]];
+const PC_HINT={hline:"Seviyeyi koymak için grafiğe tıkla — fiyatın altındaysa Destek, üstündeyse Direnç olur",
+  zone:"Bölgenin bir köşesine, sonra karşı köşesine tıkla",trend:"Başlangıç noktasına, sonra bitiş noktasına tıkla",
+  fib:"Önce 1 noktasına (dip/tepe), sonra 0 noktasına tıkla",note:"Not bırakmak istediğin muma tıkla (🧲 açıksa mumun fiyatına yapışır)",measure:"Ölçmek için iki noktaya tıkla"};
+const PC_NAME={hline:"Yatay seviye",zone:"Bölge",trend:"Trend çizgisi",fib:"Fibonacci",note:"Not"};
+const PC_IC={hline:"─",zone:"▭",trend:"╱",fib:"ƒ",note:"✎"};
+let pcOpt=Object.assign({type:"candle",ma20:true,ma50:true,ma200:false,vol:true,log:false,regime:false,short:false,news:true,magnet:true,hide:false,range:"6A",side:"news"},
+  (()=>{try{return JSON.parse(localStorage.getItem("sm-pc-opt")||"{}")||{};}catch(e){return {};}})());
+function pcSaveOpt(){try{localStorage.setItem("sm-pc-opt",JSON.stringify(pcOpt));}catch(e){}}
+let pc={active:false,chart:null,main:null,vol:null,mas:{},short:null,t:null,data:null,idx:null,tool:"cursor",pending:null,hoverPt:null,
+  hover:null,sel:null,drag:null,press:null,measure:null,plines:[],sig:"",raf:0,ov:null,paneW:0,paneH:0,boxes:new Map(),bound:false};
+
+/* ---- bireysel takip (sadece bu tarayıcı) ---- */
+let myFavs=(()=>{try{const a=JSON.parse(localStorage.getItem("sm-my-favs")||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}})();
+function isMyFav(t){return myFavs.includes((t||"").toUpperCase());}
+function toggleMyFav(t){t=(t||"").toUpperCase();const i=myFavs.indexOf(t);if(i>=0)myFavs.splice(i,1);else myFavs.push(t);
+  try{localStorage.setItem("sm-my-favs",JSON.stringify(myFavs));}catch(e){}render(true);flash(i>=0?"Takibimden çıkarıldı":"♥ Takibime eklendi");}
+
+/* ---- ortak çizim/not deposu (grafik-notlari.json) ---- */
+let notesData=null,notesBase=null,notesCommit=null,notesTimer=null,notesPending=false,notesWarned=false;
+function notesInit(){if(!notesData){try{notesData=JSON.parse(localStorage.getItem("sm-pc-notes")||"null");}catch(e){notesData=null;}if(!notesData||!notesData.items)notesData={items:{}};}}
+function notesLocalSave(){try{localStorage.setItem("sm-pc-notes",JSON.stringify(notesData));}catch(e){}}
+function drawingsOf(t){notesInit();t=(t||"").toUpperCase();if(!notesData.items[t])notesData.items[t]=[];return notesData.items[t];}
+function notesCount(t){notesInit();return (notesData.items[(t||"").toUpperCase()]||[]).length;}
+function notesNorm(items){const o={};Object.keys(items||{}).sort().forEach(k=>{if(items[k]&&items[k].length)o[k]=items[k];});return JSON.stringify(o);}
+// 3-yönlü birleştirme (id bazlı): yerel ekleme/silme/düzenleme ile uzaktakiler kaybolmaz.
+function notesMerge(base,mine,remote){
+  const B=(base&&base.items)||{},M=(mine&&mine.items)||{},R=(remote&&remote.items)||{};const out={items:{}};
+  new Set([...Object.keys(M),...Object.keys(R)]).forEach(t=>{
+    const b=_byId(B[t]),m=_byId(M[t]),r=_byId(R[t]);const ids=[],seen=new Set();
+    (M[t]||[]).concat(R[t]||[]).forEach(x=>{if(x&&!seen.has(x.id)){seen.add(x.id);ids.push(x.id);}});
+    const arr=[];
+    ids.forEach(id=>{const inB=!!b[id],inM=!!m[id],inR=!!r[id];
+      if(inM&&inR)arr.push((inB&&JSON.stringify(m[id])===JSON.stringify(b[id]))?r[id]:m[id]);
+      else if(inM){if(!inB)arr.push(m[id]);}      // bende var, uzakta yok: yeni eklediysem tut, değilse uzakta silinmiş
+      else if(inR){if(!inB)arr.push(r[id]);}      // uzakta yeni eklenmiş → al; base'de vardıysa ben sildim
+    });
+    if(arr.length)out.items[t]=arr;});
+  return out;
+}
+async function ghFetchNotes(){
+  const r=await ghApi("/contents/"+GH.notesFile+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders(),cache:"no-store"});
+  if(r.status===404)return {data:null,sha:null};
+  if(!r.ok)throw new Error("notlar okunamadı ("+r.status+")");
+  const j=await r.json();const txt=b64decUtf8(j.content);
+  return {data:txt.trim()?JSON.parse(txt):null,sha:j.sha};
+}
+async function ghLoadNotes(){
+  notesInit();
+  try{
+    const g=await ghFetchNotes();const remote=(g.data&&g.data.items)?g.data:{items:{}};
+    const merged=notesMerge(notesBase,notesData,remote);
+    const dirty=notesNorm(merged.items)!==notesNorm(remote.items);
+    notesData=merged;notesBase=clone(remote);notesLocalSave();
+    notesCommit=await ghLatestCommit(GH.notesFile);
+    if(dirty)notesChanged(true);
+    if(pc.active)pcAfterNotesSync();
+  }catch(e){}
+}
+function notesChanged(quiet){
+  notesInit();notesLocalSave();
+  if(!ghReady()){if(!notesWarned&&!quiet){notesWarned=true;flash("GitHub'a bağlı değil — notlar yalnızca bu tarayıcıda saklanıyor");}return;}
+  notesPending=true;clearTimeout(notesTimer);notesTimer=setTimeout(ghSaveNotes,1200);
+}
+async function ghSaveNotes(){
+  if(pc.drag){notesTimer=setTimeout(ghSaveNotes,800);return;}
+  try{
+    for(let attempt=0;attempt<3;attempt++){
+      const g=await ghFetchNotes();
+      if(g.data&&g.data.items)notesData=notesMerge(notesBase,notesData,g.data);
+      const payload={updated:new Date().toISOString(),items:JSON.parse(notesNorm(notesData.items))};
+      const sent=JSON.stringify(payload,null,1);
+      const body={message:"grafik notları",content:b64encUtf8(sent),branch:GH.branch};if(g.sha)body.sha=g.sha;
+      const r=await ghApi("/contents/"+GH.notesFile,{method:"PUT",headers:ghHeaders(),body:JSON.stringify(body)});
+      if(r.ok){notesBase=JSON.parse(sent);notesLocalSave();notesCommit=await ghLatestCommit(GH.notesFile);if(pc.active)pcAfterNotesSync();return;}
+      if(r.status!==409&&r.status!==422){flash("Notlar GitHub'a yazılamadı ("+r.status+")");return;}
+    }
+    flash("Notlar kaydedilemedi (çakışma) — tekrar denenecek");notesTimer=setTimeout(ghSaveNotes,5000);
+  }catch(e){flash("Not kaydetme hatası: "+e.message);}
+  finally{notesPending=false;}
+}
+function pcAfterNotesSync(){if(pc.sel&&!drawingsOf(pc.t).some(o=>o.id===pc.sel)){pc.sel=null;pcRenderEdit();}pcSyncPriceLines();pcRenderSide();pcDraw();}
+
+/* ---- veri ---- */
+const pcOhlcCache={};
+function ohlcFileOf(t){return "ohlc/"+(((t||"").toUpperCase().replace(/[^A-Z0-9]+/g,"_").replace(/^_+|_+$/g,""))||"X")+".json";}
+async function pcLoadOhlc(t){
+  const c=pcOhlcCache[t];if(c&&Date.now()-c._at<10*60e3)return c;
+  let d=null;
+  if(ghReady()){try{
+    const r=await ghApi("/contents/"+ohlcFileOf(t)+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders({Accept:"application/vnd.github.raw"}),cache:"no-store"});
+    if(r.ok){const j=await r.json();if(j&&j.d&&j.d.length>1)d={d:j.d,o:j.o,h:j.h,l:j.l,c:j.c,v:j.v||[],ohlc:true,updated:j.updated||""};}
+  }catch(e){}}
+  if(!d){const h=histOf(t);if(h)d={d:h.d.slice(),o:h.c.slice(),h:h.c.slice(),l:h.c.slice(),c:h.c.slice(),v:[],ohlc:false,updated:""};}
+  if(d){d._at=Date.now();pcOhlcCache[t]=d;}
+  return d;
+}
+function pcAddBiz(ds,n){const d=new Date(ds+"T00:00:00Z");let k=Math.abs(n);const s=n<0?-1:1;while(k>0){d.setUTCDate(d.getUTCDate()+s);const w=d.getUTCDay();if(w!==0&&w!==6)k--;}return d.toISOString().slice(0,10);}
+function pcBizDiff(a,b){const d=new Date(a+"T00:00:00Z"),e=new Date(b+"T00:00:00Z");let n=0;while(d<e&&n<5000){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w!==0&&w!==6)n++;}return n;}
+function pcLowerBound(d){const D=pc.data.d;let lo=0,hi=D.length-1;while(lo<hi){const m=(lo+hi)>>1;if(D[m]<d)lo=m+1;else hi=m;}return lo;}
+function pcD2L(d){const D=pc.data.d,n=D.length;const k=pc.idx.get(d);if(k!=null)return k;
+  if(d>D[n-1])return n-1+pcBizDiff(D[n-1],d);if(d<D[0])return -pcBizDiff(d,D[0]);return pcLowerBound(d);}
+function pcL2D(l){const D=pc.data.d,n=D.length;const i=Math.round(l);if(i>=0&&i<n)return D[i];return i>=n?pcAddBiz(D[n-1],i-(n-1)):pcAddBiz(D[0],i);}
+function pcBarAtOrAfter(d){const D=pc.data.d;return d>D[D.length-1]?D.length-1:pcLowerBound(d);}
+function pcFmt(v){if(v==null||!isFinite(v))return "—";const a=Math.abs(v);return (+v).toFixed(a>=10?2:(a>=1?3:5));}
+function pcDateTR(d){return d?d.slice(8,10)+"."+d.slice(5,7)+"."+d.slice(0,4):"";}
+function pcVol(v){return v>=1e9?(v/1e9).toFixed(2)+"B":v>=1e6?(v/1e6).toFixed(2)+"M":v>=1e3?(v/1e3).toFixed(1)+"K":String(v);}
+function pcA(c,a){c=(c||"").trim();if(/^#[0-9a-f]{6}$/i.test(c))return hexA(c,a);if(/^#[0-9a-f]{3}$/i.test(c))return hexA("#"+c[1]+c[1]+c[2]+c[2]+c[3]+c[3],a);return c;}
+function pcId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function pcColors(){const cs=getComputedStyle(document.documentElement);const g=(n,f)=>(cs.getPropertyValue(n)||"").trim()||f;
+  return {text:g("--text","#E8E2D5"),muted:g("--muted","#8B93A0"),faint:g("--faint","#5A626E"),good:g("--good",C_GOOD),bad:g("--bad",C_BAD),
+    bg:g("--surface-2","#1B232E"),acc:g("--accent","#E9A53C"),acc2:g("--accent-2","#6FA2CE"),grid:gridCol(false),border:gridCol(true)};}
+function pcPriceFormat(){const c=pc.data.c[pc.data.c.length-1];const p=c>=10?2:(c>=1?3:5);return {type:"price",precision:p,minMove:Math.pow(10,-p)};}
+function pcNewsOf(t){if(!newsData||!newsData.news)return [];return newsData.news[t]||newsData.news[(t||"").toUpperCase()]||[];}
+function pcSymbols(){const s=new Set();allCompanies().forEach(c=>{if(c.ticker)s.add(c.ticker.toUpperCase());});
+  if(priceData&&priceData.quotes)Object.keys(priceData.quotes).forEach(k=>{if(histOf(k))s.add(k);});return [...s].sort();}
+function pcSMA(D,n){const out=[];let s=0;for(let i=0;i<D.c.length;i++){s+=D.c[i];if(i>=n)s-=D.c[i-n];if(i>=n-1)out.push({time:D.d[i],value:s/n});}return out;}
+
+/* ---- grafik kurulumu ---- */
+async function pcOpen(t){
+  const card=document.getElementById("pcCard"),modal=document.getElementById("chartModal");
+  const first=!pc.active;
+  card.classList.add("pro");modal.hidden=false;pc.active=true;
+  if(first||pc.t!==t)document.getElementById("pcLegend").innerHTML=`<span class="dim">${esc(t)} yükleniyor…</span>`;
+  const data=await pcLoadOhlc(t);
+  if(chartState.ticker!==t)return;
+  if(!data){flash(t+" için grafik verisi yok");if(pc.data&&!first){chartState.ticker=pc.t;pcLegend(null);}else closeChart();return;}
+  pc.t=t;pc.data=data;pc.idx=new Map(data.d.map((d,i)=>[d,i]));
+  pc.sel=null;pc.pending=null;pc.measure=null;pc.hover=null;pc.tool="cursor";pc.sig="";
+  if(!pc.chart)pcBuild();
+  if(!pc.bound)pcBindDom();
+  pcSetSeries(false);pcApplyRange(pcOpt.range);pcRenderChrome();pcRenderEdit();pcHint();pcLegend(null);
+  cancelAnimationFrame(pc.raf);pcLoop();
+}
+function pcBuild(){
+  const L=LightweightCharts,C=pcColors();
+  pc.chart=L.createChart(document.getElementById("pcChart"),{autoSize:true,
+    layout:{background:{type:"solid",color:"rgba(0,0,0,0)"},textColor:C.muted,fontFamily:"ui-monospace,Consolas,monospace",fontSize:11},
+    grid:{vertLines:{color:C.grid},horzLines:{color:C.grid}},
+    crosshair:{mode:L.CrosshairMode.Normal},
+    rightPriceScale:{borderColor:C.border,mode:pcOpt.log?1:0},
+    leftPriceScale:{visible:false,borderColor:C.border},
+    timeScale:{borderColor:C.border,rightOffset:10,barSpacing:7,minBarSpacing:0.4},
+    localization:{locale:"tr-TR",dateFormat:"dd.MM.yyyy"}});
+  pc.chart.subscribeCrosshairMove(pcOnMove);
+  // Not: subscribeClick kullanılmıyor — LWC 500 ms içindeki 2. tıklamayı çift-tık sayıp yutuyor
+  // (iki noktalı çizimlerde 2. nokta kaybolur). Tıklamayı pcDown/pcPtrUp ile kendimiz algılıyoruz.
+}
+function pcSetSeries(keepRange){
+  const ch=pc.chart,C=pcColors(),D=pc.data;
+  const vr=keepRange?ch.timeScale().getVisibleLogicalRange():null;
+  [pc.main,pc.vol,pc.short,...Object.values(pc.mas)].forEach(s=>{if(s)try{ch.removeSeries(s);}catch(e){}});
+  pc.mas={};pc.vol=null;pc.short=null;pc.plines=[];
+  const pf=pcPriceFormat(),type=D.ohlc?pcOpt.type:"line";
+  const bars=D.d.map((d,i)=>({time:d,open:D.o[i],high:D.h[i],low:D.l[i],close:D.c[i]}));
+  if(type==="candle"){pc.main=ch.addCandlestickSeries({upColor:C.good,downColor:C.bad,borderUpColor:C.good,borderDownColor:C.bad,wickUpColor:C.good,wickDownColor:C.bad,priceFormat:pf});pc.main.setData(bars);}
+  else if(type==="bar"){pc.main=ch.addBarSeries({upColor:C.good,downColor:C.bad,thinBars:false,priceFormat:pf});pc.main.setData(bars);}
+  else{pc.main=ch.addAreaSeries({lineColor:C.acc2,topColor:pcA(C.acc2,.22),bottomColor:pcA(C.acc2,0),lineWidth:2,priceFormat:pf});pc.main.setData(D.d.map((d,i)=>({time:d,value:D.c[i]})));}
+  const hasVol=pcOpt.vol&&D.v&&D.v.some(v=>v>0);
+  pc.main.priceScale().applyOptions({scaleMargins:{top:0.08,bottom:hasVol?0.22:0.06}});
+  if(hasVol){
+    pc.vol=ch.addHistogramSeries({priceFormat:{type:"volume"},priceScaleId:"vol",lastValueVisible:false,priceLineVisible:false});
+    ch.priceScale("vol").applyOptions({scaleMargins:{top:0.82,bottom:0}});
+    pc.vol.setData(D.d.map((d,i)=>({time:d,value:D.v[i]||0,color:pcA(D.c[i]>=D.o[i]?C.good:C.bad,.35)})));
+  }
+  [[20,"ma20","#E9A53C"],[50,"ma50","#6FA2CE"],[200,"ma200","#B072D6"]].forEach(([n,k,col])=>{
+    if(!pcOpt[k]||D.c.length<n)return;
+    const s=ch.addLineSeries({color:col,lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,priceFormat:pf});
+    s.setData(pcSMA(D,n));pc.mas[k]=s;});
+  const ss=shortSeriesOf(pc.t);
+  if(pcOpt.short&&ss){
+    const pts=[],seen=new Set();
+    ss.pts.forEach(p=>{const i=dateToIndex(D.d,p.d);if(i==null)return;const d=D.d[i];if(seen.has(d))return;seen.add(d);pts.push({time:d,value:p.v});});
+    pts.sort((a,b)=>a.time<b.time?-1:1);
+    if(pts.length){pc.short=ch.addLineSeries({color:C_SHORT,lineWidth:2,lineStyle:2,priceScaleId:"left",priceLineVisible:false,title:"Short",
+      priceFormat:{type:"custom",formatter:v=>ss.fmt(v),minMove:0.01}});pc.short.setData(pts);}
+  }
+  ch.applyOptions({leftPriceScale:{visible:!!pc.short,borderColor:C.border}});
+  pcSetMarkers();pcSyncPriceLines();
+  if(vr)ch.timeScale().setVisibleLogicalRange(vr);
+  pc.sig="";
+}
+function pcSetMarkers(){
+  if(!pc.main)return;const D=pc.data,mk=[];
+  if(pcOpt.news){const by={};
+    pcNewsOf(pc.t).forEach(n=>{const d=(n.time||"").slice(0,10);if(!/^\d{4}-\d\d-\d\d$/.test(d)||d<D.d[0])return;const k=D.d[pcBarAtOrAfter(d)];by[k]=(by[k]||0)+1;});
+    Object.keys(by).sort().forEach(d=>mk.push({time:d,position:"aboveBar",color:"#6FA2CE",shape:"circle",text:by[d]>1?"H"+by[d]:"H"}));}
+  pc.main.setMarkers(mk);
+}
+// Yatay seviye / bölge kenarları için fiyat ekseninde etiket (çizginin kendisi katmanda çizilir)
+function pcSyncPriceLines(){
+  if(!pc.main)return;
+  pc.plines.forEach(pl=>{try{pc.main.removePriceLine(pl);}catch(e){}});pc.plines=[];
+  if(pcOpt.hide)return;
+  const add=(p,col)=>{if(isFinite(p))pc.plines.push(pc.main.createPriceLine({price:p,color:col,lineVisible:false,axisLabelVisible:true,title:""}));};
+  drawingsOf(pc.t).forEach(o=>{if(o.type==="hline")add(o.p,o.col);else if(o.type==="zone"){add(o.p1,o.col);add(o.p2,o.col);}});
+}
+function pcApplyRange(r){
+  pcOpt.range=r;pcSaveOpt();const D=pc.data.d,n=D.length;let bars;
+  if(r==="YB")bars=n-pcBarAtOrAfter(D[n-1].slice(0,4)+"-01-01");
+  else{const f=PC_RANGES.find(x=>x[0]===r);bars=(f&&f[1]>0)?f[1]:n;}
+  bars=Math.min(Math.max(bars,10),n);
+  pc.chart.timeScale().setVisibleLogicalRange({from:n-bars-0.5,to:n-1+8});
+  pc.chart.priceScale("right").applyOptions({autoScale:true});
+}
+function pcRetheme(){
+  if(!pc.chart)return;const C=pcColors();
+  pc.chart.applyOptions({layout:{textColor:C.muted},grid:{vertLines:{color:C.grid},horzLines:{color:C.grid}},
+    rightPriceScale:{borderColor:C.border},leftPriceScale:{borderColor:C.border},timeScale:{borderColor:C.border}});
+  pcSetSeries(true);pcRenderChrome();pcDraw();
+}
+
+/* ---- arayüz ---- */
+function pcRenderChrome(){pcRenderHead();pcRenderBar();pcRenderTools();pcRenderSide();pcRenderFoot();}
+function pcRenderHead(){
+  const t=pc.t,q=quoteOf(t);let nm="";
+  for(const s of state.sectors){const c=s.companies.find(c=>(c.ticker||"").toUpperCase()===t);if(c){nm=c.name||"";break;}}
+  const chg=q?q.changePct:null,st=isStarred(t),fv=isMyFav(t);
+  document.getElementById("modalHead").innerHTML=`<div class="mh-t"><b>${esc(t)}</b> <span class="mh-n">${esc(nm)}</span>
+      <button class="pc-fav ${st?'on':''}" id="pcStar" title="${st?'Ortak takipten çıkar':'Ekibin ortak takip listesine ekle'}">${st?'★':'☆'} Ortak</button>
+      <button class="pc-fav heart ${fv?'on':''}" id="pcHeart" title="${fv?'Takibimden çıkar':'Bireysel takibime ekle (yalnız sen görürsün)'}">${fv?'♥':'♡'} Takibim</button></div>
+    ${(q&&q.price!=null)?`<div class="mh-px">${ccySym(q)}${Number(q.price).toFixed(2)} <span class="chg ${chg>0?'up':(chg<0?'down':'')}">${chg>0?'+':''}${chg!=null?chg.toFixed(2):'0.00'}%</span></div>`:""}`;
+  document.getElementById("pcStar").onclick=()=>{toggleStar(t);pcRenderHead();if(pcOpt.side==="watch")pcRenderSide();};
+  document.getElementById("pcHeart").onclick=()=>{toggleMyFav(t);pcRenderHead();if(pcOpt.side==="watch")pcRenderSide();};
+}
+function pcRenderBar(){
+  const D=pc.data,el=document.getElementById("pcBar");
+  const b=(k,lbl,on,tt)=>`<button class="rbtn ${on?'on':''}" data-pc="${k}"${tt?` title="${esc(tt)}"`:""}>${lbl}</button>`;
+  const hasVol=D.v&&D.v.some(v=>v>0);
+  el.innerHTML=`<input class="pc-sym" id="pcSym" list="pcSymList" placeholder="🔍 Sembol" autocomplete="off"><datalist id="pcSymList">${pcSymbols().map(s=>`<option value="${esc(s)}">`).join("")}</datalist>
+    <span class="pc-grp">${PC_RANGES.map(r=>b("r:"+r[0],r[0],pcOpt.range===r[0],r[0]==="YB"?"Yılbaşından beri":"")).join("")}</span>
+    <span class="pc-grp">${D.ohlc?b("t:candle","Mum",pcOpt.type==="candle")+b("t:bar","Bar",pcOpt.type==="bar")+b("t:line","Çizgi",pcOpt.type==="line")
+      :`<span class="pc-warn" title="ohlc/ dosyası bulunamadı — yalnız kapanış serisi (ohlc-uret.py)">⚠ yalnız kapanış</span>`}</span>
+    <span class="pc-grp">${b("o:ma20","MA20",pcOpt.ma20)}${b("o:ma50","MA50",pcOpt.ma50)}${b("o:ma200","MA200",pcOpt.ma200)}${hasVol?b("o:vol","Hacim",pcOpt.vol):""}${shortSeriesOf(pc.t)?b("o:short","Short",pcOpt.short,"Short interest (sol eksen)"):""}${regimeData?b("o:regime","Rejim",pcOpt.regime,"Risk iştahı rejim bantları"):""}${b("o:news","Haber",pcOpt.news,"Haber işaretleri (H)")}${b("o:log","Log",pcOpt.log,"Logaritmik fiyat ekseni")}</span>`;
+  el.querySelectorAll("[data-pc]").forEach(x=>x.onclick=()=>{
+    const [k,v]=x.dataset.pc.split(":");
+    if(k==="r")pcApplyRange(v);
+    else if(k==="t"){pcOpt.type=v;pcSaveOpt();pcSetSeries(true);}
+    else{pcOpt[v]=!pcOpt[v];pcSaveOpt();
+      if(v==="log")pc.chart.priceScale("right").applyOptions({mode:pcOpt.log?1:0});
+      else if(v==="news")pcSetMarkers();
+      else if(v!=="regime")pcSetSeries(true);}
+    pcRenderBar();pc.sig="";});
+  const sym=document.getElementById("pcSym");
+  sym.onchange=()=>{const v=sym.value.trim().toUpperCase();sym.value="";if(v&&v!==pc.t)openChart(v);};
+}
+function pcRenderTools(){
+  const el=document.getElementById("pcTools");
+  el.innerHTML=PC_TOOLS.map(([k,ic,tt])=>`<button class="pc-tool ${pc.tool===k?'on':''}" data-tool="${k}" title="${esc(tt)}">${ic}</button>`).join("")+
+    `<span class="pc-sep"></span>
+    <button class="pc-tool ${pcOpt.magnet?'on':''}" data-x="magnet" title="Mıknatıs: tıklamayı mumun açılış/yüksek/düşük/kapanışına yapıştır (Shift ile geçici kapat)">🧲</button>
+    <button class="pc-tool ${pcOpt.hide?'on':''}" data-x="hide" title="Çizimleri gizle / göster">${pcOpt.hide?'◌':'◉'}</button>
+    <button class="pc-tool" data-x="clear" title="Bu hissedeki tüm çizimleri sil">🗑</button>`;
+  el.querySelectorAll("[data-tool]").forEach(x=>x.onclick=()=>pcSetTool(x.dataset.tool));
+  el.querySelectorAll("[data-x]").forEach(x=>x.onclick=()=>{const k=x.dataset.x;
+    if(k==="magnet"){pcOpt.magnet=!pcOpt.magnet;pcSaveOpt();}
+    else if(k==="hide"){pcOpt.hide=!pcOpt.hide;pcSaveOpt();pc.sel=null;pcRenderEdit();pcSyncPriceLines();}
+    else if(k==="clear"){const n=notesCount(pc.t);if(!n){flash("Silinecek çizim yok");return;}
+      if(!confirm(pc.t+" üzerindeki "+n+" çizim/not silinsin mi?"+(ghReady()?"\n(Ortak dosyadan silinir — ekipteki herkes için.)":"")))return;
+      notesData.items[pc.t]=[];pc.sel=null;pcRenderEdit();pcMutated();}
+    pcRenderTools();pcDraw();});
+}
+function pcSetTool(k){pc.tool=k;pc.pending=null;pc.hoverPt=null;if(k!=="measure")pc.measure=null;if(k!=="cursor"){pc.sel=null;pcRenderEdit();}pcRenderTools();pcHint();pcDraw();}
+function pcHint(){const el=document.getElementById("pcHint");const h=PC_HINT[pc.tool];
+  if(!h){el.hidden=true;return;}el.hidden=false;
+  el.textContent=(pc.pending?"Şimdi ikinci noktaya tıkla":h)+" · Esc iptal";}
+function pcAnchor(o){return o.type==="hline"?(o.ts||"").slice(0,10):(o.d||o.d1||"");}
+function pcDesc(o){
+  if(o.type==="hline")return (o.label||"Seviye")+" "+pcFmt(o.p);
+  if(o.type==="zone")return (o.label||"Bölge")+" "+pcFmt(Math.min(o.p1,o.p2))+" – "+pcFmt(Math.max(o.p1,o.p2));
+  if(o.type==="trend")return o.label||"Trend çizgisi";
+  if(o.type==="fib")return (o.label||"Fibonacci")+" "+pcFmt(o.p1)+" → "+pcFmt(o.p2);
+  return o.text||"(boş not)";
+}
+function pcSub(o){
+  const last=pc.data.c[pc.data.c.length-1];const dist=p=>{const x=(p/last-1)*100;return (x>=0?"+":"")+x.toFixed(1)+"% uzakta";};
+  if(o.type==="hline")return dist(o.p);
+  if(o.type==="zone"){const lo=Math.min(o.p1,o.p2),hi=Math.max(o.p1,o.p2);return (last>=lo&&last<=hi)?"fiyat bölgenin içinde":dist(last<lo?lo:hi);}
+  if(o.type==="note")return pcDateTR(o.d)+" · "+pcFmt(o.p);
+  return pcDateTR(o.d1)+" → "+pcDateTR(o.d2);
+}
+function pcRenderSide(){
+  const el=document.getElementById("pcSide");if(!el||!pc.t)return;
+  const arr=notesCount(pc.t)?drawingsOf(pc.t):[];const news=pcNewsOf(pc.t);
+  const tabs=[["news","📰 Haberler",news.length],["notes","✎ Notlar",arr.length],["watch","♥ Takip",0]];
+  let body="";
+  if(pcOpt.side==="news"){
+    const items=news.slice().sort((a,b)=>(b.time||"").localeCompare(a.time||""));
+    body=items.length?items.map(n=>`<div class="pc-news">${n.url?`<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>`:esc(n.title)}
+        <div class="pc-meta">${esc(n.publisher||"")}${n.publisher?" · ":""}<span class="pc-go" data-go="${esc((n.time||"").slice(0,10))}" title="Grafikte bu tarihe git">${esc(fmtNewsTime(n.time))}</span></div></div>`).join("")
+      :`<div class="pc-empty">Bu hisse için haber yok.<br><span class="dim">Haberler fiyat güncellemesiyle gelir (yalnız sektör kartındaki şirketler).</span></div>`;
+  }else if(pcOpt.side==="notes"){
+    body=arr.length?arr.slice().sort((a,b)=>pcAnchor(b).localeCompare(pcAnchor(a))).map(o=>`<div class="pc-nrow ${pc.sel===o.id?'on':''}" data-nid="${o.id}">
+        <span class="pc-nic" style="color:${esc(o.col||"")}">${PC_IC[o.type]||"•"}</span>
+        <div class="pc-nmain"><div>${esc(pcDesc(o))}</div><div class="pc-meta">${PC_NAME[o.type]||""} · ${esc(pcSub(o))}</div></div>
+        <button class="pc-x" data-ndel="${o.id}" title="Sil">🗑</button></div>`).join("")
+      :`<div class="pc-empty">Henüz çizim / not yok.<br><span class="dim">Soldaki araçlarla destek-direnç seviyesi, bölge, trend, Fibonacci çiz ya da ✎ ile bir tarihe not bırak.${ghReady()?" Notlar ekipçe ortaktır.":""}</span></div>`;
+  }else{
+    const row=t=>{const q=quoteOf(t),ch=q?q.changePct:null,nc=notesCount(t);
+      return `<div class="pc-wrow ${t===pc.t?'on':''}" data-wt="${esc(t)}"><b>${esc(t)}</b><span>${(q&&q.price!=null)?ccySym(q)+Number(q.price).toFixed(2):"—"}</span>
+        <span class="${ch>0?'up':(ch<0?'down':'')}">${ch!=null?(ch>0?"+":"")+ch.toFixed(2)+"%":""}</span><span class="pc-nc" title="${nc} çizim/not">${nc?"✎"+nc:""}</span></div>`;};
+    const shared=state.sharedStars||[];
+    body=`<div class="pc-wh">♥ Takibim <span class="dim">· yalnız sen</span></div>${myFavs.length?myFavs.map(row).join(""):`<div class="pc-empty sm">Başlıktaki ♡ Takibim ile ekle</div>`}
+      <div class="pc-wh">⭐ Ortak takip <span class="dim">· ekip</span></div>${shared.length?shared.map(row).join(""):`<div class="pc-empty sm">Başlıktaki ☆ Ortak ile ekle</div>`}`;
+  }
+  el.innerHTML=`<div class="pc-tabs">${tabs.map(([k,l,n])=>`<button class="pc-tab ${pcOpt.side===k?'on':''}" data-side="${k}">${l}${n?` <span class="fc">${n}</span>`:""}</button>`).join("")}</div><div class="pc-sbody">${body}</div>`;
+  el.querySelectorAll("[data-side]").forEach(x=>x.onclick=()=>{pcOpt.side=x.dataset.side;pcSaveOpt();pcRenderSide();});
+  el.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>{const d=x.dataset.go;if(d)pcGoTo(pcD2L(d));});
+  el.querySelectorAll("[data-nid]").forEach(x=>x.onclick=e=>{if(e.target.closest("[data-ndel]"))return;
+    const o=drawingsOf(pc.t).find(z=>z.id===x.dataset.nid);if(!o)return;pc.sel=o.id;
+    const d=o.type==="hline"?null:(o.d||o.d1);if(d)pcGoTo(pcD2L(d));
+    pcRenderEdit();pcRenderSide();pcDraw();});
+  el.querySelectorAll("[data-ndel]").forEach(x=>x.onclick=e=>{e.stopPropagation();pcDelete(x.dataset.ndel);});
+  el.querySelectorAll("[data-wt]").forEach(x=>x.onclick=()=>{if(x.dataset.wt!==pc.t)openChart(x.dataset.wt);});
+}
+function pcGoTo(l){const ts=pc.chart.timeScale(),vr=ts.getVisibleLogicalRange();if(!vr)return;const span=vr.to-vr.from;
+  if(l<vr.from+span*0.05||l>vr.to-span*0.05)ts.setVisibleLogicalRange({from:l-span/2,to:l+span/2});}
+function pcRenderFoot(){
+  const el=document.getElementById("modalFoot"),D=pc.data;if(!D||!pc.chart)return;
+  const vr=pc.chart.timeScale().getVisibleLogicalRange();if(!vr)return;
+  const i0=Math.max(0,Math.ceil(vr.from)),i1=Math.min(D.d.length-1,Math.floor(vr.to));
+  if(i1<=i0){el.innerHTML="";return;}
+  let mn=Infinity,mx=-Infinity;for(let i=i0;i<=i1;i++){if(D.l[i]<mn)mn=D.l[i];if(D.h[i]>mx)mx=D.h[i];}
+  const ret=(D.c[i1]/D.c[i0]-1)*100;
+  let sh="";const sit=pc.short?shortItemOf(pc.t):null;
+  if(sit&&sit.sharesShort!=null)sh=`<span class="mf" style="color:${C_SHORT}">● Short <b>${(sit.sharesShort/1e6).toFixed(1)}mn</b>${sit.daysToCover!=null?" · "+sit.daysToCover+"g cover":""}</span>`;
+  el.innerHTML=`<span class="mf ${ret>=0?'up':'down'}">Görünen aralık <b>${ret>=0?'+':''}${ret.toFixed(1)}%</b></span>
+    <span class="mf">En düşük <b>${pcFmt(mn)}</b></span><span class="mf">En yüksek <b>${pcFmt(mx)}</b></span>
+    <span class="mf dim">${pcDateTR(D.d[i0])} → ${pcDateTR(D.d[i1])} · ${i1-i0+1} bar</span>${sh}
+    <span class="mf dim" style="margin-left:auto">${D.ohlc?"OHLC "+esc(pcDateTR((D.updated||"").slice(0,10))):"yalnız kapanış"} · notlar ${ghReady()?"ekipçe ortak":"yalnız bu tarayıcıda"}</span>`;
+}
+function pcLegend(param){
+  const el=document.getElementById("pcLegend");if(!el||!pc.data||!pc.chart)return;const D=pc.data;let i=D.d.length-1;
+  if(param&&param.point){const l=pc.chart.timeScale().coordinateToLogical(param.point.x);if(l!=null)i=Math.min(Math.max(Math.round(l),0),D.d.length-1);}
+  const f=pcFmt,prev=i>0?D.c[i-1]:D.o[i],ch=(D.c[i]/prev-1)*100;
+  let ma="";[["ma20",20,"#E9A53C"],["ma50",50,"#6FA2CE"],["ma200",200,"#B072D6"]].forEach(([k,n,c])=>{
+    if(pcOpt[k]&&i>=n-1){let s=0;for(let j=i-n+1;j<=i;j++)s+=D.c[j];ma+=`<span style="color:${c}">MA${n} ${f(s/n)}</span> `;}});
+  el.innerHTML=`<b>${esc(pc.t)}</b> <span class="dim">${pcDateTR(D.d[i])}</span>
+    ${D.ohlc?`A <b>${f(D.o[i])}</b> Y <b>${f(D.h[i])}</b> D <b>${f(D.l[i])}</b> `:""}K <b>${f(D.c[i])}</b>
+    <span class="${ch>=0?'up':'down'}">${ch>=0?"+":""}${ch.toFixed(2)}%</span>${(D.v&&D.v[i])?` <span class="dim">Hcm ${pcVol(D.v[i])}</span>`:""}${ma?"<br>"+ma:""}`;
+}
+
+/* ---- etkileşim ---- */
+function pcPt(x,y,snap){
+  const l0=pc.chart.timeScale().coordinateToLogical(x);if(l0==null)return null;const l=Math.round(l0);
+  let p=pc.main.coordinateToPrice(y);if(p==null||!isFinite(p))return null;
+  if(snap&&pcOpt.magnet&&l>=0&&l<pc.data.d.length){const D=pc.data;let best=null,bd=1e9;
+    [D.o[l],D.h[l],D.l[l],D.c[l]].forEach(v=>{const yy=pc.main.priceToCoordinate(v);if(yy==null)return;const dd=Math.abs(yy-y);if(dd<bd){bd=dd;best=v;}});
+    if(best!=null&&bd<=16)p=best;}
+  return {l,p};
+}
+function pcXY(d,p){const x=pc.chart.timeScale().logicalToCoordinate(pcD2L(d)),y=pc.main.priceToCoordinate(p);return (x==null||y==null)?null:{x,y};}
+function pcSegDist(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy;let t=L?((px-ax)*dx+(py-ay)*dy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(px-(ax+t*dx),py-(ay+t*dy));}
+function pcExtend(a,b,W){if(b.x===a.x)return b;const t=((b.x>a.x?W:0)-a.x)/(b.x-a.x);return t>1?{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t}:b;}
+function pcHit(x,y){
+  if(pcOpt.hide||!pc.main)return null;const arr=notesCount(pc.t)?drawingsOf(pc.t):[];const W=pc.paneW,tol=6;
+  for(let k=arr.length-1;k>=0;k--){const o=arr[k];
+    if(o.type==="hline"){const yy=pc.main.priceToCoordinate(o.p);if(yy!=null&&Math.abs(yy-y)<=tol)return {id:o.id,part:"body"};continue;}
+    if(o.type==="note"){const bx=pc.boxes.get(o.id);if(bx&&x>=bx.x&&x<=bx.x+bx.w&&y>=bx.y&&y<=bx.y+bx.h)return {id:o.id,part:"body"};
+      const a=pcXY(o.d,o.p);if(a&&Math.hypot(a.x-x,a.y-y)<=tol+3)return {id:o.id,part:"body"};continue;}
+    const a=pcXY(o.d1,o.p1),b=pcXY(o.d2,o.p2);if(!a||!b)continue;
+    if(Math.hypot(a.x-x,a.y-y)<=tol+3)return {id:o.id,part:"a"};
+    if(Math.hypot(b.x-x,b.y-y)<=tol+3)return {id:o.id,part:"b"};
+    if(o.type==="trend"){const e=o.ext?pcExtend(a,b,W):b;if(pcSegDist(x,y,a.x,a.y,e.x,e.y)<=tol)return {id:o.id,part:"body"};}
+    else if(o.type==="zone"){const x1=Math.min(a.x,b.x),x2=o.ext?W:Math.max(a.x,b.x),y1=Math.min(a.y,b.y),y2=Math.max(a.y,b.y);
+      if(x>=x1&&x<=x2&&y>=y1-tol&&y<=y2+tol)return {id:o.id,part:"body"};}
+    else if(o.type==="fib"){const x1=Math.min(a.x,b.x),x2=o.ext?W:Math.max(a.x,b.x);
+      if(x>=x1-tol&&x<=x2)for(const lv of PC_FIB){const yy=pc.main.priceToCoordinate(o.p2+(o.p1-o.p2)*lv);if(yy!=null&&Math.abs(yy-y)<=tol)return {id:o.id,part:"body"};}}
+  }
+  return null;
+}
+function pcDefaultSR(p){const last=pc.data.c[pc.data.c.length-1];return p<=last?{label:"Destek",col:"#7FB069"}:{label:"Direnç",col:"#D2654E"};}
+function pcAdd(o,focus){o.ts=new Date().toISOString();drawingsOf(pc.t).push(o);pc.sel=o.id;pc.tool="cursor";pc.pending=null;
+  pcRenderTools();pcHint();pcMutated();pcRenderEdit(focus);if(pcOpt.side!=="notes"&&focus){pcOpt.side="notes";pcRenderSide();}}
+function pcMutated(){notesChanged();pcSyncPriceLines();pcRenderSide();pcDraw();}
+function pcDelete(id){const arr=drawingsOf(pc.t),i=arr.findIndex(z=>z.id===id);if(i<0)return;arr.splice(i,1);if(pc.sel===id)pc.sel=null;pcRenderEdit();pcMutated();flash("Silindi");}
+function pcHandleClick(x,y,shift){
+  if(!pc.active||!pc.main)return;const T=pc.tool;
+  if(T==="cursor"){const h=pcHit(x,y);const nsel=h?h.id:null;if(nsel!==pc.sel){pc.sel=nsel;pcRenderEdit();pcRenderSide();pcDraw();}return;}
+  const pt=pcPt(x,y,!shift);if(!pt)return;
+  if(T==="hline"){pcAdd(Object.assign({id:pcId(),type:"hline",p:pt.p},pcDefaultSR(pt.p)));return;}
+  if(T==="note"){pcAdd({id:pcId(),type:"note",d:pcL2D(pt.l),p:pt.p,text:"",col:"#E9A53C"},true);return;}
+  if(T==="measure"){if(!pc.pending){pc.pending={a:pt};pc.measure=null;}else{pc.measure={a:pc.pending.a,b:pt};pc.pending=null;}pcHint();pcDraw();return;}
+  if(!pc.pending){pc.pending={a:pt};pcHint();pcDraw();return;}
+  const a=pc.pending.a,b=pt;pc.pending=null;
+  if(T==="zone"){const hi=Math.max(a.p,b.p),lo=Math.min(a.p,b.p),df=pcDefaultSR((hi+lo)/2);
+    pcAdd({id:pcId(),type:"zone",d1:pcL2D(Math.min(a.l,b.l)),p1:hi,d2:pcL2D(Math.max(a.l,b.l)),p2:lo,ext:true,label:df.label,col:df.col});}
+  else if(T==="trend")pcAdd({id:pcId(),type:"trend",d1:pcL2D(a.l),p1:a.p,d2:pcL2D(b.l),p2:b.p,ext:false,label:"",col:"#6FA2CE"});
+  else if(T==="fib")pcAdd({id:pcId(),type:"fib",d1:pcL2D(a.l),p1:a.p,d2:pcL2D(b.l),p2:b.p,ext:true,label:"",col:"#E9A53C"});
+}
+function pcOnMove(param){
+  if(!pc.active)return;
+  pcLegend(param);
+  if(pc.pending){pc.hoverPt=param.point?pcPt(param.point.x,param.point.y,true):null;pcDraw();return;}
+  if(pc.tool==="cursor"&&!pc.drag){const h=param.point?pcHit(param.point.x,param.point.y):null;const id=h?h.id:null;
+    if(id!==pc.hover){pc.hover=id;pcDraw();}}
+}
+// Sürükle-taşı: grafiğin kendi kaydırmasından ÖNCE (capture) yakala.
+function pcDown(e){
+  if(!pc.active||(e.button!=null&&e.button!==0))return;
+  if(e.target&&e.target.closest&&e.target.closest("#pcEdit"))return;
+  const r=pc.ov.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(x<0||y<0||x>r.width||y>r.height)return;
+  pc.press={x:e.clientX,y:e.clientY};
+  if(pc.tool!=="cursor"||pcOpt.hide)return;
+  const h=pcHit(x,y);if(!h)return;
+  const o=drawingsOf(pc.t).find(z=>z.id===h.id);if(!o)return;
+  e.stopPropagation();e.preventDefault();
+  pc.sel=o.id;pc.drag={id:o.id,part:h.part,start:pcPt(x,y,false),orig:JSON.parse(JSON.stringify(o)),moved:false};
+  pc.chart.applyOptions({handleScroll:false,handleScale:false});
+  pcRenderEdit();pcRenderSide();pcDraw();
+}
+function pcDragMove(e){
+  if(!pc.drag||!pc.drag.start)return;
+  const r=pc.ov.getBoundingClientRect(),pt=pcPt(e.clientX-r.left,e.clientY-r.top,!e.shiftKey);if(!pt)return;
+  const o=drawingsOf(pc.t).find(z=>z.id===pc.drag.id);if(!o)return;
+  const g=pc.drag.orig,s=pc.drag.start,dl=pt.l-s.l,dp=pt.p-s.p;pc.drag.moved=true;
+  if(o.type==="hline")o.p=pt.p;
+  else if(o.type==="note"){o.d=pcL2D(pt.l);o.p=pt.p;}
+  else if(pc.drag.part==="a"){o.d1=pcL2D(pt.l);o.p1=pt.p;}
+  else if(pc.drag.part==="b"){o.d2=pcL2D(pt.l);o.p2=pt.p;}
+  else{o.d1=pcL2D(pcD2L(g.d1)+dl);o.p1=g.p1+dp;o.d2=pcL2D(pcD2L(g.d2)+dl);o.p2=g.p2+dp;}
+  pcSyncPriceLines();pcDraw();
+}
+function pcPtrUp(e){
+  const p=pc.press;pc.press=null;
+  if(pc.drag){const moved=pc.drag.moved;pc.drag=null;
+    pc.chart.applyOptions({handleScroll:true,handleScale:true});
+    if(moved){notesChanged();pcRenderEdit();pcRenderSide();}
+    return;}
+  if(!p||!pc.active||Math.hypot(e.clientX-p.x,e.clientY-p.y)>4)return;   // sürükleme (kaydırma) tıklama değildir
+  const r=pc.ov.getBoundingClientRect();pcHandleClick(e.clientX-r.left,e.clientY-r.top,e.shiftKey);
+}
+function pcKey(e){
+  if(!pc.active||document.getElementById("chartModal").hidden)return;
+  const tg=e.target,typing=tg&&(tg.tagName==="INPUT"||tg.tagName==="TEXTAREA"||tg.tagName==="SELECT"||tg.isContentEditable);
+  if(e.key==="Escape"){
+    if(typing){tg.blur();e.stopPropagation();e.preventDefault();return;}
+    if(pc.pending||pc.measure||pc.tool!=="cursor"){pc.measure=null;pcSetTool("cursor");e.stopPropagation();return;}
+    if(pc.sel){pc.sel=null;pcRenderEdit();pcRenderSide();pcDraw();e.stopPropagation();return;}
+    return;  // modal kapanır
+  }
+  if(typing)return;
+  if((e.key==="Delete"||e.key==="Backspace")&&pc.sel){pcDelete(pc.sel);e.preventDefault();return;}
+  if(e.altKey&&!e.ctrlKey){const m={h:"hline",b:"zone",t:"trend",f:"fib",n:"note",m:"measure"}[(e.key||"").toLowerCase()];if(m){pcSetTool(m);e.preventDefault();e.stopPropagation();}}
+}
+function pcBindDom(){
+  pc.bound=true;pc.ov=document.getElementById("pcOverlay");
+  const wrap=document.getElementById("pcWrap");
+  wrap.addEventListener("pointerdown",pcDown,true);
+  window.addEventListener("pointermove",pcDragMove);window.addEventListener("pointerup",pcPtrUp);
+  window.addEventListener("keydown",pcKey,true);
+  wrap.addEventListener("mouseleave",()=>{if(pc.hover){pc.hover=null;pcDraw();}pcLegend(null);});
+}
+
+/* ---- çizim katmanı ---- */
+function pcLayout(){
+  const ch=pc.chart,el=document.getElementById("pcChart"),ov=pc.ov;
+  const lw=ch.priceScale("left").width(),pw=ch.timeScale().width(),ph=Math.max(0,el.clientHeight-ch.timeScale().height());
+  const dpr=window.devicePixelRatio||1;
+  ov.style.left=lw+"px";ov.style.width=pw+"px";ov.style.height=ph+"px";
+  const W=Math.round(pw*dpr),H=Math.round(ph*dpr);if(ov.width!==W||ov.height!==H){ov.width=W;ov.height=H;}
+  pc.paneW=pw;pc.paneH=ph;
+  const ed=document.getElementById("pcEdit");if(ed)ed.style.right=(ch.priceScale("right").width()+10)+"px";
+  const lg=document.getElementById("pcLegend");if(lg)lg.style.left=(lw+8)+"px";
+}
+function pcLoop(){
+  if(!pc.active)return;pc.raf=requestAnimationFrame(pcLoop);
+  const ch=pc.chart;if(!ch||!pc.main)return;
+  const vr=ch.timeScale().getVisibleLogicalRange(),ref=pc.data.c[pc.data.c.length-1],el=document.getElementById("pcChart");
+  const sig=[vr?vr.from.toFixed(3):"",vr?vr.to.toFixed(3):"",pc.main.priceToCoordinate(ref),pc.main.priceToCoordinate(ref*0.8),
+    ch.priceScale("left").width(),ch.priceScale("right").width(),ch.timeScale().width(),el.clientHeight].join("|");
+  if(sig!==pc.sig){pc.sig=sig;pcLayout();pcDraw();pcRenderFoot();}
+}
+function pcLines(ctx,text,maxW){
+  const out=[];(text||"").split("\n").forEach(par=>{let cur="";par.split(/\s+/).forEach(w=>{const t=cur?cur+" "+w:w;
+    if(ctx.measureText(t).width>maxW&&cur){out.push(cur);cur=w;}else cur=t;});out.push(cur);});
+  return out.slice(0,8);
+}
+function pcLabel(ctx,t,x,y,col,C,align){
+  if(!t)return;ctx.font="11px ui-monospace,Consolas,monospace";const w=ctx.measureText(t).width;const bx=align==="right"?x-w-8:x;
+  ctx.fillStyle=pcA(C.bg,.85);ctx.fillRect(bx,y-8,w+8,16);ctx.fillStyle=col;ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(t,bx+4,y);
+}
+function pcHandle(ctx,p,col){ctx.fillStyle=pcA("#ffffff",.9);ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(p.x,p.y,4.5,0,Math.PI*2);ctx.fill();ctx.stroke();}
+function pcDrawOne(ctx,o,W,H,C,preview){
+  const sel=!preview&&pc.sel===o.id,hov=!preview&&pc.hover===o.id,col=o.col||C.acc,lw=(sel||hov)?2.2:1.3;
+  ctx.setLineDash([]);ctx.lineWidth=lw;ctx.strokeStyle=col;
+  if(o.type==="hline"){
+    const y=pc.main.priceToCoordinate(o.p);if(y==null)return;
+    ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+    pcLabel(ctx,(o.label?o.label+" · ":"")+pcFmt(o.p),6,y-11,col,C);
+    if(sel)pcHandle(ctx,{x:W/2,y},col);return;
+  }
+  if(o.type==="note"){
+    const a=pcXY(o.d,o.p);if(!a)return;
+    ctx.font="12px "+getComputedStyle(document.body).fontFamily;
+    const lines=pcLines(ctx,o.text||"Not yaz…",200);const meta=pcDateTR(o.d)+" · "+pcFmt(o.p);
+    let w=0;lines.forEach(l=>{w=Math.max(w,ctx.measureText(l).width);});ctx.font="10px ui-monospace,Consolas,monospace";w=Math.max(w,ctx.measureText(meta).width);
+    const bw=w+16,bh=lines.length*15+24,gap=26;
+    let bx=Math.min(Math.max(a.x-bw/2,2),W-bw-2),by=a.y-gap-bh;if(by<2)by=a.y+gap;
+    ctx.strokeStyle=col;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(Math.min(Math.max(a.x,bx+6),bx+bw-6),by<a.y?by+bh:by);ctx.stroke();
+    ctx.fillStyle=pcA(C.bg,.95);ctx.strokeStyle=col;ctx.lineWidth=(sel||hov)?2:1.2;
+    ctx.beginPath();if(ctx.roundRect)ctx.roundRect(bx,by,bw,bh,6);else ctx.rect(bx,by,bw,bh);ctx.fill();ctx.stroke();
+    ctx.fillStyle=pcA(col,.9);ctx.fillRect(bx,by+4,3,bh-8);
+    ctx.textAlign="left";ctx.textBaseline="top";ctx.font="12px "+getComputedStyle(document.body).fontFamily;ctx.fillStyle=o.text?C.text:C.faint;
+    lines.forEach((l,i)=>ctx.fillText(l,bx+9,by+6+i*15));
+    ctx.font="10px ui-monospace,Consolas,monospace";ctx.fillStyle=C.muted;ctx.fillText(meta,bx+9,by+bh-15);
+    ctx.fillStyle=col;ctx.beginPath();ctx.arc(a.x,a.y,4,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle=pcA(C.bg,1);ctx.lineWidth=1.5;ctx.stroke();
+    if(!preview)pc.boxes.set(o.id,{x:bx,y:by,w:bw,h:bh});return;
+  }
+  const a=pcXY(o.d1,o.p1),b=pcXY(o.d2,o.p2);if(!a||!b)return;
+  if(o.type==="zone"){
+    const x1=Math.min(a.x,b.x),x2=o.ext?W:Math.max(a.x,b.x),y1=Math.min(a.y,b.y),y2=Math.max(a.y,b.y);
+    ctx.fillStyle=pcA(col,(sel||hov)?.2:.13);ctx.fillRect(x1,y1,x2-x1,y2-y1);
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y1);ctx.moveTo(x1,y2);ctx.lineTo(x2,y2);ctx.stroke();
+    const lo=Math.min(o.p1,o.p2),hi=Math.max(o.p1,o.p2);
+    pcLabel(ctx,(o.label?o.label+" · ":"")+pcFmt(lo)+" – "+pcFmt(hi),x1+4,y1+(y2-y1>22?11:-11),col,C);
+  }else if(o.type==="trend"){
+    const e=o.ext?pcExtend(a,b,W):b;
+    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(e.x,e.y);ctx.stroke();
+    if(o.label)pcLabel(ctx,o.label,(a.x+b.x)/2,(a.y+b.y)/2-12,col,C);
+    if(sel){const chg=(o.p2/o.p1-1)*100,nb=Math.round(pcD2L(o.d2)-pcD2L(o.d1));pcLabel(ctx,(chg>=0?"+":"")+chg.toFixed(2)+"% · "+nb+" bar",b.x+8,b.y,col,C);}
+  }else if(o.type==="fib"){
+    const x1=Math.min(a.x,b.x),x2=o.ext?W:Math.max(a.x,b.x);
+    ctx.setLineDash([4,4]);ctx.lineWidth=1;ctx.globalAlpha*=.6;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.globalAlpha/=.6;ctx.setLineDash([]);
+    let prevY=null;
+    PC_FIB.forEach((lv,i)=>{const p=o.p2+(o.p1-o.p2)*lv,y=pc.main.priceToCoordinate(p);if(y==null)return;
+      if(prevY!=null&&(lv===0.382||lv===0.5||lv===0.618)){ctx.fillStyle=pcA(col,.07);ctx.fillRect(x1,Math.min(prevY,y),x2-x1,Math.abs(y-prevY));}
+      ctx.strokeStyle=pcA(col,lv===0.5||lv===0.618?1:.7);ctx.lineWidth=(sel||hov)?1.8:1;
+      ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.stroke();
+      pcLabel(ctx,lv+" ("+pcFmt(p)+")",x1+2,y-9,col,C);prevY=y;});
+    if(o.label)pcLabel(ctx,o.label,x1+2,Math.min(a.y,b.y)-24,col,C);
+  }
+  if(sel||hov){pcHandle(ctx,a,col);pcHandle(ctx,b,col);}
+}
+function pcDrawMeasure(ctx,a,b,C){
+  const ts=pc.chart.timeScale(),x1=ts.logicalToCoordinate(a.l),x2=ts.logicalToCoordinate(b.l),y1=pc.main.priceToCoordinate(a.p),y2=pc.main.priceToCoordinate(b.p);
+  if([x1,x2,y1,y2].some(v=>v==null))return;
+  const up=b.p>=a.p,col=up?C.good:C.bad;
+  ctx.fillStyle=pcA(col,.14);ctx.fillRect(Math.min(x1,x2),Math.min(y1,y2),Math.abs(x2-x1),Math.abs(y2-y1));
+  ctx.strokeStyle=col;ctx.lineWidth=1;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);
+  const d=b.p-a.p,pct=(b.p/a.p-1)*100,nb=b.l-a.l;
+  pcLabel(ctx,(d>=0?"+":"")+pcFmt(d)+"  ("+(pct>=0?"+":"")+pct.toFixed(2)+"%)  · "+Math.abs(nb)+" bar",Math.max(x1,x2)+8,y2,col,C);
+}
+function pcDraw(){
+  const ov=pc.ov;if(!ov||!pc.main||!pc.active||!pc.paneW)return;
+  const ctx=ov.getContext("2d"),dpr=window.devicePixelRatio||1;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const W=pc.paneW,H=pc.paneH,C=pcColors(),ts=pc.chart.timeScale();ctx.clearRect(0,0,W,H);
+  if(pcOpt.regime&&regimeData){const vr=ts.getVisibleLogicalRange(),D=pc.data.d;
+    if(vr){const i0=Math.max(0,Math.floor(vr.from)),i1=Math.min(D.length-1,Math.ceil(vr.to));let rs=i0,st=regimeAt(D[i0]);
+      for(let i=i0+1;i<=i1+1;i++){const s=i<=i1?regimeAt(D[i]):"_end";
+        if(s!==st){if(st!=null&&st!=="_end"){const xa=ts.logicalToCoordinate(rs-0.5),xb=ts.logicalToCoordinate(i-0.5);
+          if(xa!=null&&xb!=null){ctx.fillStyle=hexA(REGIME_COL[st],.10);ctx.fillRect(xa,0,xb-xa,H);}}rs=i;st=s;}}}}
+  pc.boxes=new Map();
+  if(!pcOpt.hide&&notesCount(pc.t))drawingsOf(pc.t).forEach(o=>pcDrawOne(ctx,o,W,H,C,false));
+  if(pc.pending){const a=pc.pending.a,b=pc.hoverPt,T=pc.tool;
+    const ax=ts.logicalToCoordinate(a.l),ay=pc.main.priceToCoordinate(a.p);
+    if(ax!=null&&ay!=null){ctx.fillStyle=C.acc;ctx.beginPath();ctx.arc(ax,ay,4,0,Math.PI*2);ctx.fill();}
+    if(b){ctx.globalAlpha=.75;
+      if(T==="measure")pcDrawMeasure(ctx,a,b,C);
+      else{const tmp={type:T,d1:pcL2D(a.l),p1:a.p,d2:pcL2D(b.l),p2:b.p,ext:T!=="trend",label:"",col:T==="fib"?"#E9A53C":(T==="zone"?pcDefaultSR((a.p+b.p)/2).col:"#6FA2CE")};pcDrawOne(ctx,tmp,W,H,C,true);}
+      ctx.globalAlpha=1;}
+  }
+  if(pc.measure)pcDrawMeasure(ctx,pc.measure.a,pc.measure.b,C);
+}
+
+/* ---- seçili çizim düzenleyici ---- */
+let pcEditT=null;
+function pcRenderEdit(focus){
+  const el=document.getElementById("pcEdit");if(!el)return;
+  const o=(pc.sel&&pc.t&&!pcOpt.hide)?drawingsOf(pc.t).find(z=>z.id===pc.sel):null;
+  if(!o){el.hidden=true;el.innerHTML="";return;}
+  const v=p=>(+p).toFixed(Math.abs(p)>=10?2:(Math.abs(p)>=1?3:5));
+  let f=o.type==="note"?`<textarea data-f="text" rows="3" placeholder="Notunu yaz… (ör. bilanço, kırılım, hedef)">${esc(o.text||"")}</textarea>`
+    :`<input data-f="label" placeholder="Etiket (ör. Destek, Direnç, Kırılım)" value="${esc(o.label||"")}">`;
+  if(o.type==="hline")f+=`<label>Fiyat<input data-f="p" type="number" step="any" value="${v(o.p)}"></label>`;
+  if(o.type==="zone")f+=`<label>Üst<input data-f="hi" type="number" step="any" value="${v(Math.max(o.p1,o.p2))}"></label><label>Alt<input data-f="lo" type="number" step="any" value="${v(Math.min(o.p1,o.p2))}"></label>`;
+  if(o.type==="note")f+=`<label>Tarih<input data-f="d" type="date" value="${esc(o.d)}"></label><label>Fiyat<input data-f="p" type="number" step="any" value="${v(o.p)}"></label>`;
+  if(o.type==="zone"||o.type==="trend"||o.type==="fib")f+=`<label class="pc-chk"><input type="checkbox" data-f="ext" ${o.ext?"checked":""}> Sağa uzat</label>`;
+  el.innerHTML=`<div class="pc-edit-h"><b style="color:${esc(o.col||"")}">${PC_IC[o.type]} ${PC_NAME[o.type]}</b><span class="dim">${o.ts?pcDateTR(o.ts.slice(0,10)):""}</span><button class="pc-x" data-act="close" title="Kapat (Esc)">✕</button></div>
+    ${f}<div class="pc-sws">${PC_COLS.map(c=>`<button class="pc-sw ${o.col===c?'on':''}" data-col="${c}" style="background:${c}" title="Renk"></button>`).join("")}</div>
+    <div class="pc-edit-f"><span class="dim">Sürükleyerek taşı · Del sil</span><button class="btn ghost" data-act="del">🗑 Sil</button></div>`;
+  el.hidden=false;
+  el.querySelectorAll("[data-col]").forEach(b=>b.onclick=()=>{o.col=b.dataset.col;pcMutated();pcRenderEdit();});
+  el.querySelectorAll("[data-f]").forEach(inp=>{const k=inp.dataset.f;
+    const h=()=>{
+      if(k==="ext")o.ext=inp.checked;
+      else if(k==="text"||k==="label")o[k]=inp.value;
+      else if(k==="d"){if(!/^\d{4}-\d\d-\d\d$/.test(inp.value))return;o.d=inp.value;}
+      else{const x=parseFloat(inp.value);if(!isFinite(x)||x<=0)return;
+        if(k==="hi"||k==="lo"){const hi=k==="hi"?x:Math.max(o.p1,o.p2),lo=k==="lo"?x:Math.min(o.p1,o.p2);o.p1=hi;o.p2=lo;}else o[k]=x;}
+      pcSyncPriceLines();pcDraw();clearTimeout(pcEditT);pcEditT=setTimeout(()=>{notesChanged();pcRenderSide();},600);};
+    inp.addEventListener(k==="ext"?"change":"input",h);});
+  el.querySelector('[data-act="del"]').onclick=()=>pcDelete(o.id);
+  el.querySelector('[data-act="close"]').onclick=()=>{pc.sel=null;pcRenderEdit();pcRenderSide();pcDraw();};
+  if(focus){const t=el.querySelector("textarea,input[data-f=label]");if(t)setTimeout(()=>t.focus(),30);}
 }
 
 /* ---------- render ---------- */
@@ -2373,14 +3092,16 @@ function renderFilter(){
   // stale id temizliği
   [...sel].forEach(id=>{if(!state.sectors.some(s=>s.id===id))sel.delete(id);});
   let html=`<span class="flabel">Göster</span>`;
-  html+=`<button class="fchip star ${ui.starView?'on':''}" data-star="1" title="Ekibin ortak takip listesi">⭐ Yıldızlılar<span class="fc">${starCount()}</span></button>`;
-  html+=`<button class="fchip ${(!ui.starView&&sel.size===0)?'on':''}" data-all="1">Tümü<span class="fc">${state.sectors.length}</span></button>`;
-  html+=state.sectors.map(s=>`<button class="fchip ${(!ui.starView&&sel.has(s.id))?'on':''}" data-id="${s.id}">${esc(s.name)}<span class="fc">${s.companies.length}</span></button>`).join("");
+  html+=`<button class="fchip star ${ui.starView?'on':''}" data-star="1" title="Ekibin ortak takip listesi">⭐ Ortak takip<span class="fc">${starCount()}</span></button>`;
+  html+=`<button class="fchip fav ${ui.favView?'on':''}" data-fav="1" title="Bireysel takip listen (yalnız bu tarayıcıda)">♥ Takibim<span class="fc">${myFavs.length}</span></button>`;
+  html+=`<button class="fchip ${(!ui.starView&&!ui.favView&&sel.size===0)?'on':''}" data-all="1">Tümü<span class="fc">${state.sectors.length}</span></button>`;
+  html+=state.sectors.map(s=>`<button class="fchip ${(!ui.starView&&!ui.favView&&sel.has(s.id))?'on':''}" data-id="${s.id}">${esc(s.name)}<span class="fc">${s.companies.length}</span></button>`).join("");
   el.innerHTML=html;
-  el.querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>{ui.starView=ui.starView?null:true;ui.sectorFilter=new Set();render(true);});
-  el.querySelector('[data-all]').onclick=()=>{ui.starView=null;ui.sectorFilter=new Set();render(true);};
+  el.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{ui.favView=ui.favView?null:true;ui.starView=null;ui.sectorFilter=new Set();render(true);});
+  el.querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>{ui.starView=ui.starView?null:true;ui.favView=null;ui.sectorFilter=new Set();render(true);});
+  el.querySelector('[data-all]').onclick=()=>{ui.starView=null;ui.favView=null;ui.sectorFilter=new Set();render(true);};
   el.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{
-    const id=b.dataset.id;ui.starView=null;
+    const id=b.dataset.id;ui.starView=null;ui.favView=null;
     if(sel.has(id))sel.delete(id);else sel.add(id);
     render(true);
   });
@@ -2391,6 +3112,7 @@ function allCompanies(){return state.sectors.flatMap(s=>s.companies);}
 function sharedStarsArr(){if(!state.sharedStars)state.sharedStars=[];return state.sharedStars;}
 function isStarred(tk){tk=(tk||"").toUpperCase();return !!(state.sharedStars&&state.sharedStars.includes(tk));}
 function starCount(){return (state.sharedStars||[]).length;}
+function listViewFn(){return ui.starView?isStarred:(ui.favView?isMyFav:null);}
 function toggleStar(tk){
   tk=(tk||"").toUpperCase();const arr=sharedStarsArr();const i=arr.indexOf(tk);
   if(i>=0)arr.splice(i,1);else arr.push(tk);
@@ -2451,9 +3173,9 @@ function renderGrid(){
   const q=(document.getElementById("search").value||"").trim().toUpperCase();
   const grid=document.getElementById("grid");grid.innerHTML="";
   let shown=0;
-  const sv=ui.starView;
+  const sv=listViewFn();
   state.sectors.forEach((sec,i)=>{
-    if(sv){if(!sec.companies.some(c=>isStarred(c.ticker)))return;}
+    if(sv){if(!sec.companies.some(c=>sv(c.ticker)))return;}
     else if(ui.sectorFilter.size && !ui.sectorFilter.has(sec.id))return;
     if(q){const hit=sec.name.toUpperCase().includes(q)||sec.companies.some(c=>(c.ticker+" "+(c.name||"")).toUpperCase().includes(q));if(!hit)return;}
     grid.appendChild(cardEl(sec,i));shown++;
@@ -2487,11 +3209,11 @@ function cardEl(sec,i){
   const zW=zFocus?320:160, zH=zFocus?150:100;                       // her durumda sağda, eksenli
   const zChart=zser?`<div class="seczbig-wrap"><div class="seczbig-head">252g doygunluk z <span class="secz-val ${zCls}">${zValTxt}</span></div><canvas class="seczbig" width="${zW}" height="${zH}"></canvas></div>`:"";
   const spref=sortPref[sec.id]||{key:"manual",dir:"desc"};
-  const sortCtl=(!ui.starView&&sec.companies.length>1)?`<span class="sortbar"><span class="slabel">Sırala</span>`+
+  const sortCtl=(!listViewFn()&&sec.companies.length>1)?`<span class="sortbar"><span class="slabel">Sırala</span>`+
     `<select class="sortsel" data-sortsec="${sec.id}">${SORT_KEYS.map(k=>`<option value="${k[0]}" ${spref.key===k[0]?"selected":""}>${k[1]}</option>`).join("")}</select>`+
     `<button class="sortdir" data-dirsec="${sec.id}" title="Yönü çevir (artan/azalan)" ${spref.key==="manual"?"disabled":""}>${spref.dir==="asc"?"↑":"↓"}</button></span>`:"";
   let comps=sortedCompanies(sec);
-  if(ui.starView)comps=comps.filter(c=>isStarred(c.ticker));   // yıldız görünümünde sadece takiptekiler
+  const lvf=listViewFn();if(lvf)comps=comps.filter(c=>lvf(c.ticker));   // ⭐/♥ görünümünde sadece takiptekiler
   let body=comps.length?comps.map(c=>coRow(sec,c)).join(""):'<div class="empty-note">Henüz şirket yok — “+ Şirket ekle” ile başla.</div>';
   const formHtml=(ui.openForm&&ui.openForm.sectorId===sec.id&&!ui.openForm.companyId)?formEl(sec,null,ui.openForm.prefill):"";
   card.innerHTML=`
@@ -2502,7 +3224,7 @@ function cardEl(sec,i){
         <button class="iconbtn del" data-act="delSec" title="Sektörü sil">✕</button>
       </div></div>
       <p class="thesis">${esc(sec.thesis)}</p>${secStats}${sortCtl}</div>${zChart?`<div class="ch-chart">${zChart}</div>`:""}</div></div>
-    <div class="card-body">${body}${formHtml}${(formHtml||ui.starView)?"":'<button class="addco" data-act="addCo">+ Şirket ekle</button>'}</div>`;
+    <div class="card-body">${body}${formHtml}${(formHtml||listViewFn())?"":'<button class="addco" data-act="addCo">+ Şirket ekle</button>'}</div>`;
   if(zser){const sb=card.querySelector(".seczbig");if(sb)drawZAxis(sb,zser.z,zser.dates);}
   card.querySelector('[data-act="editSec"]').onclick=()=>editSector(sec.id);
   card.querySelector('[data-act="delSec"]').onclick=()=>delSector(sec.id);
@@ -2514,6 +3236,7 @@ function cardEl(sec,i){
   card.querySelectorAll('[data-news]').forEach(b=>b.onclick=(e)=>{e.stopPropagation();openNews(b.dataset.news);});
   card.querySelectorAll('[data-report]').forEach(b=>b.onclick=(e)=>{e.stopPropagation();openReportsFor(b.dataset.report);});
   card.querySelectorAll('[data-star]').forEach(b=>b.onclick=(e)=>{e.stopPropagation();toggleStar(b.dataset.tk);});
+  card.querySelectorAll('[data-myfav]').forEach(b=>b.onclick=(e)=>{e.stopPropagation();toggleMyFav(b.dataset.tk);});
   const sortSel=card.querySelector('.sortsel');
   if(sortSel)sortSel.onchange=()=>{const k=sortSel.value;if(k==="manual")delete sortPref[sec.id];else sortPref[sec.id]={key:k,dir:sortDefaultDir(k)};saveSort();render(true);};
   const sortDir=card.querySelector('.sortdir');
@@ -2544,7 +3267,8 @@ function coRow(sec,c){
   const rcnt=reportCountFor(c.ticker);
   const rb=`<span class="rep-badge" data-report="${esc(c.ticker)}" title="${rcnt?rcnt+' rapor — aç':'Rapor ekle / gör'}">📄 ${rcnt||'+'}</span>`;
   const sS=isStarred(c.ticker);
-  const starBtns=`<button class="iconbtn star ${sS?'on':''}" data-star="1" data-tk="${esc(c.ticker)}" title="${sS?'Takipten çıkar':'Takip listesine ekle'}">${sS?'★':'☆'}</button>`;
+  const starBtns=`<button class="iconbtn star ${sS?'on':''}" data-star="1" data-tk="${esc(c.ticker)}" title="${sS?'Ortak takipten çıkar':'Ortak takip listesine ekle (ekip)'}">${sS?'★':'☆'}</button>`+
+    `<button class="iconbtn fav ${isMyFav(c.ticker)?'on':''}" data-myfav="1" data-tk="${esc(c.ticker)}" title="${isMyFav(c.ticker)?'Takibimden çıkar':'Bireysel takibime ekle (yalnız sen)'}">${isMyFav(c.ticker)?'♥':'♡'}</button>`;
   let px="";
   if(q&&q.price!=null){
     const chg=q.changePct;
@@ -4238,7 +4962,7 @@ async function init(){
   state=loadLocal();              // önce yereldeki son kopyayı göster (anında)
   render(true);
   if(!IN_FRAME && ghReady()){
-    try{await ghLoadData();await ghLoadPrice();await ghLoadNews();await ghLoadRegime();await ghLoadRegimeChart();await ghLoadFon();await ghLoadTarama();await ghLoadAkis();await ghLoadTRRapor();await ghLoadTRHisse();await ghLoadShort();await ghLoadOption();await ghLoadSepet();startGitPoll();render(true);}
+    try{await ghLoadData();await ghLoadPrice();await ghLoadNews();await ghLoadRegime();await ghLoadRegimeChart();await ghLoadFon();await ghLoadTarama();await ghLoadAkis();await ghLoadTRRapor();await ghLoadTRHisse();await ghLoadShort();await ghLoadOption();await ghLoadSepet();await ghLoadNotes();startGitPoll();render(true);}
     catch(e){flash("GitHub bağlantı hatası: "+e.message);}
   }
 }
