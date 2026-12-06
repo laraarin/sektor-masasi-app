@@ -2873,9 +2873,16 @@ function heatData(){
   const sm=pct.map(row=>row.map((_,c)=>{let s=0,n=0;for(let j=Math.max(0,c-HEAT_SMOOTH+1);j<=c;j++)if(row[j]!=null){s+=row[j];n++;}return n?s/n:null;}));
   const last=dispLen-1,ago=Math.max(0,last-21);
   const order=raw.map((_,r)=>r).sort((a,b)=>(rank[a][last]||99)-(rank[b][last]||99));   // bugünkü sıraya göre
+  // Sabit üst şerit: Risk İştahı rejimi (rejim.json) + S&P 500 (SPY) 3A momentumu — sektörleri piyasa rejimiyle kıyaslamak için
+  let reg=null,idxMom=null;
+  if(regimeData&&regimeData.segments&&regimeData.segments.length){reg=dates.map(d=>d?regimeAt(d):null);if(!reg.some(v=>v!=null))reg=null;}
+  const sq=quoteOf("SPY");
+  if(sq&&sq.hist&&sq.hist.c&&sq.hist.c.length>1){idxMom=[];for(let c=0;c<dispLen;c++)idxMom.push(heatMom(sq.hist.c,EXT,HEAT_MOM+c));}
   return {rows:order.map(r=>({name:raw[r].name,pct:sm[r],mom:raw[r].mom,rank:rank[r],
-      dRank:(rank[r][last]!=null&&rank[r][ago]!=null)?rank[r][ago]-rank[r][last]:null})),dates,dispLen,cnt};
+      dRank:(rank[r][last]!=null&&rank[r][ago]!=null)?rank[r][ago]-rank[r][last]:null})),dates,dispLen,cnt,reg,idxMom};
 }
+const HEAT_REG_LABEL="Risk İştahı · S&P 500";
+function heatRegColor(st){return st==null?heatColor(null):heatColor(st===0?1:(st===1?.5:0));}   // Risk-On yeşil · Nötr sarı · Risk-Off kırmızı (ısı skalasının uçları)
 function heatDate(d){return d?parseInt(d.slice(8,10))+" "+MONTHS_TR[parseInt(d.slice(5,7))-1]+" "+d.slice(0,4):"";}
 function drawHeat(cv,data){
   const light=isLight(),dpr=window.devicePixelRatio||1;
@@ -2883,19 +2890,35 @@ function drawHeat(cv,data){
   const good=isPastel()?"#3F9A6E":(light?"#2f8a5c":"#7FB069"),bad=isPastel()?"#D9578A":(light?"#b8472f":"#D2654E");
   const {rows,dates,dispLen}=data,nrow=rows.length;
   const W=Math.max(720,cv.clientWidth||cv.parentElement.clientWidth||960);
-  const rowH=26,gap=4,padT=26,padB=28,H=padT+nrow*rowH+padB;
+  const reg=data.reg,regH=reg?34:0;   // sabit rejim şeridi (26 şerit + 8 ayraç boşluğu)
+  const rowH=26,gap=4,regY=26,padT=26+regH,padB=28,H=padT+nrow*rowH+padB;
   cv.style.height=H+"px";cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
   const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
   const nameFont="12.5px 'Segoe UI',system-ui,sans-serif",mono="ui-monospace,'Cascadia Mono',Consolas,monospace";
   ctx.font=nameFont;
-  const labW=Math.min(260,Math.max(...rows.map(r=>ctx.measureText(r.name).width))+12);
+  const labW=Math.min(260,Math.max(...rows.map(r=>ctx.measureText(r.name).width),reg?ctx.measureText(HEAT_REG_LABEL).width+6:0)+12);
   const padL=30+labW,padR=150,plotW=W-padL-padR,cw=plotW/dispLen;
   // sütun başlıkları
   ctx.font="600 9.5px "+mono;ctx.fillStyle=faint;ctx.textBaseline="bottom";
-  ctx.textAlign="left";ctx.fillText("SEKTÖR",30,padT-8);
+  ctx.textAlign="left";ctx.fillText("SEKTÖR",30,regY-8);
   ctx.textAlign="right";
   const cRank=padL+plotW+46,cD=padL+plotW+88,cMom=W-12;
-  ctx.fillText("SIRA",cRank,padT-8);ctx.fillText("Δ1A",cD,padT-8);ctx.fillText("3A MOM.",cMom,padT-8);
+  ctx.fillText("SIRA",cRank,regY-8);ctx.fillText("Δ1A",cD,regY-8);ctx.fillText("3A MOM.",cMom,regY-8);
+  // sabit üst şerit: Risk İştahı rejimi (sıralamaya girmez, hep en üstte)
+  if(reg){
+    const h=rowH-gap,last=dispLen-1,st=reg[last],iv=data.idxMom?data.idxMom[last]:null;
+    ctx.save();ctx.beginPath();ctx.roundRect(padL,regY,plotW,h,5);ctx.clip();
+    for(let c=0;c<dispLen;c++){ctx.fillStyle=heatRegColor(reg[c]);ctx.fillRect(padL+c*cw,regY,cw+0.8,h);}
+    ctx.restore();
+    ctx.font="10px "+mono;ctx.fillStyle=faint;ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText("◆",11,regY+h/2);
+    ctx.font="600 "+nameFont;ctx.fillStyle=txt;ctx.fillText(HEAT_REG_LABEL,30,regY+h/2);
+    ctx.font="600 11.5px "+mono;ctx.textAlign="right";
+    ctx.fillStyle=st==null?faint:heatRegColor(st);ctx.fillText(st==null?"—":REGIME_NAMES_TR[st],cD,regY+h/2);
+    ctx.font="11px "+mono;ctx.fillStyle=iv==null?faint:(iv>=0?good:bad);ctx.fillText(iv==null?"—":(iv>=0?"+":"")+iv.toFixed(1)+"%",cMom,regY+h/2);
+    ctx.strokeStyle=light?"rgba(87,79,58,.22)":"rgba(255,255,255,.14)";ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(10,padT-4.5);ctx.lineTo(W-12,padT-4.5);ctx.stroke();
+    ctx.font="600 9.5px "+mono;ctx.fillStyle=faint;ctx.textBaseline="bottom";
+  }
   // ay ayraçları
   const months=[];let lastM=null;
   for(let c=0;c<dispLen;c++){const d=dates[c];if(!d)continue;const m=d.slice(5,7);if(m!==lastM){lastM=m;if(c>0)months.push(c);}}
@@ -2922,7 +2945,7 @@ function drawHeat(cv,data){
   }
   // ay çizgileri + etiketleri
   ctx.strokeStyle=light?"rgba(253,246,227,.85)":"rgba(14,19,24,.7)";ctx.lineWidth=1;
-  months.forEach(c=>{const x=Math.round(padL+c*cw)+.5;ctx.beginPath();ctx.moveTo(x,padT);ctx.lineTo(x,padT+nrow*rowH-gap);ctx.stroke();});
+  months.forEach(c=>{const x=Math.round(padL+c*cw)+.5;if(reg){ctx.beginPath();ctx.moveTo(x,regY);ctx.lineTo(x,regY+rowH-gap);ctx.stroke();}ctx.beginPath();ctx.moveTo(x,padT);ctx.lineTo(x,padT+nrow*rowH-gap);ctx.stroke();});
   ctx.font="10px "+mono;ctx.fillStyle=faint;ctx.textAlign="left";ctx.textBaseline="top";
   const yL=padT+nrow*rowH+4,endLbl=heatDate(dates[dispLen-1]),endW=ctx.measureText(endLbl).width;
   [0,...months].forEach(c=>{const d=dates[c];if(!d)return;if(c===0&&parseInt(d.slice(8,10))>10)return;
@@ -2930,7 +2953,7 @@ function drawHeat(cv,data){
     if(padL+c*cw+4+ctx.measureText(lbl).width>padL+plotW-endW-10)return;   // sağdaki son tarihle çakışmasın
     ctx.fillText(lbl,padL+c*cw+4,yL);});
   ctx.textAlign="right";ctx.fillStyle=muted;ctx.fillText(endLbl,padL+plotW,yL);
-  cv._heat={padL,padT,rowH,gap,cw,plotW,nrow,data};
+  cv._heat={padL,padT,rowH,gap,cw,plotW,nrow,data,regY:reg?regY:null};
 }
 function wireHeatHover(cv){
   const wrap=cv.parentElement;let tip=wrap.querySelector(".heat-tip");
@@ -2940,17 +2963,24 @@ function wireHeatHover(cv){
     const L=cv._heat;if(!L)return;
     const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
     const c=Math.floor((x-L.padL)/L.cw),r=Math.floor((y-L.padT)/L.rowH);
+    const place=()=>{tip.hidden=false;
+      const wb=wrap.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+      let lx=e.clientX-wb.left+wrap.scrollLeft+14,ly=e.clientY-wb.top+14;
+      if(lx+tw>wrap.scrollLeft+wb.width-4)lx=e.clientX-wb.left+wrap.scrollLeft-tw-14;
+      if(ly+th>wb.height-4)ly=e.clientY-wb.top-th-10;
+      tip.style.left=lx+"px";tip.style.top=ly+"px";};
+    if(L.regY!=null&&c>=0&&c<L.data.dispLen&&y>=L.regY&&y<=L.regY+L.rowH-L.gap){
+      const st=L.data.reg[c],iv=L.data.idxMom?L.data.idxMom[c]:null;
+      tip.innerHTML=`<div class="ht-n">${esc(HEAT_REG_LABEL)}</div><div class="ht-d">${heatDate(L.data.dates[c])}</div>
+      <div class="ht-r"><span>Rejim</span><b>${st==null?"—":REGIME_NAMES_TR[st]}</b></div>
+      <div class="ht-r"><span>S&amp;P 500 3A mom.</span><b class="${iv==null?"":(iv>=0?"up":"down")}">${iv==null?"—":(iv>=0?"+":"")+iv.toFixed(1)+"%"}</b></div>`;
+      place();return;}
     if(c<0||c>=L.data.dispLen||r<0||r>=L.nrow||(y-L.padT)%L.rowH>L.rowH-L.gap){tip.hidden=true;return;}
     const row=L.data.rows[r],mv=row.mom[c],rk=row.rank[c],n=L.data.cnt[c];
     tip.innerHTML=`<div class="ht-n">${esc(row.name)}</div><div class="ht-d">${heatDate(L.data.dates[c])}</div>
       <div class="ht-r"><span>Sıra</span><b>${rk!=null?"#"+rk+" / "+n:"—"}</b></div>
       <div class="ht-r"><span>3A momentum</span><b class="${mv==null?"":(mv>=0?"up":"down")}">${mv==null?"—":(mv>=0?"+":"")+mv.toFixed(1)+"%"}</b></div>`;
-    tip.hidden=false;
-    const wb=wrap.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
-    let lx=e.clientX-wb.left+wrap.scrollLeft+14,ly=e.clientY-wb.top+14;
-    if(lx+tw>wrap.scrollLeft+wb.width-4)lx=e.clientX-wb.left+wrap.scrollLeft-tw-14;
-    if(ly+th>wb.height-4)ly=e.clientY-wb.top-th-10;
-    tip.style.left=lx+"px";tip.style.top=ly+"px";
+    place();
   };
 }
 function renderRotation(){
@@ -3037,7 +3067,7 @@ function renderRotation(){
       if(!heatHD){body=`<div class="rrg-empty">Isı-şeridi için yeterli fiyat geçmişi yok — verileri güncelle (her sektörde ~4 ay+ geçmiş gerekir).</div>`;}
       else{
         body=`<div class="heat-wrap"><canvas class="heat-canvas" id="heatCanvas"></canvas></div>
-          <div class="rrg-note" style="margin:-4px 0 12px">Her gün sektörler ${Math.round(HEAT_MOM/21)} aylık momentuma göre kendi aralarında sıralanır · renk = o günkü sıra (${HEAT_SMOOTH} günlük ortalama) · satırlar bugünkü sıraya göre · Δ1A = 1 ay önceki sıraya göre değişim · üzerine gel → detay</div>`;
+          <div class="rrg-note" style="margin:-4px 0 12px">Her gün sektörler ${Math.round(HEAT_MOM/21)} aylık momentuma göre kendi aralarında sıralanır · renk = o günkü sıra (${HEAT_SMOOTH} günlük ortalama) · satırlar bugünkü sıraya göre${heatHD.reg?" · en üstteki sabit şerit = Risk İştahı rejimi (yeşil Risk-On · sarı Nötr · kırmızı Risk-Off), sağında S&P 500 3A momentumu":""} · Δ1A = 1 ay önceki sıraya göre değişim · üzerine gel → detay</div>`;
       }
     }
   }
