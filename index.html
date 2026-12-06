@@ -798,6 +798,29 @@
   :root[data-skin="pastel"] .flash{background:#fff;border-color:#E07AA3;border-radius:999px}
   :root[data-skin="pastel"] ::selection{background:rgba(249,211,224,.9)}
   /* ---------- Fon Akışı (💧) paneli ---------- */
+  /* ---------- Quant · Sektör Panosu (quant.json) ---------- */
+  .q-ctrls{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+  .q-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .q-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+  .q-card{background:var(--surface);border:1px solid var(--line-cool);border-radius:12px;padding:12px 14px;min-width:0}
+  .q-hd{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+  .q-rk{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--muted)}
+  .q-nm{font-weight:650;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+  .q-st{font-size:11px;color:var(--muted);white-space:nowrap}
+  .q-st i,.q-leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+  .q-chart{display:block;width:100%;height:92px;border-radius:6px}
+  .q-chart polyline{fill:none;stroke:var(--text);stroke-width:1.7;vector-effect:non-scaling-stroke}
+  .q-chart line{stroke:var(--faint);stroke-dasharray:2 4;vector-effect:non-scaling-stroke}
+  .q-mr{display:grid;grid-template-columns:repeat(4,1fr);margin:8px 0 9px;padding-bottom:9px;border-bottom:1px solid var(--line-cool)}
+  .q-mr i{font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--faint);margin-right:5px}
+  .q-mr b{font-family:var(--mono);font-size:12px;font-weight:600}
+  .q-card .up{color:var(--good)}.q-card .down{color:var(--bad)}.q-card .na{color:var(--faint)}
+  .q-evs{display:grid;grid-template-columns:1fr 1fr;gap:3px 16px}
+  .q-ev{display:grid;grid-template-columns:1fr 14px 58px;align-items:center;font-size:11.5px}
+  .q-ev .k{color:var(--muted);white-space:nowrap}.q-ev .s{font-size:10px;text-align:center}.q-ev .v{font-family:var(--mono);text-align:right}
+  .q-row{display:flex;justify-content:space-between;gap:10px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line-cool);font-size:11.5px;color:var(--muted)}
+  .q-row b{font-weight:600;color:var(--text);text-align:right}
+  .q-leg{display:inline-flex;gap:12px;font-size:11px;color:var(--muted);margin-left:auto;flex-wrap:wrap}
   .akis-ctrls{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
   .akis-seg{display:flex;gap:3px;background:var(--ground);border:1px solid var(--line-cool);border-radius:7px;padding:3px}
   .akiswin{background:none;border:none;color:var(--muted);border-radius:5px;padding:5px 13px;font-family:var(--mono);font-size:12px}
@@ -834,6 +857,7 @@
     <button class="btn primary" id="newsBtn" title="Haber akışı">📰 Haberler</button>
     <button class="btn primary" id="reportsBtn" title="Raporlar">📄 Raporlar</button>
     <button class="btn primary" id="fonBtn" title="BVV / BTK fon portföyü">💼 Fon Portföyü</button>
+    <button class="btn primary" id="quantBtn" title="Quant — sektör panosu: momentum, rejim, fiyat dışı kanıt, bilanço takvimi">◆ Quant</button>
     <button class="btn primary" id="akisBtn" title="ETF fon akışı — sektöre para giriş/çıkışı">💧 Fon Akışı</button>
     <button class="btn primary" id="shortBtn" title="Short Radar — short interest azalan/artan, kadran ve sektörel">🎯 Short Radar</button>
     <button class="btn primary" id="optBtn" title="Option Screener — opsiyon konumlanma (P/C OI, IV/skew, max pain), sahiplik & insider · ABD hisseleri">📊 Options</button>
@@ -909,6 +933,15 @@
     <button class="modal-x" data-close="tarama" title="Kapat">✕</button>
     <div class="sheet-head"><h3>📈 Haftalık Sektör Bülteni — Rotasyon</h3><div id="taramaMeta" class="regime-meta"></div></div>
     <div class="sheet-body" id="taramaBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="quantModal" hidden>
+  <div class="modal-bg" data-close="quant"></div>
+  <div class="modal-card big" style="width:min(1480px,96vw);max-height:92vh">
+    <button class="modal-x" data-close="quant" title="Kapat">✕</button>
+    <div class="sheet-head"><h3>◆ Quant — Sektör Panosu</h3><div id="quantMeta" class="regime-meta"></div></div>
+    <div class="sheet-body" id="quantBody"></div>
   </div>
 </div>
 
@@ -1349,7 +1382,7 @@ async function writeNow(){
   try{const f=await fileHandle.getFile();lastMod=f.lastModified;}catch(e){}
 }
 /* ================= GitHub canlı senkron ================= */
-const GH={user:"laraarin",repo:"sektor-masasi",branch:"main",dataFile:"sektor-masasi-veri.json",priceFile:"piyasa-verileri.json",newsFile:"haberler.json",regimeFile:"rejim.json",regimeChartFile:"rejim_spx.png",fonFile:"fon_portfoy.json",taramaFile:"sektor-tarama.json",akisFile:"sektor_akis.json",raporFiles:{BV1:"bv1-rapor.json",BVD:"bvd-rapor.json"},trHisseFile:"tr-hisse-verileri.json",shortFile:"short-interest.json",optionFile:"option-screening.json",sepetFile:"rotasyon-sepet.json",notesFile:"grafik-notlari.json"};
+const GH={user:"laraarin",repo:"sektor-masasi",branch:"main",dataFile:"sektor-masasi-veri.json",priceFile:"piyasa-verileri.json",newsFile:"haberler.json",regimeFile:"rejim.json",regimeChartFile:"rejim_spx.png",fonFile:"fon_portfoy.json",taramaFile:"sektor-tarama.json",akisFile:"sektor_akis.json",quantFile:"quant.json",raporFiles:{BV1:"bv1-rapor.json",BVD:"bvd-rapor.json"},trHisseFile:"tr-hisse-verileri.json",shortFile:"short-interest.json",optionFile:"option-screening.json",sepetFile:"rotasyon-sepet.json",notesFile:"grafik-notlari.json"};
 let ghToken=localStorage.getItem("sm-gh-token")||"";
 let dataSha=null, priceCommit=null, newsCommit=null, ghWriteTimer=null, ghPollTimer=null, ghBusy=false;
 let baseState=null, pendingWrite=false, updating=false, updTimer=null;  // merge + güncelle butonu
@@ -1358,6 +1391,8 @@ let regimeData=null, regimeCommit=null;  // rejim.json (Risk İştahı rejim ban
 let regimeChartUrl=null, regimeChartCommit=null;  // rejim_spx.png (rozete tıklayınca açılan grafik)
 let fonData=null, fonCommit=null, fonFund="ALL";  // fon_portfoy.json (BVV/BTK pozisyonları, fon-portfoy-uret.py üretir)
 let taramaData=null, taramaCommit=null;  // sektor-tarama.json (haftalık sektör rotasyon taraması, Actions Çar & Cum üretir)
+let quantData=null, quantCommit=null;  // quant.json (sektör panosu: momentum, rejim, kanıt, bilanço — quant-uret.py üretir)
+let quantReg=localStorage.getItem("sm-quantreg")==="spx"?"spx":"own";   // grafiğin arkasındaki rejim bandı: own = sektörün kendi rejimi · spx = S&P Risk İştahı
 let akisData=null, akisCommit=null, akisWin="1h";  // sektor_akis.json (ETF fon akışı, fon-akis-uret.py üretir)
 let trRapors={}, trRaporCommits={};  // fon kodu -> rapor json (fon-rapor-uret.py üretir)
 let trHisseData=null, trHisseCommit=null;  // tr-hisse-verileri.json (TR hisse fiyat/finansal/grafik/özet)
@@ -1446,6 +1481,13 @@ async function ghLoadTarama(){
   const txt=await r.text();
   if(txt.trim()){const d=JSON.parse(txt);if(d&&d.latest)taramaData=d;}
   taramaCommit=await ghLatestCommit(GH.taramaFile);
+}
+async function ghLoadQuant(){
+  const r=await ghApi("/contents/"+GH.quantFile+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders({Accept:"application/vnd.github.raw"}),cache:"no-store"});
+  if(!r.ok)return;
+  const txt=await r.text();
+  if(txt.trim()){const d=JSON.parse(txt);if(d&&d.sectors)quantData=d;}
+  quantCommit=await ghLatestCommit(GH.quantFile);
 }
 async function ghLoadAkis(){
   const r=await ghApi("/contents/"+GH.akisFile+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders({Accept:"application/vnd.github.raw"}),cache:"no-store"});
@@ -1544,6 +1586,8 @@ function startGitPoll(){
       if(fc&&fc!==fonCommit){await ghLoadFon();if(!document.getElementById("fonModal").hidden)renderFon();flash("Fon portföyü güncellendi");}
       const tc=await ghLatestCommit(GH.taramaFile);
       if(tc&&tc!==taramaCommit){await ghLoadTarama();if(!document.getElementById("taramaModal").hidden)renderTarama();flash("Sektör taraması güncellendi");}
+      if(quantData){const qc=await ghLatestCommit(GH.quantFile);
+        if(qc&&qc!==quantCommit){await ghLoadQuant();if(!document.getElementById("quantModal").hidden)renderQuant();flash("Quant panosu güncellendi");}}
       const ac=await ghLatestCommit(GH.akisFile);
       if(ac&&ac!==akisCommit){await ghLoadAkis();if(!document.getElementById("akisModal").hidden)renderAkis();flash("Fon akışı güncellendi");}
       const sc=await ghLatestCommit(GH.shortFile);
@@ -4139,6 +4183,62 @@ function renderTarama(){
     <div class="fon-sub-lbl" style="margin-top:10px">Δ ivme = bu taramanın 1H getirisi − önceki tarama · Breadth = sektörde artıda olan hisse % · vs ${esc(taramaData.benchmark)} = benchmark'a göre 1H ayrışma. Tarama Çar & Cum otomatik güncellenir.</div>`;
 }
 /* ---------- Fon Akışı (ETF giriş/çıkış) ---------- */
+/* ================= Quant · Sektör Panosu ================= */
+// Her sektör bir kart: 6 aylık eşit ağırlıklı endeks (arkada rejim bandı), 1H/1A/3A/6A momentum,
+// fiyat + fiyat dışı kanıt satırları ve bilanço takvimi. Veri: quant.json (quant-uret.py, Actions).
+function openQuant(){document.getElementById("quantModal").hidden=false;renderQuant();
+  if(ghReady())ghLoadQuant().then(()=>{if(!document.getElementById("quantModal").hidden)renderQuant();}).catch(()=>{});}
+function closeQuant(){document.getElementById("quantModal").hidden=true;}
+function qNum(v,d){return v==null?"—":((v>=0?"+":"")+Number(v).toFixed(d==null?1:d)).replace(".",",");}
+function qChart(idx,reg){
+  const W=340,H=92,v=idx.filter(x=>x!=null);if(v.length<2)return "";
+  let lo=Math.min(...v),hi=Math.max(...v);const pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;
+  const n=idx.length,X=i=>i*W/(n-1),Y=x=>H-(x-lo)/(hi-lo)*H;
+  let bands="";
+  if(reg){let i=0;while(i<n){let j=i;while(j<n&&reg[j]===reg[i])j++;
+    if(reg[i]!=null)bands+=`<rect x="${X(i).toFixed(1)}" width="${(X(Math.min(j,n-1))-X(i)+.5).toFixed(1)}" height="${H}" fill="${REGIME_COL[reg[i]]}" opacity="${isLight()?.16:.2}"/>`;
+    i=j;}}
+  const base=(lo<100&&hi>100)?`<line x1="0" x2="${W}" y1="${Y(100).toFixed(1)}" y2="${Y(100).toFixed(1)}"/>`:"";
+  const pts=idx.map((x,i)=>x==null?"":X(i).toFixed(1)+","+Y(x).toFixed(1)).join(" ");
+  return `<svg class="q-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${bands}${base}<polyline points="${pts}"/></svg>`;
+}
+function qEarn(e,n){
+  if(!e)return `<span>Bilanço takvimi</span><b class="na" style="color:var(--faint)">veri bekleniyor</b>`;
+  const days=(quantData&&quantData.earnDays)||14;
+  const dm=d=>parseInt(d.slice(8,10))+" "+MONTHS_TR[parseInt(d.slice(5,7))-1];
+  if(!e.next14)return `<span>Bilanço · ${days} gün</span><b style="color:var(--muted);font-weight:500">yok${e.first?" · sıradaki "+dm(e.first.d):""}</b>`;
+  const f=e.list&&e.list[0],fd=f?parseInt(f.d.slice(8,10))+" "+MONTHS_TR[parseInt(f.d.slice(5,7))-1]:"";
+  const tip=(e.list||[]).map(x=>x.t+" · "+parseInt(x.d.slice(8,10))+" "+MONTHS_TR[parseInt(x.d.slice(5,7))-1]).join("\n");
+  return `<span>Bilanço · ${days} gün</span><b title="${esc(tip)}">${e.next14} / ${e.n||n} şirket${fd?" · ilk "+fd:""}</b>`;
+}
+function renderQuant(){
+  const body=document.getElementById("quantBody"),meta=document.getElementById("quantMeta");
+  if(!quantData||!quantData.sectors){body.innerHTML=`<div class="fon-empty">Quant verisi yok. GitHub'a bağlan; veri <code>quant-uret.py</code> ile üretilir (her iş günü OHLC güncellemesinden sonra otomatik).</div>`;meta.textContent="";return;}
+  let lbl="";if(quantData.asOf){const d=quantData.asOf;lbl="Veri: "+heatDate(d);}
+  meta.textContent=lbl;
+  const spx=quantReg==="spx",dates=quantData.dates||[];
+  const spxReg=spx&&regimeData?dates.map(d=>regimeAt(d)):null;
+  const names=spx?REGIME_NAMES_TR:["Yükseliş","Nötr","Düşüş"];
+  const seg=`<span class="q-lbl">Rejim bandı</span><div class="akis-seg"><button class="akiswin ${spx?'on':''}" data-qr="spx">S&amp;P Risk İştahı</button><button class="akiswin ${spx?'':'on'}" data-qr="own">Sektörün kendi rejimi</button></div>`;
+  const leg=`<span class="q-leg">${names.map((nm,i)=>`<span><i style="background:${REGIME_COL[i]}"></i>${nm}</span>`).join("")}</span>`;
+  const sym={"1":["▲","var(--good)"],"0":["●","var(--muted)"],"-1":["▼","var(--bad)"]};
+  const mc=(l,v)=>`<span><i>${l}</i><b class="${v==null?'na':(v>=0?'up':'down')}">${qNum(v)}${v==null?'':'%'}</b></span>`;
+  const cards=quantData.sectors.map(s=>{
+    const ev=(s.ev||[]).map(e=>{const y=e.s==null?["·","var(--faint)"]:sym[String(e.s)];
+      const val=e.v!=null?esc(e.v):(e.n==null?"veri yok":qNum(e.n,e.u==="%"&&Math.abs(e.n)>=10?0:1)+(e.u||""));
+      return `<div class="q-ev"><span class="k">${esc(e.k)}</span><span class="s" style="color:${y[1]}">${y[0]}</span><span class="v"${e.s==null?' style="color:var(--faint)"':''}>${val}</span></div>`;}).join("");
+    const st=s.state,m=s.mom||{};
+    return `<div class="q-card"><div class="q-hd"><span class="q-rk">#${s.rank}</span><span class="q-nm" title="${esc(s.name)}">${esc(s.name)}</span><span class="q-st" title="Sektörün kendi rejimi (bugün)"><i style="background:${REGIME_COL[st]}"></i>${["Yükseliş","Nötr","Düşüş"][st]}</span></div>
+      ${qChart(s.idx||[],spx?spxReg:s.reg)}
+      <div class="q-mr">${mc("1H",m["1h"])}${mc("1A",m["1a"])}${mc("3A",m["3a"])}${mc("6A",m["6a"])}</div>
+      <div class="q-evs">${ev}</div>
+      <div class="q-row"><span>Kanıt</span><b><span class="up">${s.pos} olumlu</span> · <span class="down">${s.neg} olumsuz</span></b></div>
+      <div class="q-row">${qEarn(s.earn,s.n)}</div></div>`;}).join("");
+  body.innerHTML=`<div class="q-ctrls">${seg}${leg}</div>${spx&&!regimeData?'<div class="akis-note" style="margin-bottom:10px">Risk İştahı verisi yüklenmedi — bantlar gösterilemiyor.</div>':''}
+    <div class="q-grid">${cards}</div>
+    <div class="fon-sub-lbl" style="margin-top:12px">Grafik: eşit ağırlıklı sektör endeksi, son 6 ay (kesik çizgi = dönem başı) · sıra: 3 aylık getiri · sektörün kendi rejimi = endeks 50g ortalamanın üstünde + ortalama yükseliyor + hisselerin ≥%50'si 50g üstünde (üçü Yükseliş, ikisi Nötr, daha azı Düşüş) · kanıt satırları: ▲ olumlu · ● nötr · ▼ olumsuz; eşikler kural tabanlıdır, tahmin değildir · Fon akışı ETF varlığından dolaylı hesaplanır ve gürültülüdür; analist hedefi düşen sektörlerde geç güncellenir.</div>`;
+  body.querySelectorAll("[data-qr]").forEach(b=>b.onclick=()=>{quantReg=b.dataset.qr;localStorage.setItem("sm-quantreg",quantReg);renderQuant();});
+}
 function openAkis(){document.getElementById("akisModal").hidden=false;renderAkis();if(!akisData&&ghReady())ghLoadAkis().then(()=>{if(!document.getElementById("akisModal").hidden)renderAkis();}).catch(()=>{});}
 function closeAkis(){document.getElementById("akisModal").hidden=true;}
 
@@ -4802,6 +4902,7 @@ document.getElementById("newsBtn").onclick=()=>openNews("");
 document.getElementById("reportsBtn").onclick=openReports;
 document.getElementById("fonBtn").onclick=openFon;
 document.getElementById("akisBtn").onclick=openAkis;
+document.getElementById("quantBtn").onclick=openQuant;
 document.getElementById("shortBtn").onclick=openShort;
 document.querySelectorAll('#shortModal [data-srtab]').forEach(b=>b.onclick=()=>{shortRadar.tab=b.dataset.srtab;renderShort();});
 document.querySelectorAll('#shortModal [data-srwin]').forEach(b=>b.onclick=()=>{shortRadar.win=b.dataset.srwin;renderShort();});
@@ -4981,11 +5082,12 @@ document.querySelectorAll('[data-close="regime"]').forEach(el=>el.onclick=closeR
 document.querySelectorAll('[data-close="fon"]').forEach(el=>el.onclick=closeFon);
 document.querySelectorAll('[data-close="tarama"]').forEach(el=>el.onclick=closeTarama);
 document.querySelectorAll('[data-close="akis"]').forEach(el=>el.onclick=closeAkis);
+document.querySelectorAll('[data-close="quant"]').forEach(el=>el.onclick=closeQuant);
 document.querySelectorAll('[data-close="short"]').forEach(el=>el.onclick=closeShort);
 document.querySelectorAll('[data-close="tr"]').forEach(el=>el.onclick=closeTR);
 document.querySelectorAll('[data-close="trd"]').forEach(el=>el.onclick=closeTRDetail);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.getElementById("regimeModal").hidden)closeRegimeModal();});
-document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!document.getElementById("newsModal").hidden)closeNews();else if(!document.getElementById("reportsModal").hidden)closeReports();else if(!document.getElementById("fonModal").hidden)closeFon();else if(!document.getElementById("taramaModal").hidden)closeTarama();else if(!document.getElementById("akisModal").hidden)closeAkis();else if(!document.getElementById("shortModal").hidden)closeShort();else if(!document.getElementById("trDetail").hidden)closeTRDetail();else if(!document.getElementById("trSheet").hidden)closeTR();});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!document.getElementById("newsModal").hidden)closeNews();else if(!document.getElementById("reportsModal").hidden)closeReports();else if(!document.getElementById("fonModal").hidden)closeFon();else if(!document.getElementById("taramaModal").hidden)closeTarama();else if(!document.getElementById("quantModal").hidden)closeQuant();else if(!document.getElementById("akisModal").hidden)closeAkis();else if(!document.getElementById("shortModal").hidden)closeShort();else if(!document.getElementById("trDetail").hidden)closeTRDetail();else if(!document.getElementById("trSheet").hidden)closeTR();});
 
 /* ---------- startup ---------- */
 async function init(){
