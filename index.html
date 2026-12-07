@@ -821,6 +821,52 @@
   .q-row{display:flex;justify-content:space-between;gap:10px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line-cool);font-size:11.5px;color:var(--muted)}
   .q-row b{font-weight:600;color:var(--text);text-align:right}
   .q-leg{display:inline-flex;gap:12px;font-size:11px;color:var(--muted);margin-left:auto;flex-wrap:wrap}
+  .q-card{cursor:pointer;transition:border-color .12s}
+  .q-card:hover{border-color:var(--accent)}
+  .q-back{background:none;border:1px solid var(--line-cool);color:var(--muted);border-radius:7px;padding:5px 11px;font-size:12px}
+  .q-back:hover{color:var(--text);border-color:var(--accent)}
+  .q-title{font-size:16px;font-weight:650}
+  .qd-g1{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(280px,1fr);gap:12px;margin-bottom:12px}
+  .qd-g2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.8fr) minmax(0,1.2fr);gap:12px}
+  @media(max-width:1000px){.qd-g1,.qd-g2{grid-template-columns:1fr}}
+  .qd-box{background:var(--surface);border:1px solid var(--line-cool);border-radius:12px;padding:13px 15px;min-width:0}
+  .qd-h{font-size:10.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+  .qd-h em{font-style:normal;text-transform:none;letter-spacing:0;color:var(--faint);font-size:11px;margin-left:8px}
+  .qd-plot{position:relative}
+  .qd-svg{display:block;width:100%;height:auto}
+  .qd-svg text{font-family:var(--mono);font-size:10px;fill:var(--faint)}
+  .qd-svg .lb{font-size:11.5px;font-weight:600;fill:var(--text)}
+  .qd-svg .grid{stroke:var(--line-cool);stroke-width:1}
+  .qd-svg .idx{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round}
+  .qd-svg .ma{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4}
+  .qd-svg .bd{fill:none;stroke:var(--muted);stroke-width:1;opacity:.55}
+  .qd-svg .ext{fill:none;stroke:var(--accent-2);stroke-width:2;stroke-linejoin:round}
+  .qd-svg .ref{stroke:var(--muted);stroke-dasharray:3 4;opacity:.7}
+  .qd-svg .cross{stroke:var(--text);opacity:.45;stroke-width:1}
+  .qd-lg{display:flex;gap:16px;font-size:11px;color:var(--muted);margin:0 0 4px 44px;flex-wrap:wrap}
+  .qd-lg i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+  .qd-mom{border-collapse:collapse;font-family:var(--mono);font-size:12px}
+  .qd-mom th{font-weight:500;font-size:9.5px;letter-spacing:.08em;color:var(--faint);padding:2px 12px;text-align:right}
+  .qd-mom td{padding:3px 12px;text-align:right;border-top:1px solid var(--line-cool)}
+  .qd-mom td:first-child,.qd-mom th:first-child{text-align:left;font-family:var(--sans);color:var(--muted);padding-left:0}
+  .qd-box .up{color:var(--good)}.qd-box .down{color:var(--bad)}
+  .qd-kv{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:4px 0;color:var(--muted)}
+  .qd-kv b{color:var(--text);font-family:var(--mono);font-weight:600}
+  .qd-tbl{width:100%;border-collapse:collapse;font-size:12px}
+  .qd-tbl th{text-align:right;color:var(--faint);font-weight:500;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;padding:4px 6px}
+  .qd-tbl td{text-align:right;padding:5px 6px;border-top:1px solid var(--line-cool);font-family:var(--mono)}
+  .qd-tbl td:first-child,.qd-tbl th:first-child{text-align:left;font-family:var(--sans)}
+  .qd-tbl tr.cur td{background:rgba(233,165,60,.12);font-weight:600}
+  .qd-cr{display:grid;grid-template-columns:62px 1fr 54px 78px 52px;gap:8px;align-items:center;padding:3px 0;font-family:var(--mono);font-size:11.5px}
+  .qd-cr .t{font-weight:600;font-size:12px;cursor:pointer}.qd-cr .t:hover{color:var(--accent)}
+  .qd-cr .bar{height:12px;display:flex}.qd-cr .bar i{display:block;height:100%;background:var(--accent-2);border-radius:0 4px 4px 0}
+  .qd-cr .bar.neg{justify-content:flex-end}.qd-cr .bar.neg i{background:var(--bad);border-radius:4px 0 0 4px}
+  .qd-cr span{text-align:right}.qd-cr .t{text-align:left}.qd-cr.h{color:var(--faint);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase}
+  .qd-nw{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line-cool)}
+  .qd-nw .tk{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--accent-2);cursor:pointer}
+  .qd-nw a{color:var(--text);text-decoration:none;font-size:12px;line-height:1.35}.qd-nw a:hover{color:var(--accent)}
+  .qd-nw .mt{font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:1px}
+  .qd-note{color:var(--muted);font-size:11.5px;margin-top:8px;line-height:1.5}
   .akis-ctrls{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
   .akis-seg{display:flex;gap:3px;background:var(--ground);border:1px solid var(--line-cool);border-radius:7px;padding:3px}
   .akiswin{background:none;border:none;color:var(--muted);border-radius:5px;padding:5px 13px;font-family:var(--mono);font-size:12px}
@@ -1392,6 +1438,7 @@ let regimeChartUrl=null, regimeChartCommit=null;  // rejim_spx.png (rozete tıkl
 let fonData=null, fonCommit=null, fonFund="ALL";  // fon_portfoy.json (BVV/BTK pozisyonları, fon-portfoy-uret.py üretir)
 let taramaData=null, taramaCommit=null;  // sektor-tarama.json (haftalık sektör rotasyon taraması, Actions Çar & Cum üretir)
 let quantData=null, quantCommit=null;  // quant.json (sektör panosu: momentum, rejim, kanıt, bilanço — quant-uret.py üretir)
+let quantSel=null;   // seçili sektör adı → detay ekranı (null = kart panosu)
 let quantReg=localStorage.getItem("sm-quantreg")==="spx"?"spx":"own";   // grafiğin arkasındaki rejim bandı: own = sektörün kendi rejimi · spx = S&P Risk İştahı
 let akisData=null, akisCommit=null, akisWin="1h";  // sektor_akis.json (ETF fon akışı, fon-akis-uret.py üretir)
 let trRapors={}, trRaporCommits={};  // fon kodu -> rapor json (fon-rapor-uret.py üretir)
@@ -3475,6 +3522,7 @@ document.getElementById("fileInput").onchange=(e)=>{
 };
 document.getElementById("modalX").onclick=closeChart;
 document.getElementById("modalBg").onclick=closeChart;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")window._chartOpenAtKey=!document.getElementById("chartModal").hidden;},true);   // Quant: Esc önce grafiği kapatsın, detayı değil
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.getElementById("chartModal").hidden)closeChart();});
 
 /* ================= HABER & RAPOR ================= */
@@ -4189,6 +4237,117 @@ function renderTarama(){
 function openQuant(){document.getElementById("quantModal").hidden=false;renderQuant();
   if(ghReady())ghLoadQuant().then(()=>{if(!document.getElementById("quantModal").hidden)renderQuant();}).catch(()=>{});}
 function closeQuant(){document.getElementById("quantModal").hidden=true;}
+function qOpenChart(t){document.getElementById("chartModal").style.zIndex=96;openChart(t);}   // grafik, Quant penceresinin üstünde açılsın
+function qDM(d){return parseInt(d.slice(8,10))+" "+MONTHS_TR[parseInt(d.slice(5,7))-1];}
+// Detay grafiği: çizgiler + (isteğe bağlı) rejim bantları, yatay referanslar; ortak x ekseni (tarih)
+function qdPlot(o){
+  const W=900,H=o.h,pl=44,pr=70,pt=10,pb=22,n=o.dates.length,lo=o.lo,hi=o.hi;
+  const X=i=>pl+i*(W-pl-pr)/(n-1),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb),f=x=>x.toFixed(1);
+  let g="";
+  if(o.reg){let i=0;while(i<n){let j=i;while(j<n&&o.reg[j]===o.reg[i])j++;
+    if(o.reg[i]!=null)g+=`<rect x="${f(X(i))}" y="${pt}" width="${f(X(Math.min(j,n-1))-X(i)+.5)}" height="${H-pt-pb}" fill="${REGIME_COL[o.reg[i]]}" opacity="${isLight()?.15:.17}"/>`;i=j;}}
+  (o.zones||[]).forEach(z=>{const a=Math.min(z[1],hi),b=Math.max(z[0],lo);if(a>b)g+=`<rect x="${pl}" y="${f(Y(a))}" width="${W-pl-pr}" height="${f(Y(b)-Y(a))}" fill="${z[2]}"/>`;});
+  for(let k=0;k<=4;k++){const v=lo+k*(hi-lo)/4;g+=`<line class="grid" x1="${pl}" x2="${W-pr}" y1="${f(Y(v))}" y2="${f(Y(v))}"/><text x="${pl-8}" y="${f(Y(v)+3.5)}" text-anchor="end">${o.fmt(v)}</text>`;}
+  let lm=null;o.dates.forEach((d,i)=>{const m=d.slice(5,7);if(m!==lm){if(lm!==null)g+=`<text x="${f(X(i)+3)}" y="${H-6}">${MONTHS_TR[parseInt(m)-1]}</text><line class="grid" x1="${f(X(i))}" x2="${f(X(i))}" y1="${pt}" y2="${H-pb}"/>`;lm=m;}});
+  (o.refs||[]).forEach(r=>{if(r[0]>lo&&r[0]<hi)g+=`<line class="ref" x1="${pl}" x2="${W-pr}" y1="${f(Y(r[0]))}" y2="${f(Y(r[0]))}"/><text x="${W-pr+6}" y="${f(Y(r[0])+3.5)}">${r[1]}</text>`;});
+  o.series.forEach(sr=>{const pts=sr[0].map((v,i)=>v==null?null:f(X(i))+","+f(Y(Math.max(lo,Math.min(hi,v))))).filter(Boolean).join(" ");g+=`<polyline class="${sr[1]}" points="${pts}"/>`;});
+  const lv=o.series[0][0][n-1];
+  if(lv!=null)g+=`<circle cx="${f(X(n-1))}" cy="${f(Y(lv))}" r="4" fill="${o.dot}" stroke="var(--surface)" stroke-width="2"/><text class="lb" x="${f(X(n-1)+9)}" y="${f(Y(lv)-7)}">${o.last}</text>`;
+  g+=`<line class="cross" x1="0" x2="0" y1="${pt}" y2="${H-pb}" style="display:none"/>`;
+  return `<svg class="qd-svg" viewBox="0 0 ${W} ${H}" data-pl="${pl}" data-pr="${pr}" data-w="${W}">${g}</svg>`;
+}
+function renderQuantDetail(s){
+  const body=document.getElementById("quantBody");
+  const spx=quantReg==="spx",dates=quantData.dates||[],n=dates.length;
+  const reg=spx?(regimeData?dates.map(d=>regimeAt(d)):null):s.reg;
+  const names=spx?REGIME_NAMES_TR:["Yükseliş","Nötr","Düşüş"],own=["Yükseliş","Nötr","Düşüş"];
+  const seg=`<span class="q-lbl">Rejim bandı</span><div class="akis-seg"><button class="akiswin ${spx?'on':''}" data-qr="spx">S&amp;P Risk İştahı</button><button class="akiswin ${spx?'':'on'}" data-qr="own">Sektörün kendi rejimi</button></div>`;
+  const leg=`<span class="q-leg">${names.map((nm,i)=>`<span><i style="background:${REGIME_COL[i]}"></i>${nm}</span>`).join("")}</span>`;
+  // ±2 ATR bandı (50g ortalamanın etrafında)
+  const up=s.ma.map((m,i)=>m==null||s.atrs[i]==null?null:m*(1+2*s.atrs[i]/100)),dn=s.ma.map((m,i)=>m==null||s.atrs[i]==null?null:m*(1-2*s.atrs[i]/100));
+  const all=s.idx.concat(up,dn).filter(v=>v!=null);let lo=Math.min(...all),hi=Math.max(...all);const pad=(hi-lo)*.06;lo-=pad;hi+=pad;
+  const c1=qdPlot({h:270,dates,lo,hi,reg,fmt:v=>v.toFixed(0),series:[[s.idx,"idx"],[s.ma,"ma"],[up,"bd"],[dn,"bd"]],dot:"var(--accent)",last:s.idx[n-1]!=null?s.idx[n-1].toFixed(0):""});
+  const ev_=s.ext.filter(v=>v!=null),elo=Math.min(-4,Math.floor(Math.min(...ev_))),ehi=elo+4*Math.ceil((Math.max(6,Math.max(...ev_)+1)-elo)/4);
+  const c2=qdPlot({h:150,dates,lo:elo,hi:ehi,fmt:v=>(v>0?"+":"")+v.toFixed(0),series:[[s.ext,"ext"]],dot:"var(--accent-2)",
+    zones:[[3,ehi,hexA(REGIME_COL[2],.13)],[elo,-2,hexA(REGIME_COL[0],.11)]],refs:[[0,"50g ort."],[3,"+3 ATR"]],last:qNum(s.extNow)+" ATR"});
+  // momentum mini tablosu (sektör · S&P 500 · fark)
+  const ks=[["1h","1H"],["1a","1A"],["3a","3A"],["6a","6A"]],sp=(quantData.spy&&quantData.spy.mom)||{};
+  const td=v=>`<td class="${v==null?'':(v>=0?'up':'down')}">${qNum(v)}${v==null?'':'%'}</td>`;
+  const mom=`<table class="qd-mom"><tr><th></th>${ks.map(k=>`<th>${k[1]}</th>`).join("")}</tr>
+    <tr><td>Sektör</td>${ks.map(k=>td(s.mom[k[0]])).join("")}</tr><tr><td>S&amp;P 500</td>${ks.map(k=>td(sp[k[0]])).join("")}</tr>
+    <tr><td>Fark</td>${ks.map(k=>td(s.mom[k[0]]!=null&&sp[k[0]]!=null?s.mom[k[0]]-sp[k[0]]:null)).join("")}</tr></table>`;
+  // kanıt
+  const sym={"1":["▲","var(--good)"],"0":["●","var(--muted)"],"-1":["▼","var(--bad)"]};
+  const ev=(s.ev||[]).map(e=>{const y=e.s==null?["·","var(--faint)"]:sym[String(e.s)];
+    const val=e.v!=null?esc(e.v):(e.n==null?"veri yok":qNum(e.n,e.u==="%"&&Math.abs(e.n)>=10?0:1)+(e.u||""));
+    return `<div class="q-ev" style="grid-template-columns:1fr 16px 70px;padding:2.5px 0"><span class="k">${esc(e.k)}</span><span class="s" style="color:${y[1]}">${y[0]}</span><span class="v">${val}</span></div>`;}).join("");
+  const peak=Math.max(...s.idx.filter(v=>v!=null)),dd=s.idx[n-1]!=null?(s.idx[n-1]/peak-1)*100:null;
+  // "bu seviyeden alınır mı"
+  const st=quantData.extStats||[],lab=b=>b.lo<-50?"−1 ATR altı":(b.hi>50?"+3 ATR üstü":(b.lo<0?"−":"+")+Math.abs(b.lo)+" … +"+b.hi);
+  const cur=st.findIndex(b=>s.extNow!=null&&s.extNow>=b.lo&&s.extNow<b.hi);
+  const cond=st.length?`<table class="qd-tbl"><tr><th>Uzama (alım anında)</th><th>Sonraki 1 ay ort.</th><th>Pozitif</th><th>Gözlem</th></tr>${st.map((b,i)=>`<tr class="${i===cur?'cur':''}"><td>${lab(b)}${i===cur?" ◀ şu an":""}</td><td>${b.mean==null?"—":qNum(b.mean)+"%"}</td><td>${b.pos==null?"—":"%"+b.pos}</td><td style="color:var(--faint)">${Number(b.n).toLocaleString("tr-TR")}</td></tr>`).join("")}</table>`:"";
+  const pe=quantData.persist,yrs=quantData.histDays?(quantData.histDays/252).toFixed(1).replace(".",","):"2";
+  const pers=pe?`<div class="qd-h" style="margin-top:12px">Lider kalır mı? <em>ay sonu 3A sıralaması · ${pe.months} ay</em></div>
+    <div class="qd-kv"><span>İlk 3'teki sektör 1 ay sonra hâlâ ilk 3'te</span><b>%${pe.stay}</b></div>
+    <div class="qd-kv"><span>İlk 3'ün sonraki ay getirisi (ort.)</span><b>${qNum(pe.nextTop)}%</b></div>
+    <div class="qd-kv"><span>Tüm sektörler (ort.)</span><b>${qNum(pe.nextAll)}%</b></div>`:"";
+  // momentumu kim yaratıyor
+  const L=s.lead||[],mx=Math.max(1,...L.map(x=>Math.abs(x.r3||0)));
+  const lead=L.map(x=>`<div class="qd-cr"><span class="t" data-qt="${esc(x.t)}" title="Grafiği aç">${esc(x.t)}</span><span class="bar ${x.r3<0?'neg':''}"><i style="width:${Math.max(2,Math.abs(x.r3)/mx*100).toFixed(0)}%"></i></span><span>${qNum(x.r3,0)}%</span><span style="color:var(--muted)">${qNum(x.c)} puan</span><span class="${x.r1==null?'':(x.r1>=0?'up':'down')}">${qNum(x.r1,0)}${x.r1==null?'':'%'}</span></div>`).join("");
+  const posSum=L.filter(x=>x.r3>0).reduce((a,x)=>a+x.r3,0),top3=L.filter(x=>x.r3>0).slice(0,3).reduce((a,x)=>a+x.r3,0);
+  const conc=posSum>0?`İlk 3 hisse, yükselenlerin toplam getirisinin %${Math.round(top3/posSum*100)}'i.`:"";
+  // bilanço
+  const E=s.earn,ea=E&&E.all&&E.all.length?E.all.map(x=>`<div class="qd-kv"><span class="tk" data-qt="${esc(x.t)}" style="cursor:pointer;font-family:var(--mono);color:var(--text);font-weight:600">${esc(x.t)}</span><b style="font-weight:500">${qDM(x.d)} ${x.d.slice(0,4)}</b></div>`).join(""):`<div class="qd-note">${E?"Yaklaşan bilanço tarihi yok.":"Bilanço takvimi verisi bekleniyor."}</div>`;
+  // haberler (sektör hisselerinin haberleri, en yeni önce)
+  const seen=new Set(),nw=[];L.forEach(x=>pcNewsOf(x.t).forEach(a=>{if(a&&a.title&&!seen.has(a.title)){seen.add(a.title);nw.push(Object.assign({t:x.t},a));}}));
+  nw.sort((a,b)=>(b.time||"").localeCompare(a.time||""));
+  const news=nw.length?nw.slice(0,9).map(a=>`<div class="qd-nw"><span class="tk" data-qt="${esc(a.t)}">${esc(a.t)}</span><div><a href="${esc(a.url||"#")}" target="_blank" rel="noopener">${esc(a.title)}</a><div class="mt">${fmtNewsTime(a.time)}${a.publisher?" · "+esc(a.publisher):""}</div></div></div>`).join(""):`<div class="qd-note">Bu sektör için haber yok.</div>`;
+  body.innerHTML=`<div class="q-ctrls"><button class="q-back" id="qBack">← Sektörler</button><span class="q-title"><span class="q-rk">#${s.rank}</span> ${esc(s.name)}</span>
+      <span class="q-st" title="Sektörün kendi rejimi (bugün)"><i style="background:${REGIME_COL[s.state]}"></i>${own[s.state]}</span>${seg}${leg}</div>
+    <div class="qd-g1"><div class="qd-box"><div class="qd-h">Sektör endeksi <em>eşit ağırlık · ${s.n} hisse · 6 ay önce = 100</em></div>
+        <div class="qd-lg"><span><i style="border-color:var(--accent)"></i>Sektör endeksi</span><span><i style="border-color:var(--muted);border-top-style:dashed"></i>50 günlük ortalama</span><span><i style="border-color:var(--muted);border-top-width:1px;opacity:.6"></i>±2 sektör ATR bandı</span></div>
+        <div class="qd-plot" id="qdPlot">${c1}<div class="qd-h" style="margin-top:10px">Uzama <em>endeksin 50 günlük ortalamadan uzaklığı, sektör ATR'si cinsinden</em></div>${c2}</div></div>
+      <div class="qd-box"><div class="qd-h">Momentum</div>${mom}
+        <div class="qd-h" style="margin-top:14px">Kanıt <em>${s.pos} olumlu · ${s.neg} olumsuz</em></div>${ev}
+        <div class="qd-h" style="margin-top:14px">Risk</div>
+        <div class="qd-kv"><span>Uzama</span><b>${qNum(s.extNow)} ATR</b></div>
+        <div class="qd-kv"><span>Sektör ATR'si (günlük)</span><b>%${s.atr==null?"—":String(s.atr.toFixed(1)).replace(".",",")}</b></div>
+        <div class="qd-kv"><span>6 ay zirvesinden uzaklık</span><b>${dd==null?"—":qNum(dd)+"%"}</b></div>
+        <div class="qd-kv"><span>3A sıra · 1 ayda değişim</span><b>#${s.rank} · ${s.dRank>0?"▲"+s.dRank:(s.dRank<0?"▼"+(-s.dRank):"–")}</b></div></div></div>
+    <div class="qd-g1" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)"><div class="qd-box"><div class="qd-h">Momentumu kim yaratıyor <em>son 3 ay · hisseye tıkla → grafik</em></div>
+        <div class="qd-cr h"><span class="t" style="cursor:default">Hisse</span><span></span><span>3A getiri</span><span>Katkı</span><span>1A</span></div>${lead}<div class="qd-note">${conc}</div></div>
+      <div class="qd-box"><div class="qd-h">Bu seviyeden alınır mı? <em>geçmişte ne oldu</em></div>${cond}
+        <div class="qd-note">Tüm sektörler, son ${yrs} yıl, günlük gözlem (birbiriyle örtüşür). Geçmiş frekanstır, tahmin değildir; uzama tek başına al/sat sinyali değil, pozisyon büyüklüğü için bir ölçüdür.</div>${pers}</div></div>
+    <div class="qd-g1" style="grid-template-columns:minmax(0,.7fr) minmax(0,2fr);margin-bottom:0"><div class="qd-box"><div class="qd-h">Bilanço takvimi <em>sıradaki</em></div>${ea}</div>
+      <div class="qd-box"><div class="qd-h">Sektör haberleri</div>${news}</div></div>`;
+  body.scrollTop=0;
+  document.getElementById("qBack").onclick=()=>{quantSel=null;renderQuant();};
+  body.querySelectorAll("[data-qr]").forEach(b=>b.onclick=()=>{quantReg=b.dataset.qr;localStorage.setItem("sm-quantreg",quantReg);renderQuant();});
+  body.querySelectorAll("[data-qt]").forEach(b=>b.onclick=()=>qOpenChart(b.dataset.qt));
+  // ortak crosshair + tooltip (iki grafik aynı tarihi gösterir)
+  const plot=document.getElementById("qdPlot"),svgs=[...plot.querySelectorAll("svg.qd-svg")];
+  let tip=plot.querySelector(".heat-tip");if(!tip){tip=document.createElement("div");tip.className="heat-tip";tip.hidden=true;plot.appendChild(tip);}
+  const hide=()=>{tip.hidden=true;svgs.forEach(v=>v.querySelector(".cross").style.display="none");};
+  plot.onmouseleave=hide;
+  plot.onmousemove=e=>{
+    const v0=svgs[0],b=v0.getBoundingClientRect(),W=+v0.dataset.w,pl=+v0.dataset.pl,pr=+v0.dataset.pr;
+    const x=(e.clientX-b.left)/b.width*W,i=Math.round((x-pl)/(W-pl-pr)*(n-1));
+    if(i<0||i>=n){hide();return;}
+    const cx=(pl+i*(W-pl-pr)/(n-1)).toFixed(1);
+    svgs.forEach(v=>{const c=v.querySelector(".cross");c.setAttribute("x1",cx);c.setAttribute("x2",cx);c.style.display="";});
+    const rg=reg?reg[i]:null;
+    tip.innerHTML=`<div class="ht-n">${heatDate(dates[i])}</div>
+      <div class="ht-r"><span>Endeks</span><b>${s.idx[i]==null?"—":s.idx[i].toFixed(1).replace(".",",")}</b></div>
+      <div class="ht-r"><span>50g ortalama</span><b>${s.ma[i]==null?"—":s.ma[i].toFixed(1).replace(".",",")}</b></div>
+      <div class="ht-r"><span>Uzama</span><b>${s.ext[i]==null?"—":qNum(s.ext[i])+" ATR"}</b></div>
+      <div class="ht-r"><span>Sektör ATR</span><b>${s.atrs[i]==null?"—":"%"+s.atrs[i].toFixed(1).replace(".",",")}</b></div>
+      <div class="ht-r"><span>Rejim</span><b>${rg==null?"—":names[rg]}</b></div>`;
+    tip.hidden=false;
+    const pb=plot.getBoundingClientRect(),tw=tip.offsetWidth;let lx=e.clientX-pb.left+14,ly=e.clientY-pb.top+14;
+    if(lx+tw>pb.width-4)lx=e.clientX-pb.left-tw-14;
+    tip.style.left=lx+"px";tip.style.top=ly+"px";
+  };
+}
 function qNum(v,d){return v==null?"—":((v>=0?"+":"")+Number(v).toFixed(d==null?1:d)).replace(".",",");}
 function qChart(idx,reg){
   const W=340,H=92,v=idx.filter(x=>x!=null);if(v.length<2)return "";
@@ -4216,6 +4375,9 @@ function renderQuant(){
   if(!quantData||!quantData.sectors){body.innerHTML=`<div class="fon-empty">Quant verisi yok. GitHub'a bağlan; veri <code>quant-uret.py</code> ile üretilir (her iş günü OHLC güncellemesinden sonra otomatik).</div>`;meta.textContent="";return;}
   let lbl="";if(quantData.asOf){const d=quantData.asOf;lbl="Veri: "+heatDate(d);}
   meta.textContent=lbl;
+  if(quantSel){const sel=quantData.sectors.find(x=>x.name===quantSel);
+    if(sel&&sel.atrs&&sel.ma&&sel.ext){renderQuantDetail(sel);return;}
+    quantSel=null;}
   const spx=quantReg==="spx",dates=quantData.dates||[];
   const spxReg=spx&&regimeData?dates.map(d=>regimeAt(d)):null;
   const names=spx?REGIME_NAMES_TR:["Yükseliş","Nötr","Düşüş"];
@@ -4228,7 +4390,7 @@ function renderQuant(){
       const val=e.v!=null?esc(e.v):(e.n==null?"veri yok":qNum(e.n,e.u==="%"&&Math.abs(e.n)>=10?0:1)+(e.u||""));
       return `<div class="q-ev"><span class="k">${esc(e.k)}</span><span class="s" style="color:${y[1]}">${y[0]}</span><span class="v"${e.s==null?' style="color:var(--faint)"':''}>${val}</span></div>`;}).join("");
     const st=s.state,m=s.mom||{};
-    return `<div class="q-card"><div class="q-hd"><span class="q-rk">#${s.rank}</span><span class="q-nm" title="${esc(s.name)}">${esc(s.name)}</span><span class="q-st" title="Sektörün kendi rejimi (bugün)"><i style="background:${REGIME_COL[st]}"></i>${["Yükseliş","Nötr","Düşüş"][st]}</span></div>
+    return `<div class="q-card" data-qs="${esc(s.name)}" title="Detay için tıkla"><div class="q-hd"><span class="q-rk">#${s.rank}</span><span class="q-nm" title="${esc(s.name)}">${esc(s.name)}</span><span class="q-st" title="Sektörün kendi rejimi (bugün)"><i style="background:${REGIME_COL[st]}"></i>${["Yükseliş","Nötr","Düşüş"][st]}</span></div>
       ${qChart(s.idx||[],spx?spxReg:s.reg)}
       <div class="q-mr">${mc("1H",m["1h"])}${mc("1A",m["1a"])}${mc("3A",m["3a"])}${mc("6A",m["6a"])}</div>
       <div class="q-evs">${ev}</div>
@@ -4238,6 +4400,7 @@ function renderQuant(){
     <div class="q-grid">${cards}</div>
     <div class="fon-sub-lbl" style="margin-top:12px">Grafik: eşit ağırlıklı sektör endeksi, son 6 ay (kesik çizgi = dönem başı) · sıra: 3 aylık getiri · sektörün kendi rejimi = endeks 50g ortalamanın üstünde + ortalama yükseliyor + hisselerin ≥%50'si 50g üstünde (üçü Yükseliş, ikisi Nötr, daha azı Düşüş) · kanıt satırları: ▲ olumlu · ● nötr · ▼ olumsuz; eşikler kural tabanlıdır, tahmin değildir · Fon akışı ETF varlığından dolaylı hesaplanır ve gürültülüdür; analist hedefi düşen sektörlerde geç güncellenir.</div>`;
   body.querySelectorAll("[data-qr]").forEach(b=>b.onclick=()=>{quantReg=b.dataset.qr;localStorage.setItem("sm-quantreg",quantReg);renderQuant();});
+  body.querySelectorAll("[data-qs]").forEach(c=>c.onclick=()=>{quantSel=c.dataset.qs;renderQuant();});
 }
 function openAkis(){document.getElementById("akisModal").hidden=false;renderAkis();if(!akisData&&ghReady())ghLoadAkis().then(()=>{if(!document.getElementById("akisModal").hidden)renderAkis();}).catch(()=>{});}
 function closeAkis(){document.getElementById("akisModal").hidden=true;}
@@ -5087,7 +5250,7 @@ document.querySelectorAll('[data-close="short"]').forEach(el=>el.onclick=closeSh
 document.querySelectorAll('[data-close="tr"]').forEach(el=>el.onclick=closeTR);
 document.querySelectorAll('[data-close="trd"]').forEach(el=>el.onclick=closeTRDetail);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.getElementById("regimeModal").hidden)closeRegimeModal();});
-document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!document.getElementById("newsModal").hidden)closeNews();else if(!document.getElementById("reportsModal").hidden)closeReports();else if(!document.getElementById("fonModal").hidden)closeFon();else if(!document.getElementById("taramaModal").hidden)closeTarama();else if(!document.getElementById("quantModal").hidden)closeQuant();else if(!document.getElementById("akisModal").hidden)closeAkis();else if(!document.getElementById("shortModal").hidden)closeShort();else if(!document.getElementById("trDetail").hidden)closeTRDetail();else if(!document.getElementById("trSheet").hidden)closeTR();});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!document.getElementById("newsModal").hidden)closeNews();else if(!document.getElementById("reportsModal").hidden)closeReports();else if(!document.getElementById("fonModal").hidden)closeFon();else if(!document.getElementById("taramaModal").hidden)closeTarama();else if(!document.getElementById("quantModal").hidden){if(window._chartOpenAtKey)return;if(quantSel){quantSel=null;renderQuant();}else closeQuant();}else if(!document.getElementById("akisModal").hidden)closeAkis();else if(!document.getElementById("shortModal").hidden)closeShort();else if(!document.getElementById("trDetail").hidden)closeTRDetail();else if(!document.getElementById("trSheet").hidden)closeTR();});
 
 /* ---------- startup ---------- */
 async function init(){
