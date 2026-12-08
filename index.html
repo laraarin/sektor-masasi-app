@@ -520,49 +520,6 @@
   .rc-tk.up{color:var(--good)}.rc-tk.down{color:var(--bad)}.rc-tk.flat{color:var(--muted)}
   .rc-tk[data-fon-tk]{cursor:pointer}
   .rc-tk[data-fon-tk]:hover{border-color:var(--accent-2)}
-  /* fon özeti PDF (yazdırma) */
-  #fonPrint{display:none}
-  @media print{
-    body{background:#fff !important}
-    body > *{display:none !important}
-    #fonPrint{display:block !important;color:#000;font-family:Arial,Helvetica,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-    #fonPrint .up{color:#178a3a}#fonPrint .down{color:#b3402a}
-    #fonPrint .fp-head h1{font-size:20px;margin:0 0 2px}
-    #fonPrint .fp-meta{color:#000;font-size:12px}
-    #fonPrint h2{font-size:13px;margin:16px 0 6px;border-bottom:1px solid #bbb;padding-bottom:3px}
-    #fonPrint h3{font-size:10.5px;margin:0 0 6px;color:#000;text-transform:uppercase;letter-spacing:.05em}
-    #fonPrint .fp-kpis{display:flex;gap:28px;margin:12px 0 4px}
-    #fonPrint .fp-kpis span{display:block;font-size:10px;color:#000;text-transform:uppercase;letter-spacing:.06em}
-    #fonPrint .fp-kpis b{font-size:18px}
-    #fonPrint .fp-cols{display:flex;gap:24px;margin:10px 0 4px;align-items:flex-start}
-    #fonPrint .fp-col{flex:1;min-width:0}
-    #fonPrint .fp-dist{margin:14px 0 2px}
-    #fonPrint .fp-donutwrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-    #fonPrint .fp-ring{flex:0 0 auto}
-    #fonPrint .fp-legend{display:flex;flex-direction:column;gap:3px;font-size:9px}
-    #fonPrint .fpl-i{display:flex;align-items:center;gap:5px}
-    #fonPrint .fpl-sw{width:9px;height:9px;border-radius:2px;flex:0 0 auto}
-    #fonPrint .fpl-t{flex:1}
-    #fonPrint .fp-bars{display:block;width:100%}
-    #fonPrint .fp-bars svg{width:100%;height:auto}
-    #fonPrint .fpb-col{flex:1;text-align:center;min-width:0}
-    #fonPrint .fpb-plot{position:relative;height:112px;background:linear-gradient(transparent 55px,#cfcfcf 55px,#cfcfcf 57px,transparent 57px)}
-    #fonPrint .fpb-bar{position:absolute;left:50%;transform:translateX(-50%);width:58%;border-radius:3px}
-    #fonPrint .fpb-bar.up{background:#3aa657}
-    #fonPrint .fpb-bar.down{background:#c0503a}
-    #fonPrint .fpb-val{font-size:10px;font-weight:700;margin-top:3px}
-    #fonPrint .fpb-name{font-size:8px;color:#000;line-height:1.15;margin-top:2px}
-    #fonPrint .fp-tbl{width:100%;border-collapse:collapse;font-size:11px}
-    #fonPrint .fp-tbl th{text-align:left;border-bottom:1px solid #999;padding:4px 6px;font-size:9.5px;color:#000;text-transform:uppercase;letter-spacing:.05em}
-    #fonPrint .fp-tbl td{padding:4px 6px;border-bottom:1px solid #eee}
-    #fonPrint .fp-tbl .r{text-align:right}
-    #fonPrint .fp-tbl .up{color:#178a3a}
-    #fonPrint .fp-tbl .down{color:#b3402a}
-    #fonPrint .fp-tbl .tks{color:#000;font-size:9.5px}
-    #fonPrint .fp-foot{margin-top:22px;font-size:9px;color:#000;border-top:1px solid #eee;padding-top:6px}
-    #fonPrint table{page-break-inside:auto}
-    #fonPrint tr{page-break-inside:avoid}
-  }
   .fon-empty{padding:40px 16px;text-align:center;color:var(--muted);font-size:13px}
   /* fon yabancı analizi */
   .yab-hls{display:flex;flex-direction:column;gap:6px;margin:2px 0 12px}
@@ -619,14 +576,10 @@
   .fon-card:hover{border-color:var(--accent-2)}
   .fon-card.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--line)}
   /* fon sheet (ayrı tam ekran sayfa + şifre kilidi) */
-  .fon-sheet{position:fixed;inset:0;z-index:85;background:var(--ground);display:flex;flex-direction:column}
-  .fon-sheet[hidden]{display:none}
   .fon-lock[hidden]{display:none}
   #fonBody[hidden]{display:none}
   .fon-sheet-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:15px 24px;
     border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(27,35,46,.6),rgba(14,19,24,.2));flex:none}
-  .fon-sheet-title{font-size:16px;font-weight:650;letter-spacing:.02em}
-  .fon-sheet-body{flex:1;overflow-y:auto;padding:20px 28px 48px;width:100%;max-width:1360px;margin:0 auto}
   .fon-lock{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
   .fon-lock .fl-card{background:var(--surface);border:1px solid var(--line-cool);border-radius:13px;
     padding:30px 28px;width:min(360px,92vw);text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45)}
@@ -784,7 +737,7 @@
   :root[data-skin="pastel"] .heat-tip{background:#fff;border-color:rgba(236,150,184,.45);border-radius:14px;box-shadow:0 10px 28px rgba(224,122,163,.18)}
   :root[data-skin="pastel"] .modal-card{background:#fff;border-radius:22px;border-color:rgba(236,150,184,.35);box-shadow:0 30px 80px rgba(224,122,163,.22)}
   :root[data-skin="pastel"] .modal-bg{background:rgba(120,70,100,.22)}
-  :root[data-skin="pastel"] .fon-sheet,:root[data-skin="pastel"] .tr-sheet,:root[data-skin="pastel"] .opt-sheet{background:var(--ground)}
+  :root[data-skin="pastel"] .opt-sheet{background:var(--ground)}
   :root[data-skin="pastel"] .fon-card{background:#fff;border-radius:18px;border-color:rgba(236,150,184,.3)}
   :root[data-skin="pastel"] .fon-card.active{background:var(--butter);border-color:#E0C25C}
   :root[data-skin="pastel"] .fon-chip,:root[data-skin="pastel"] .chip{border-radius:999px;background:var(--mint);border-color:transparent}
@@ -898,11 +851,9 @@
   </div>
   <div class="riskbadge" id="riskBadge" hidden></div>
   <div class="tools">
-    <button class="btn primary" id="trBtn" title="TR Fon Panosu — sektörel ağırlıklar">🇹🇷 TR</button>
     <div class="search"><span>⌕</span><input id="search" type="text" placeholder="Ticker veya sektör ara" aria-label="Ara" /></div>
     <button class="btn primary" id="newsBtn" title="Haber akışı">📰 Haberler</button>
     <button class="btn primary" id="reportsBtn" title="Raporlar">📄 Raporlar</button>
-    <button class="btn primary" id="fonBtn" title="BVV / BTK fon portföyü">💼 Fon Portföyü</button>
     <button class="btn primary" id="quantBtn" title="Quant — sektör panosu: momentum, rejim, fiyat dışı kanıt, bilanço takvimi">◆ Quant</button>
     <button class="btn primary" id="akisBtn" title="ETF fon akışı — sektöre para giriş/çıkışı">💧 Fon Akışı</button>
     <button class="btn primary" id="shortBtn" title="Short Radar — short interest azalan/artan, kadran ve sektörel">🎯 Short Radar</button>
@@ -1126,8 +1077,6 @@ table.sr-tbl tbody tr:hover{background:var(--surface-2)}
 </style>
 
 <style>
-.tr-sheet{position:fixed;inset:0;z-index:86;background:var(--ground);display:flex;flex-direction:column}
-.tr-sheet[hidden]{display:none}
 .tr-bar{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--surface);width:100%;min-height:54px;flex:0 0 auto;box-sizing:border-box}
 .tr-bar .tr-title{font-weight:700;font-size:15px;color:var(--text);white-space:nowrap}
 .tr-tabs{display:flex;gap:6px;flex:0 0 auto}
@@ -1240,7 +1189,6 @@ table.trm tr.trm-full td.trm-tot{color:var(--good)}
 .trp-pbtn.on{background:var(--accent);border-color:var(--accent);color:#1a1204;font-weight:600}
 .trp-scale{height:5px;background:var(--ground);border-radius:3px;margin-bottom:9px;overflow:hidden}
 .trp-scale i{display:block;height:100%;border-radius:3px}
-#trDetailCard{max-width:640px}
 .trd-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-right:28px}
 .trd-tk{font-family:var(--mono);font-weight:700;font-size:20px;color:var(--text)}
 .trd-nm{font-size:12px;color:var(--muted);margin-top:2px}
@@ -1315,57 +1263,7 @@ table.trm tr.trm-full td.trm-tot{color:var(--good)}
 .trlk .err{color:var(--bad);font-size:12px;min-height:16px;margin-top:10px}
 </style>
 
-<div class="tr-sheet" id="trSheet" hidden>
-  <div class="tr-bar">
-    <span class="tr-title">🇹🇷 TR Terminal <span style="font-size:10px;color:var(--faint);font-weight:400">s22</span></span>
-    <div class="tr-tabs">
-      <button class="tr-tab active" id="trTabUni">Yatırım Evreni</button>
-      <button class="tr-tab" id="trTabRot">Rotasyon</button>
-      <button class="tr-tab" id="trTabFund">Fon Raporu</button>
-    </div>
-    <select id="trFundSel" class="tr-fundsel" title="Fon seç"><option value="BV1">BV1</option><option value="BVD">BVD</option></select>
-    <div id="trBarMeta" class="tr-hint"></div>
-    <button class="btn ghost sm" data-close="tr" title="ABD tarafına dön" style="margin-left:auto">✕ ABD'ye dön</button>
-  </div>
-  <div id="trLock" hidden>
-    <div class="trlk">
-      <div class="ic">🔒</div>
-      <div class="t">TR Terminal — Korumalı</div>
-      <div class="s">Devam etmek için şifre gir.</div>
-      <input id="trPass" type="password" autocomplete="off" placeholder="••••••" aria-label="Şifre">
-      <button class="btn primary" id="trPassGo" style="width:100%;margin-top:12px">Giriş</button>
-      <div class="err" id="trPassErr"></div>
-    </div>
-  </div>
-  <div class="tr-body" id="trBody"></div>
-</div>
 
-<div class="modal" id="trDetail" hidden style="z-index:95">
-  <div class="modal-bg" data-close="trd"></div>
-  <div class="modal-card big" id="trDetailCard"></div>
-</div>
-
-<div class="fon-sheet" id="fonModal" hidden>
-  <div class="fon-sheet-bar">
-    <span class="fon-sheet-title">💼 Fon Portföyü</span>
-    <div id="fonControls"></div>
-    <button class="btn ghost sm" id="fonPrintBtn" title="Fon özetini PDF olarak al" style="margin-left:auto">📄 PDF / Özet</button>
-    <button class="btn ghost sm" data-close="fon" title="Kapat">✕ Kapat</button>
-  </div>
-  <div class="fon-lock" id="fonLock" hidden>
-    <div class="fl-card">
-      <div class="fl-ic">🔒</div>
-      <div class="fl-t">Fon Portföyü — Korumalı</div>
-      <div class="fl-s">GitHub bağlantısı (token) + şifre gerekir.</div>
-      <input id="fonPass" type="password" inputmode="text" autocomplete="off" placeholder="••••••" aria-label="Şifre" />
-      <button class="btn primary fl-go" id="fonPassGo">Giriş</button>
-      <div class="fl-err" id="fonPassErr"></div>
-    </div>
-  </div>
-  <div class="sheet-body fon-sheet-body" id="fonBody"></div>
-</div>
-
-<div id="fonPrint"></div>
 
 <div class="flash" id="flash"></div>
 
@@ -1435,17 +1333,14 @@ let baseState=null, pendingWrite=false, updating=false, updTimer=null;  // merge
 let newsData=null;  // haberler.json (salt-okunur, Actions üretir)
 let regimeData=null, regimeCommit=null;  // rejim.json (Risk İştahı rejim bantları, Actions üretir)
 let regimeChartUrl=null, regimeChartCommit=null;  // rejim_spx.png (rozete tıklayınca açılan grafik)
-let fonData=null, fonCommit=null, fonFund="ALL";  // fon_portfoy.json (BVV/BTK pozisyonları, fon-portfoy-uret.py üretir)
 let taramaData=null, taramaCommit=null;  // sektor-tarama.json (haftalık sektör rotasyon taraması, Actions Çar & Cum üretir)
 let quantData=null, quantCommit=null;  // quant.json (sektör panosu: momentum, rejim, kanıt, bilanço — quant-uret.py üretir)
 let quantSel=null;   // seçili sektör adı → detay ekranı (null = kart panosu)
 let quantReg=localStorage.getItem("sm-quantreg")==="spx"?"spx":"own";   // grafiğin arkasındaki rejim bandı: own = sektörün kendi rejimi · spx = S&P Risk İştahı
 let akisData=null, akisCommit=null, akisWin="1h";  // sektor_akis.json (ETF fon akışı, fon-akis-uret.py üretir)
-let trRapors={}, trRaporCommits={};  // fon kodu -> rapor json (fon-rapor-uret.py üretir)
-let trHisseData=null, trHisseCommit=null;  // tr-hisse-verileri.json (TR hisse fiyat/finansal/grafik/özet)
 let shortData=null, shortCommit=null;  // short-interest.json (FINRA ABD + yfinance yabancı; her hisse için short serisi)
 let optData=null, optCommit=null;
-let sepetData=null, sepetCommit=null;  // rotasyon-sepet.json (haftalık rotasyon sepeti + backtest, rotasyon-sepet.py üretir)  // option-screening.json (ABD opsiyon tarama: P/C OI, IV/skew, max pain, sahiplik/insider)
+// option-screening.json (ABD opsiyon tarama: P/C OI, IV/skew, max pain, sahiplik/insider)
 function ghReady(){return !!ghToken;}
 function ghHeaders(extra){return Object.assign({Authorization:"Bearer "+ghToken,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},extra||{});}
 function b64encUtf8(s){const b=new TextEncoder().encode(s);let bin="";for(let i=0;i<b.length;i++)bin+=String.fromCharCode(b[i]);return btoa(bin);}
@@ -1514,14 +1409,6 @@ async function ghLoadRegime(){
   if(txt.trim()){const d=JSON.parse(txt);if(d&&d.segments)regimeData=d;}
   regimeCommit=await ghLatestCommit(GH.regimeFile);
 }
-async function ghLoadFon(){
-  const r=await ghApi("/contents/"+GH.fonFile+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders({Accept:"application/vnd.github.raw"}),cache:"no-store"});
-  if(!r.ok)return false;
-  const txt=await r.text();
-  if(txt.trim()){const d=JSON.parse(txt);if(d&&d.holdings)fonData=d;}
-  fonCommit=await ghLatestCommit(GH.fonFile);
-  return true;
-}
 async function ghLoadTarama(){
   const r=await ghApi("/contents/"+GH.taramaFile+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders({Accept:"application/vnd.github.raw"}),cache:"no-store"});
   if(!r.ok)return;
@@ -1543,24 +1430,6 @@ async function ghLoadAkis(){
   if(txt.trim()){const d=JSON.parse(txt);if(d&&d.sectors)akisData=d;}
   akisCommit=await ghLatestCommit(GH.akisFile);
 }
-async function ghLoadTRRapor(){
-  for(const f in GH.raporFiles){
-    try{
-      const r=await ghApi("/contents/"+GH.raporFiles[f]+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders({Accept:"application/vnd.github.raw"}),cache:"no-store"});
-      if(!r.ok)continue;
-      const txt=await r.text();
-      if(txt.trim()){const d=JSON.parse(txt);if(d&&d.assets)trRapors[f]=d;}
-      trRaporCommits[f]=await ghLatestCommit(GH.raporFiles[f]);
-    }catch(e){}
-  }
-}
-async function ghLoadTRHisse(){
-  const r=await ghApi("/contents/"+GH.trHisseFile+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders({Accept:"application/vnd.github.raw"}),cache:"no-store"});
-  if(!r.ok)return;
-  const txt=await r.text();
-  if(txt.trim()){const d=JSON.parse(txt);if(d&&d.quotes)trHisseData=d;}
-  trHisseCommit=await ghLatestCommit(GH.trHisseFile);
-}
 async function ghLoadShort(){
   const r=await ghApi("/contents/"+GH.shortFile+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders({Accept:"application/vnd.github.raw"}),cache:"no-store"});
   if(!r.ok)return;
@@ -1574,13 +1443,6 @@ async function ghLoadOption(){
   const txt=await r.text();
   if(txt.trim()){const d=JSON.parse(txt);if(d&&d.items)optData=d;}
   optCommit=await ghLatestCommit(GH.optionFile);
-}
-async function ghLoadSepet(){
-  const r=await ghApi("/contents/"+GH.sepetFile+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders({Accept:"application/vnd.github.raw"}),cache:"no-store"});
-  if(!r.ok)return;
-  const txt=await r.text();
-  if(txt.trim()){const d=JSON.parse(txt);if(d&&d.variants)sepetData=d;}
-  sepetCommit=await ghLatestCommit(GH.sepetFile);
 }
 async function ghLoadRegimeChart(){
   const r=await ghApi("/contents/"+GH.regimeChartFile+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders({Accept:"application/vnd.github.raw"}),cache:"no-store"});
@@ -1629,8 +1491,6 @@ function startGitPoll(){
       if(rc&&rc!==regimeCommit){await ghLoadRegime();render(true);flash("Risk rejimi güncellendi");}
       const rcc=await ghLatestCommit(GH.regimeChartFile);
       if(rcc&&rcc!==regimeChartCommit){await ghLoadRegimeChart();if(!document.getElementById("regimeModal").hidden)renderRegimeModal();}
-      const fc=await ghLatestCommit(GH.fonFile);
-      if(fc&&fc!==fonCommit){await ghLoadFon();if(!document.getElementById("fonModal").hidden)renderFon();flash("Fon portföyü güncellendi");}
       const tc=await ghLatestCommit(GH.taramaFile);
       if(tc&&tc!==taramaCommit){await ghLoadTarama();if(!document.getElementById("taramaModal").hidden)renderTarama();flash("Sektör taraması güncellendi");}
       if(quantData){const qc=await ghLatestCommit(GH.quantFile);
@@ -1641,11 +1501,6 @@ function startGitPoll(){
       if(sc&&sc!==shortCommit){await ghLoadShort();if(!document.getElementById("chartModal").hidden)renderChart();if(!document.getElementById("shortModal").hidden)renderShort();flash("Short interest güncellendi");}
       const oc=await ghLatestCommit(GH.optionFile);
       if(oc&&oc!==optCommit){await ghLoadOption();if(!document.getElementById("optSheet").hidden)renderOpt();flash("Opsiyon taraması güncellendi");}
-      for(const f in GH.raporFiles){const c=await ghLatestCommit(GH.raporFiles[f]);if(c&&c!==trRaporCommits[f]){await ghLoadTRRapor();if(!document.getElementById("trSheet").hidden&&trTab==="fund")renderTRFund();flash(f+" raporu güncellendi");break;}}
-      const spc=await ghLatestCommit(GH.sepetFile);
-      if(spc&&spc!==sepetCommit){await ghLoadSepet();if(!document.getElementById("fonModal").hidden)renderFon();flash("Rotasyon sepeti güncellendi");}
-      const thc=await ghLatestCommit(GH.trHisseFile);
-      if(thc&&thc!==trHisseCommit){await ghLoadTRHisse();}
       const ntc=await ghLatestCommit(GH.notesFile);
       if(ntc&&ntc!==notesCommit&&!notesPending&&!pc.drag){await ghLoadNotes();}
     }catch(e){}finally{ghBusy=false;}
@@ -1679,7 +1534,7 @@ function setToken(){
   if(ghToken)localStorage.setItem("sm-gh-token",ghToken);else localStorage.removeItem("sm-gh-token");
   if(!ghToken){renderSrcBar();return;}
   flash("Bağlanılıyor…");
-  (async()=>{try{await ghLoadData();await ghLoadPrice();await ghLoadNews();await ghLoadRegime();await ghLoadRegimeChart();await ghLoadFon();await ghLoadTarama();await ghLoadAkis();await ghLoadTRRapor();await ghLoadTRHisse();await ghLoadShort();await ghLoadOption();await ghLoadSepet();await ghLoadNotes();startGitPoll();render(true);flash("GitHub'a bağlandı");}catch(e){flash("Hata: "+e.message);renderSrcBar();}})();
+  (async()=>{try{await ghLoadData();await ghLoadPrice();await ghLoadNews();await ghLoadRegime();await ghLoadRegimeChart();await ghLoadTarama();await ghLoadAkis();await ghLoadShort();await ghLoadOption();await ghLoadNotes();startGitPoll();render(true);flash("GitHub'a bağlandı");}catch(e){flash("Hata: "+e.message);renderSrcBar();}})();
 }
 function startPolling(){
   if(pollTimer)clearInterval(pollTimer);
@@ -3543,656 +3398,9 @@ function allNewsItems(){
 let newsFilter="";
 function openNews(ticker){newsFilter=ticker||"";document.getElementById("newsModal").hidden=false;renderNews();}
 function closeNews(){document.getElementById("newsModal").hidden=true;}
-/* ---------- Fon Portföyü (BVV / BTK) ---------- */
-const FON_PASS="BV888";
-function fonUnlocked(){try{return sessionStorage.getItem("sm-fon-unlock")==="1";}catch(e){return false;}}
-// İki katman: (1) private repoyu okuyabilen geçerli PAT token, (2) BV888 şifresi.
-function openFon(){document.getElementById("fonModal").hidden=false;if(fonUnlocked()&&ghReady())showFonContent();else showFonLock();}
-function closeFon(){document.getElementById("fonModal").hidden=true;}
-function fonErr(msg){
-  const inp=document.getElementById("fonPass"),err=document.getElementById("fonPassErr");
-  err.textContent=msg;inp.classList.add("bad");setTimeout(()=>inp.classList.remove("bad"),400);
-}
-function showFonLock(){
-  document.getElementById("fonBody").hidden=true;
-  document.getElementById("fonControls").innerHTML="";
-  document.getElementById("fonLock").hidden=false;
-  const inp=document.getElementById("fonPass");inp.value="";inp.disabled=false;
-  document.getElementById("fonPassErr").textContent="";
-  document.getElementById("fonPassGo").disabled=false;
-  setTimeout(()=>inp.focus(),30);
-}
-async function tryFonPass(){
-  const inp=document.getElementById("fonPass"),go=document.getElementById("fonPassGo"),err=document.getElementById("fonPassErr");
-  if((inp.value||"")!==FON_PASS){fonErr("Hatalı şifre");inp.select();return;}
-  if(!ghReady()){fonErr("Geçerli GitHub token gerekli — üstteki bağlantıdan GitHub'a bağlan.");return;}
-  // şifre doğru + token var → token'ın private veriyi gerçekten okuyabildiğini doğrula
-  err.style.color="";err.textContent="Doğrulanıyor…";go.disabled=true;inp.disabled=true;
-  let ok=false;try{ok=await ghLoadFon();}catch(e){ok=false;}
-  go.disabled=false;inp.disabled=false;
-  if(!ok){fonErr("Token geçersiz ya da private repoya erişimi yok.");err.textContent="Token geçersiz ya da private repoya erişimi yok.";return;}
-  try{sessionStorage.setItem("sm-fon-unlock","1");}catch(e){}
-  showFonContent();
-}
-function showFonContent(){
-  document.getElementById("fonLock").hidden=true;
-  document.getElementById("fonPassErr").textContent="";
-  document.getElementById("fonBody").hidden=false;
-  renderFon();
-  if(!fonData&&ghReady())ghLoadFon().then(()=>{if(!document.getElementById("fonModal").hidden)renderFon();}).catch(()=>{});
-}
-function fmtTL(v){if(!v)return "0";const a=Math.abs(v);if(a>=1e9)return (v/1e9).toFixed(2)+" Mr₺";if(a>=1e6)return (v/1e6).toFixed(1)+" M₺";if(a>=1e3)return Math.round(v/1e3)+" B₺";return Math.round(v)+" ₺";}
+/* ---------- ortak yardımcılar (eski Fon Portföyü bölümünden kalanlar) ---------- */
 function shortSec(s){s=(s||"").replace(/\s*\(.*?\)\s*/g,"").trim();return s.length>22?s.slice(0,21)+"…":s;}
-let fonRetMode="cost"; // "cost" = alış maliyetine göre, "1d"/"1w"/"1m"/"3m" = piyasa penceresi
-const FON_RET_LBL={cost:"alış maliyetine göre","1d":"son işlem günü piyasa","1w":"son ~1 hafta piyasa","1m":"son ~1 ay piyasa","3m":"son ~3 ay piyasa"};
-const FON_RET_TAG={cost:"alış","1d":"1gün","1w":"1hafta","1m":"1ay","3m":"3ay"};
-function fonHoldRet(h){
-  if(fonRetMode==="cost"){const cr=h.costRet;if(!cr)return null;return (fonFund!=="ALL"?cr[fonFund]:cr.ALL);}
-  const k={"1d":"ret1d","1w":"ret1w","1m":"ret1m","3m":"ret3m"}[fonRetMode];
-  if(h[k]!=null)return h[k];
-  if(fonRetMode==="1d"&&h.market==="ABD"){const q=quoteOf(h.ticker);if(q&&q.ccy!=="TRY"&&q.changePct!=null)return q.changePct;} // eski dosyada ret1d yoksa canlı veri
-  return null;
-}
-function fonReturnGroups(){
-  // Seçili fona (fonFund) göre hisseleri sektöre grupla; seçili moda göre getiri + ağırlık.
-  let eq=(fonData.holdings||[]).filter(h=>h.kind==="equity");
-  if(fonFund!=="ALL")eq=eq.filter(h=>h.funds&&h.funds[fonFund]);
-  const grp={};
-  eq.forEach(h=>{const k=h.sector||"Takip edilmiyor";const g=grp[k]||(grp[k]={sec:k,items:[]});g.items.push(h);});
-  let garr=Object.values(grp).map(g=>{
-    const rs=g.items.map(fonHoldRet).filter(v=>v!=null);
-    g.avg=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:null;
-    g.items.sort((a,b)=>{const ra=fonHoldRet(a),rb=fonHoldRet(b);return (rb==null?-1e9:rb)-(ra==null?-1e9:ra);});
-    g.w=g.items.reduce((s,h)=>s+fonWeight(h),0);
-    // portföye katkı (puan) = Σ ağırlık% × getiri% / 100
-    g.contrib=g.items.reduce((s,h)=>{const r=fonHoldRet(h);return s+(r!=null?fonWeight(h)*r/100:0);},0);
-    return g;
-  }).filter(g=>g.items.length);
-  garr.sort((a,b)=>((b.avg==null?-1e9:b.avg)-(a.avg==null?-1e9:a.avg)));
-  return garr;
-}
-function fonAllocCombined(keys){
-  // Seçili kapsamın (tek fon ya da birleşik) sektör dağılımı: sektör + takipsiz + nakit
-  const funds=fonData.funds||{};
-  let tot=0;keys.forEach(k=>{if(funds[k])tot+=funds[k].total||0;});
-  if(!tot)return [];
-  const bySec={};
-  (fonData.holdings||[]).forEach(h=>{
-    let tl=0;keys.forEach(k=>{tl+=(h.funds&&h.funds[k])||0;});
-    if(!tl)return;
-    const label=(h.kind==="equity"&&h.sector)?h.sector:(h.kind==="equity"?"Takipsiz hisse":"Nakit / Diğer");
-    bySec[label]=(bySec[label]||0)+tl;
-  });
-  return Object.keys(bySec).map(l=>({label:l,pct:bySec[l]/tot*100})).sort((a,b)=>b.pct-a.pct);
-}
-function fonSectorAvg(retFn){
-  // seçili fona göre sektör bazında verilen getirinin ortalaması + ağırlık
-  let eq=(fonData.holdings||[]).filter(h=>h.kind==="equity");
-  if(fonFund!=="ALL")eq=eq.filter(h=>h.funds&&h.funds[fonFund]);
-  const grp={};
-  eq.forEach(h=>{const k=h.sector||"Takip edilmiyor";const g=grp[k]||(grp[k]={sec:k,rets:[],w:0});const r=retFn(h);if(r!=null)g.rets.push(r);g.w+=fonWeight(h);});
-  return Object.values(grp).map(g=>({sec:g.sec,avg:g.rets.length?g.rets.reduce((a,b)=>a+b,0)/g.rets.length:null,w:g.w}))
-    .filter(g=>g.w>0.01).sort((a,b)=>((b.avg==null?-1e9:b.avg)-(a.avg==null?-1e9:a.avg)));
-}
-function fonBarSvg(groups){
-  const N=groups.length||1,cw=Math.max(56,Math.min(108,Math.round(720/N))),W=N*cw,H=176,base=104,bmax=80;
-  const maxAbs=Math.max(1,...groups.map(g=>Math.abs(g.avg||0)));
-  let s=`<svg width="100%" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" font-family="Arial,sans-serif" style="height:auto">`;
-  s+=`<line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="#ccc" stroke-width="1"/>`;
-  groups.forEach((g,i)=>{const v=g.avg,x=i*cw+cw/2;
-    if(v!=null){const h=Math.max(1,Math.round(Math.abs(v)/maxAbs*bmax)),y=v>=0?base-h:base,col=v>=0?"#3aa657":"#c0503a";
-      s+=`<rect x="${(x-cw*0.29).toFixed(1)}" y="${y}" width="${(cw*0.58).toFixed(1)}" height="${h}" rx="3" fill="${col}"/>`;
-      s+=`<text x="${x}" y="${v>=0?y-4:y+h+13}" text-anchor="middle" font-size="12" font-weight="700" fill="${v>=0?"#178a3a":"#b3402a"}">${v>=0?"+":""}${v.toFixed(0)}%</text>`;
-    }else{s+=`<text x="${x}" y="${base-4}" text-anchor="middle" font-size="10" fill="#000">—</text>`;}
-    const nm=shortSec(g.sec),nm2=nm.length>14?nm.slice(0,13)+"…":nm;
-    s+=`<text x="${x}" y="${H-13}" text-anchor="middle" font-size="9" fill="#000">${esc(nm2)}</text>`;
-    s+=`<text x="${x}" y="${H-3}" text-anchor="middle" font-size="8.5" fill="#000">%${g.w.toFixed(0)}</text>`;
-  });
-  return s+`</svg>`;
-}
-function fonPrintSummary(){
-  if(!fonData||!fonData.holdings){flash("Önce fon verisini aç");return;}
-  const funds=fonData.funds||{};
-  const keys=fonFund==="ALL"?Object.keys(funds):[fonFund];
-  const title=fonFund==="ALL"?keys.join(" · "):fonFund;
-  let total=0,eqv=0;keys.forEach(k=>{if(funds[k]){total+=funds[k].total||0;eqv+=funds[k].equity||0;}});
-  const eqPct=total?(eqv/total*100).toFixed(1):"0";
-  const garr=fonReturnGroups();
-  let eq=(fonData.holdings||[]).filter(h=>h.kind==="equity");
-  if(fonFund!=="ALL")eq=eq.filter(h=>h.funds&&h.funds[fonFund]);
-  eq=eq.map(h=>({h,w:fonWeight(h)})).sort((a,b)=>b.w-a.w).slice(0,10);
-  let dt="";try{dt=new Date().toLocaleDateString("tr-TR");}catch(e){}
-  const rcell=v=>v==null?"—":`<span class="${v>=0?"up":"down"}">${v>=0?"+":""}${(Math.abs(v)>=10?Math.round(v):v.toFixed(1))}%</span>`;
-  const modeLbl=FON_RET_LBL[fonRetMode];
-  const retHdr={cost:"Alış Getirisi","1d":"1 Gün","1w":"1 Hafta","1m":"1 Ay","3m":"3 Ay"}[fonRetMode];
-  const totC=garr.reduce((s,g)=>s+(g.contrib||0),0);
-  // dağılım donut'u (seçili kapsam)
-  const alloc=fonAllocCombined(keys);let ci=0;
-  alloc.forEach(a=>{a.color=(a.label==="Takipsiz hisse"||a.label==="Nakit / Diğer")?FON_GREY:FON_COLORS[ci++%FON_COLORS.length];});
-  const donut=donutSvg(alloc.map(a=>({label:a.label,pct:a.pct,color:a.color})),160);
-  const legend=alloc.map(a=>`<div class="fpl-i"><svg class="fpl-sw" width="10" height="10" viewBox="0 0 10 10"><rect width="10" height="10" rx="2" fill="${a.color}"/></svg><span class="fpl-t">${esc(a.label)}</span><b>%${a.pct.toFixed(1)}</b></div>`).join("");
-  // haftalık ve aylık sektör performansı (moddan bağımsız, iki bar chart)
-  const wk=fonSectorAvg(h=>h.ret1w!=null?h.ret1w:null);
-  const mo=fonSectorAvg(h=>h.ret1m!=null?h.ret1m:null);
-
-  let html=`<div class="fp-head"><h1>💼 ${esc(title)} — Fon Özeti</h1>
-    <div class="fp-meta">Portföy tarihi: ${esc(fonData.asOf||"")} · Rapor: ${esc(dt)}</div></div>`;
-  html+=`<div class="fp-kpis">
-    <div><span>Büyüklük</span><b>${fmtTL(total)}</b></div>
-    <div><span>Hisse Oranı</span><b>%${eqPct}</b></div>
-    <div><span>Portföye Katkı (${esc(modeLbl)})</span><b class="${totC>=0?"up":"down"}">${totC>=0?"+":""}${totC.toFixed(2)} puan</b></div></div>`;
-  html+=`<div class="fp-dist"><h3>Sektör Dağılımı</h3><div class="fp-donutwrap"><div class="fp-ring">${donut}</div><div class="fp-legend">${legend}</div></div></div>`;
-  html+=`<div class="fp-cols">
-    <div class="fp-col"><h3>Haftalık Sektör Getirisi (~1 hafta)</h3><div class="fp-bars">${fonBarSvg(wk)}</div></div>
-    <div class="fp-col"><h3>Aylık Sektör Getirisi (~1 ay)</h3><div class="fp-bars">${fonBarSvg(mo)}</div></div>
-  </div>`;
-  html+=`<h2>Sektör Detayı</h2>
-    <table class="fp-tbl"><thead><tr><th>Sektör</th><th class="r">Ağırlık</th><th class="r">${esc(retHdr)}</th><th class="r">Katkı (p)</th></tr></thead><tbody>`+
-    garr.map(g=>`<tr><td>${esc(g.sec)}</td><td class="r">%${g.w.toFixed(1)}</td><td class="r">${rcell(g.avg)}</td><td class="r"><span class="${(g.contrib||0)>=0?"up":"down"}">${(g.contrib||0)>=0?"+":""}${(g.contrib||0).toFixed(2)}</span></td></tr>`).join("")+
-    `</tbody></table>`;
-  html+=`<h2>En Büyük 10 Pozisyon</h2>
-    <table class="fp-tbl"><thead><tr><th>Ticker</th><th>Sektör</th><th class="r">Ağırlık</th><th class="r">${esc(retHdr)}</th></tr></thead><tbody>`+
-    eq.map(({h,w})=>`<tr><td><b>${esc(h.ticker)}</b></td><td>${esc(h.sector||"—")}</td><td class="r">%${w.toFixed(2)}</td><td class="r">${rcell(fonHoldRet(h))}</td></tr>`).join("")+
-    `</tbody></table>`;
-  html+=`<div class="fp-foot">Kaynak: fon_database.xlsx (${esc(fonData.asOf||"")}) · Getiriler Yahoo Finance günlük kapanışı. Katkı = ağırlık × getiri. Bilgilendirme amaçlıdır, yatırım tavsiyesi değildir.</div>`;
-  document.getElementById("fonPrint").innerHTML=html;
-  window.print();
-}
-function fonCombinedTotal(){let t=0;for(const k in (fonData.funds||{}))t+=fonData.funds[k].total||0;return t;}
-function fonWeight(h){
-  if(fonFund==="ALL"){const ct=fonCombinedTotal();return ct?h.totalTl/ct*100:0;}
-  return (h.pct&&h.pct[fonFund])||0;
-}
-function fonSecWeight(s){
-  if(fonFund==="ALL"){const ct=fonCombinedTotal();return ct?s.totalTl/ct*100:0;}
-  return (s.pct&&s.pct[fonFund])||0;
-}
 const FON_COLORS=["#6FA2CE","#E9A53C","#7FB069","#D2654E","#B58BD0","#5EC0C0","#D8A05E","#8FA8C8","#C77FA0","#9FB87A","#C9803A","#7E8AA0"];
-const FON_GREY="rgba(180,185,195,.45)";
-// Bir fonun yüzde dağılımı: eşleşen sektörler + takipsiz hisse + nakit/diğer (toplam ≈ %100)
-function fonAlloc(fk){
-  const f=fonData.funds[fk];if(!f||!f.total)return [];
-  const out=[];
-  (fonData.bySector||[]).forEach(s=>{const p=(s.pct&&s.pct[fk])||0;if(p>0.01)out.push({label:s.sector,pct:p});});
-  let ue=0,ot=0;
-  (fonData.holdings||[]).forEach(h=>{const tl=h.funds&&h.funds[fk];if(!tl)return;const p=tl/f.total*100;
-    if(h.kind==="equity"&&!h.sector)ue+=p;else if(h.kind==="other")ot+=p;});
-  out.sort((a,b)=>b.pct-a.pct);
-  if(ue>0.01)out.push({label:"Takipsiz hisse",pct:ue,grey:true});
-  if(ot>0.01)out.push({label:"Nakit / Diğer",pct:ot,grey:true});
-  return out;
-}
-function donutSvg(slices,size){
-  const sw=18,r=size/2-sw/2-1,cx=size/2,cy=size/2,C=2*Math.PI*r;let off=0,segs="";
-  slices.forEach(s=>{const len=Math.max(0,s.pct)/100*C;
-    segs+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="${sw}" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"><title>${esc(s.label)} %${s.pct.toFixed(1)}</title></circle>`;
-    off+=len;});
-  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="${sw}"/>${segs}</svg>`;
-}
-function renderFonDonuts(fundKeys,funds){
-  // ortak renk haritası (her iki donutta aynı sektör = aynı renk)
-  const allocs={};const score={};
-  fundKeys.forEach(k=>{allocs[k]=fonAlloc(k);allocs[k].forEach(s=>{score[s.label]=(score[s.label]||0)+s.pct;});});
-  const labels=Object.keys(score).sort((a,b)=>score[b]-score[a]);
-  const colMap={};let ci=0;
-  labels.forEach(l=>{if(l==="Takipsiz hisse"||l==="Nakit / Diğer")colMap[l]=FON_GREY;else colMap[l]=FON_COLORS[ci++%FON_COLORS.length];});
-  const donuts=fundKeys.map(k=>{
-    const sl=allocs[k].map(s=>({label:s.label,pct:s.pct,color:colMap[s.label]}));
-    return `<div class="fon-donut"><div class="fd-title">${esc(k)}</div><div class="fd-ring">${donutSvg(sl,150)}
-      <div class="fd-ctr"><div class="fd-v">${fmtTL(funds[k].total)}</div><div class="fd-l">hisse %${funds[k].equityPct}</div></div></div></div>`;
-  }).join("");
-  const legend=labels.map(l=>`<span class="fl-i"><span class="fl-sw" style="background:${colMap[l]}"></span>${esc(l)}</span>`).join("");
-  const title=fundKeys.length===1?("Dağılım — "+esc(fundKeys[0])):"Dağılım — Fonlar Ayrı Ayrı";
-  return `<div class="fon-sec-h">${title}</div><div class="fon-dist"><div class="fon-legend">${legend}</div><div class="fon-donuts">${donuts}</div></div>`;
-}
-function renderFon(){
-  const body=document.getElementById("fonBody"),ctl=document.getElementById("fonControls");
-  if(!fonData||!fonData.holdings){body.innerHTML=`<div class="fon-empty">Fon portföy verisi yok. GitHub'a bağlan; veriyi <b>fon-portfoy-uret.py</b> ile üret ve push et (BVV/BTK pozisyonları).</div>`;ctl.innerHTML="";return;}
-  const funds=fonData.funds||{};const fundKeys=Object.keys(funds);
-  let upd="";if(fonData.updated){try{upd=new Date(fonData.updated).toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});}catch(e){}}
-  ctl.innerHTML=`<div class="sheet-controls">
-    <select class="minisel" id="fonFundSel">
-      <option value="ALL"${fonFund==="ALL"?" selected":""}>Birleşik (${fundKeys.join("+")})</option>
-      ${fundKeys.map(k=>`<option value="${esc(k)}"${fonFund===k?" selected":""}>${esc(k)}</option>`).join("")}
-    </select>
-    ${FON_YAB_FUNDS.includes(fonFund)?`<span class="fon-retmode"><button class="rmbtn ${fonView!=="yabanci"?"on":""}" data-fonview="genel">Genel</button><button class="rmbtn ${fonView==="yabanci"?"on":""}" data-fonview="yabanci">🌍 ${esc(fonFund)} Yabancı Analizi</button></span>`:""}
-    <span class="news-meta">${fonData.asOf?("portföy "+esc(fonData.asOf)):""}${upd?(" · güncelleme "+esc(upd)):""}</span></div>`;
-  document.getElementById("fonFundSel").onchange=function(){fonFund=this.value;if(!FON_YAB_FUNDS.includes(fonFund))fonView="genel";renderFon();};
-  ctl.querySelectorAll("[data-fonview]").forEach(b=>b.onclick=()=>{fonView=b.dataset.fonview;renderFon();body.scrollTop=0;});
-  if(fonView==="yabanci"&&FON_YAB_FUNDS.includes(fonFund)){renderFonYabanci(body,fonFund);return;}
-
-  // --- fon özet kartları (tıklayınca o fona odaklan) ---
-  let html=`<div class="fon-cards">`+fundKeys.map(k=>{const f=funds[k];return `<div class="fon-card${fonFund===k?" active":""}" data-fon-fund="${esc(k)}" title="${esc(k)} fonuna odaklan">
-    <div class="fc-name">${esc(k)}</div>
-    <div class="fc-tot">${fmtTL(f.total)}</div>
-    <div class="fc-sub">hisse %${f.equityPct} · ${f.positions} pozisyon</div></div>`;}).join("")+`</div>`;
-
-  // --- dağılım grafikleri (seçili fon → tek donut; Birleşik → hepsi) ---
-  const donutKeys=fonFund==="ALL"?fundKeys:[fonFund];
-  html+=renderFonDonuts(donutKeys,funds);
-
-  // --- sektör maruziyeti ---
-  const secs=(fonData.bySector||[]).map(s=>({s,w:fonSecWeight(s)})).filter(x=>x.w>0.001).sort((a,b)=>b.w-a.w);
-  const maxw=secs.length?secs[0].w:1;
-  html+=`<div class="fon-sec-h">Sektör Maruziyeti${fonFund!=="ALL"?(" — "+esc(fonFund)):""}</div>`;
-  if(secs.length){
-    html+=secs.map(({s,w})=>`<div class="fon-bar">
-      <span class="fb-lbl" title="${esc(s.sector)} · ${esc((s.tickers||[]).join(", "))}">${esc(s.sector)}</span>
-      <span class="fb-track"><span class="fb-fill" style="width:${Math.min(100,w/maxw*100)}%"></span></span>
-      <span class="fb-pct">%${w.toFixed(1)}</span></div>`).join("");
-  }else html+=`<div class="fon-empty" style="padding:14px">Bu fonda eşleşen sektör maruziyeti yok.</div>`;
-
-  // --- korelasyon grupları (son ~3 ay, birlikte hareket edenler) ---
-  const corr=fonData.correlation;
-  if(corr&&corr.groups&&corr.groups.length){
-    html+=`<div class="fon-sec-h">🔗 Birlikte Hareket Eden Gruplar <span class="fon-sub-lbl">· ${esc(corr.window||"")}</span></div>`;
-    html+=corr.groups.map((g,i)=>{
-      const col=FON_COLORS[i%FON_COLORS.length];
-      return `<div class="fon-gap-grp"><div class="fg-sec"><span class="fon-corr-badge" style="border-color:${col};color:${col}">r≈${Number(g.avg).toFixed(2)}</span>${g.tickers.length} hisse birlikte</div>`+
-        g.tickers.map(t=>`<span class="fon-chip"><span class="fc-tk">${esc(t)}</span></span>`).join("")+`</div>`;
-    }).join("");
-    if(corr.singles&&corr.singles.length)
-      html+=`<div class="fg-sec" style="margin:2px 0 10px">Tek başına hareket edenler: <span style="color:var(--muted)">${corr.singles.map(esc).join(", ")}</span></div>`;
-  }
-
-  // --- sektör bazında getiri (gruplu diverging bar chart) ---
-  const garr=fonReturnGroups();
-  const maxAbs=Math.max(1,...garr.map(g=>Math.abs(g.avg||0)));
-  const modeLbl=FON_RET_LBL[fonRetMode],retTag=FON_RET_TAG[fonRetMode];
-  const totContrib=garr.reduce((s,g)=>s+(g.contrib||0),0);
-  const rmBtns=[["cost","Alış getirisi"],["1d","1 Gün"],["1w","1 Hafta"],["1m","1 Ay"],["3m","3 Ay"]]
-    .map(m=>`<button class="rmbtn ${fonRetMode===m[0]?"on":""}" data-retmode="${m[0]}">${m[1]}</button>`).join("");
-  html+=`<div class="fon-sec-h">Sektör Bazında Getiri
-    <span class="fon-retmode">${rmBtns}</span>
-    <span class="fon-sub-lbl">· ${modeLbl} · portföye katkı toplamı <b class="${totContrib>=0?"up":"down"}">${totContrib>=0?"+":""}${totContrib.toFixed(2)} puan</b></span></div>`;
-  html+=`<div class="fon-retchart">`+garr.map(g=>{
-    const v=g.avg,has=v!=null,pos=has&&v>=0,bh=has?Math.round(Math.abs(v)/maxAbs*64):0;
-    const bar=has?`<div class="rc-bar ${pos?"up":"down"}" style="height:${bh}px;${pos?"bottom":"top"}:71px"></div>`:"";
-    const val=has?`<div class="rc-val ${pos?"up":"down"}">${pos?"+":""}${v.toFixed(0)}%</div>`:`<div class="rc-val flat">—</div>`;
-    const tks=g.items.map(h=>{const r=fonHoldRet(h),cls=r==null?"flat":(r>=0?"up":"down"),tr=h.sector?` data-fon-tk="${esc(h.ticker)}"`:"";
-      return `<span class="rc-tk ${cls}"${tr} title="${esc(h.ticker)} · ağırlık %${fonWeight(h).toFixed(2)}${r!=null?" · "+retTag+" %"+r:""}"><span>${esc(h.ticker)}</span><span>${r!=null?(r>=0?"+":"")+Math.round(r)+"%":"–"}</span></span>`;}).join("");
-    return `<div class="rc-col"><div class="rc-plot">${bar}</div>${val}<div class="rc-name">${esc(shortSec(g.sec))}<span class="rc-w">%${g.w.toFixed(1)} ağ · <b class="${(g.contrib||0)>=0?"up":"down"}">${(g.contrib||0)>=0?"+":""}${(g.contrib||0).toFixed(2)}p</b> katkı</span></div><div class="rc-tks">${tks}</div></div>`;
-  }).join("")+`</div>`;
-
-  // --- hisse dışı varlıklar ---
-  let other=(fonData.holdings||[]).filter(h=>h.kind==="other");
-  if(fonFund!=="ALL")other=other.filter(h=>h.funds&&h.funds[fonFund]);
-  if(other.length){
-    other=other.map(h=>({h,w:fonWeight(h)})).sort((a,b)=>b.w-a.w);
-    html+=`<div class="fon-sec-h">Hisse Dışı Varlıklar (nakit / fon / kira sert.)</div>`;
-    html+=`<table class="fon-tbl"><tbody>`+other.map(({h,w})=>`<tr>
-      <td><span class="ft-tk untracked">${esc(h.ticker)}</span></td>
-      <td style="color:var(--muted)">${esc(h.type||"")}</td>
-      <td class="r">%${w.toFixed(2)}</td></tr>`).join("")+`</tbody></table>`;
-  }
-
-  // --- boşluk analizi ---
-  const g=fonData.gaps||{};
-  html+=`<div class="fon-sec-h">🎯 Boşluk Analizi</div>`;
-  // takipte olup portföyde olmayanlar (alınabilecekler), sektöre göre
-  const tnh=g.trackedNotHeld||[];
-  if(tnh.length){
-    const bySec={};tnh.forEach(x=>{(bySec[x.sector]=bySec[x.sector]||[]).push(x);});
-    html+=`<div class="fon-gap-grp"><div class="fg-sec"><b style="color:var(--accent)">Takip listende olup portföyde olmayan</b> — alınabilecek adaylar (${tnh.length})</div>`;
-    html+=Object.keys(bySec).sort().map(sec=>`<div style="margin:6px 0"><div class="fg-sec">${esc(sec)}</div>`+
-      bySec[sec].map(x=>`<span class="fon-chip"><span class="fc-tk">${esc(x.ticker)}</span>${x.name?esc(x.name):""}</span>`).join("")+`</div>`).join("");
-    html+=`</div>`;
-  }
-  // portföyde olup takip edilmeyenler
-  const hnt=(g.heldNotTracked||[]).slice().sort((a,b)=>(b.totalTl||0)-(a.totalTl||0));
-  if(hnt.length){
-    html+=`<div class="fon-gap-grp"><div class="fg-sec"><b style="color:var(--accent-2)">Portföyde olup takip etmediklerin</b> — takibe alınabilir (${hnt.length})</div>`;
-    html+=hnt.map(x=>`<span class="fon-chip"><span class="fc-tk">${esc(x.ticker)}</span><span class="fon-mkt">${esc(x.market)}</span> ${fmtTL(x.totalTl)}</span>`).join("");
-    html+=`</div>`;
-  }
-  // hiç maruziyet olmayan sektörler
-  const es=g.emptySectors||[];
-  if(es.length){
-    html+=`<div class="fon-gap-grp"><div class="fg-sec"><b>Hiç maruziyet olmayan sektörler</b> (${es.length})</div>`;
-    html+=es.map(s=>`<span class="fon-chip">${esc(s)}</span>`).join("")+`</div>`;
-  }
-
-  body.innerHTML=html;
-  body.querySelectorAll("[data-fon-tk]").forEach(el=>el.onclick=()=>{closeFon();openNews(el.getAttribute("data-fon-tk"));});
-  body.querySelectorAll("[data-fon-fund]").forEach(el=>el.onclick=()=>{const k=el.getAttribute("data-fon-fund");fonFund=(fonFund===k?"ALL":k);if(!FON_YAB_FUNDS.includes(fonFund))fonView="genel";renderFon();});
-  body.querySelectorAll("[data-retmode]").forEach(el=>el.onclick=()=>{fonRetMode=el.getAttribute("data-retmode");renderFon();});
-}
-/* ---------- Fon Yabancı Analizi (BVV) — fonun yurt dışı kısmı ---------- */
-const FON_YAB_FUNDS=["BVV"];      // yabancı analizi sekmesi görünen fonlar
-let fonView="genel";              // genel | yabanci
-let yabWin="1d", yabRotWin="1d", yabRotBase="SPY";
-const YAB_WIN=[["1d","1 Gün"],["1w","1 Hafta"],["1m","1 Ay"],["3m","3 Ay"],["cost","Alış"]];
-const YAB_ROT_WIN=[["1d","1 Gün",1],["1w","1 Hafta",5],["1m","1 Ay",21]];
-const YAB_ROT_BASE=[["SPY","SPY"],["QQQ","QQQ"],["evren","Evren"],["mutlak","Mutlak"]];
-// Fon dosyasındaki kodu panel koduna çevir: "XBI US" → XBI, "SMSN" → panelde SMSN.L ise SMSN.L
-function yabTk(h){
-  const tk=(h.ticker||"").replace(/\s+(US|LI|LN)$/i,"").toUpperCase();
-  if(quoteOf(tk)||isTracked(tk))return tk;
-  for(const s of state.sectors)for(const c of s.companies){const t=(c.ticker||"").toUpperCase();if(t.split(":").pop().split(".")[0]===tk)return t;}
-  return tk;
-}
-function yabIsCash(h){return h.kind==="other"&&(h.ticker||"").toUpperCase()===(h.market||"").toUpperCase();}  // USD / EUR nakit
-function yabIsForeign(h){return !!h.market&&h.market!=="TR";}
-function yabSecOf(r){return r.h.sector||tickerSectorName(r.tk)||"Takip edilmiyor";}
-// Seçili pencerede getiri: önce canlı piyasa verisi (piyasa-verileri.json), yoksa fon dosyasındaki değer.
-function yabRet(h,fk,w){
-  if(w==="cost")return (h.costRet&&h.costRet[fk]!=null)?h.costRet[fk]:null;
-  const q=quoteOf(yabTk(h));
-  if(q&&q.ccy!=="TRY"){
-    if(w==="1d"&&q.changePct!=null)return q.changePct;
-    const n={"1w":5,"1m":21,"3m":63}[w];
-    if(n&&q.hist&&q.hist.c){const r=winReturn(q.hist.c,n);if(r!=null)return r;}
-  }
-  const v=h[{"1d":"ret1d","1w":"ret1w","1m":"ret1m","3m":"ret3m"}[w]];
-  return v!=null?v:null;
-}
-function yabData(fk){
-  const f=(fonData.funds||{})[fk]||{},tot=f.total||0;
-  const rows=[];let cashPct=0,cashTl=0;
-  (fonData.holdings||[]).forEach(h=>{
-    const tl=h.funds&&h.funds[fk];if(!tl||!yabIsForeign(h))return;
-    const p=(h.pct&&h.pct[fk]!=null)?h.pct[fk]:(tot?tl/tot*100:0);
-    if(yabIsCash(h)){cashPct+=p;cashTl+=tl;return;}
-    rows.push({h,tk:yabTk(h),tl,wF:p,etf:h.kind!=="equity"});
-  });
-  const invPct=rows.reduce((a,r)=>a+r.wF,0);
-  rows.forEach(r=>{r.wY=invPct?r.wF/invPct*100:0;});
-  rows.sort((a,b)=>b.wF-a.wF);
-  return {tot,rows,invPct,invTl:rows.reduce((a,r)=>a+r.tl,0),cashPct,cashTl};
-}
-function yabSectors(D,fk,w){
-  const g={};
-  D.rows.forEach(r=>{const s=yabSecOf(r);const o=g[s]||(g[s]={sec:s,items:[],wF:0,num:0,den:0});
-    const v=yabRet(r.h,fk,w);o.items.push({r,v});o.wF+=r.wF;if(v!=null){o.num+=r.wF*v;o.den+=r.wF;}});
-  return Object.values(g).map(o=>{o.ret=o.den?o.num/o.den:null;o.wY=D.invPct?o.wF/D.invPct*100:0;o.contrib=o.num/100;
-    o.items.sort((a,b)=>b.r.wF-a.r.wF);return o;})
-    .sort((a,b)=>(b.ret==null?-1e9:b.ret)-(a.ret==null?-1e9:a.ret));
-}
-function yabPct(v,d){if(v==null)return `<span style="color:var(--faint)">—</span>`;d=d==null?1:d;return `<span class="${v>=0?"up":"down"}">${v>=0?"+":""}${v.toFixed(d)}%</span>`;}
-function yabPts(v){return `<span class="${v>=0?"up":"down"}">${v>=0?"+":""}${v.toFixed(2)}p</span>`;}
-function yabBtns(list,cur,attr){return `<span class="fon-retmode" style="margin-left:0">${list.map(x=>`<button class="rmbtn ${cur===x[0]?"on":""}" ${attr}="${x[0]}">${x[1]}</button>`).join("")}</span>`;}
-// İzahname sınırları (KAP, BV Portföy Teknoloji Değişken Fon izahnamesi, md. 2.2)
-const FON_LIMITS={BVV:{yabTema:[40,70],yabToplam:80,temaDisi:20,
-  src:"BVV izahnamesi md. 2.2 — temaya uygun yabancı ortaklık payı/ÖSBA/yabancı BYF %40–70 · yabancı para ve araçlar toplamı %80'in altında · tema dışı ortaklık payları ≤%20 · kripto işlem platformu payları alınamaz"}};
-const YAB_CRYPTO_BAN=["COIN","HOOD","MSTR"];   // izahname: kripto varlık / işlem platformu bağlantılı paylar dahil edilemez
-let yabSleeve={pct:10,n:3,L:26};
-try{const v=JSON.parse(localStorage.getItem("sm-yab-sleeve")||"null");if(v&&v.pct&&v.n)yabSleeve=v;}catch(e){}
-function saveYabSleeve(){try{localStorage.setItem("sm-yab-sleeve",JSON.stringify(yabSleeve));}catch(e){}}
-const YAB_LOW=1.0;   // fonun %1'inin altı = "ağırlık düşük"
-function yabRotCtx(D,fk){
-  const days=(YAB_ROT_WIN.find(x=>x[0]===yabRotWin)||YAB_ROT_WIN[0])[2];
-  const R=sectorRotation(days,yabRotBase);
-  const expo={},contrib={},cnt={};
-  D.rows.forEach(r=>{const s=yabSecOf(r);expo[s]=(expo[s]||0)+r.wF;cnt[s]=(cnt[s]||0)+1;
-    const v=yabRet(r.h,fk,yabRotWin);if(v!=null)contrib[s]=(contrib[s]||0)+r.wF*v/100;});
-  const thr=days===1?0.5:(days===5?1:2);   // "belirgin ayrışma" eşiği (puan)
-  const valid=R.rows.filter(r=>r.ret!=null).sort((a,b)=>b.rel-a.rel);
-  return {days,R,expo,contrib,cnt,thr,valid,isCmp:yabRotBase!=="mutlak"};
-}
-// İzahname uyum kartı
-function yabLimitsHtml(D,fk){
-  const L=FON_LIMITS[fk];if(!L)return "";
-  const tema=D.invPct,top=D.invPct+D.cashPct;
-  const st=(v,lo,hi)=>v<lo?["neg",`asgari %${lo}'ın altında`]:(v>hi?["neg",`azami %${hi}'ın üstünde`]:(v<lo+2||v>hi-2?["opp","sınıra yakın"]:["pos","limit içinde"]));
-  const [c1,t1]=st(tema,L.yabTema[0],L.yabTema[1]);
-  const [c2,t2]=top>=L.yabToplam?["neg",`%${L.yabToplam} sınırında/üstünde`]:(top>=L.yabToplam-5?["opp","sınıra yakın"]:["pos","limit içinde"]);
-  const room=L.yabTema[1]-tema,need=L.yabTema[0]-tema;
-  return `<div class="fon-sec-h">📜 İzahname Sınırları — ${esc(fk)}</div>
-    <table class="fon-tbl"><thead><tr><th>Kalem</th><th class="r">Mevcut</th><th class="r">Sınır</th><th>Durum</th><th class="r">Pay</th></tr></thead><tbody>
-    <tr><td>Yabancı hisse + yabancı BYF (temaya uygun)</td><td class="r"><b>%${tema.toFixed(1)}</b></td><td class="r">%${L.yabTema[0]} – %${L.yabTema[1]}</td><td><span class="yab-st ${c1}">${t1}</span></td>
-      <td class="r">${need>0?`<span class="down">+%${need.toFixed(1)} eksik · ${fmtTL(D.tot*need/100)}</span>`:`<span style="color:var(--muted)">%${room.toFixed(1)} boşluk · ${fmtTL(D.tot*room/100)}</span>`}</td></tr>
-    <tr><td>Yabancı para ve yabancı araçlar toplamı (döviz nakit dahil)</td><td class="r"><b>%${top.toFixed(1)}</b></td><td class="r">&lt; %${L.yabToplam}</td><td><span class="yab-st ${c2}">${t2}</span></td>
-      <td class="r"><span style="color:var(--muted)">%${(L.yabToplam-top).toFixed(1)} boşluk</span></td></tr>
-    </tbody></table>
-    <div class="fon-sub-lbl" style="margin-top:6px">${esc(L.src)}. Hesap yaklaşık: tüm yabancı hisse/ETF'ler temaya uygun sayıldı; kesin uyum için SPK uyum kontrol tablosu esas alınmalı.</div>`;
-}
-// Sektör rotasyonu (ana sayfadaki hesap) × fonun yabancı maruziyeti ve katkısı
-function yabRotHtml(D,fk,X){
-  if(!priceData||!priceData.quotes)return `<div class="fon-empty" style="padding:14px">Rotasyon için piyasa verisi gerekli — GitHub'a bağlan.</div>`;
-  const {R,expo,contrib,cnt,thr,valid,isCmp}=X;
-  if(!valid.length)return `<div class="fon-empty" style="padding:14px">Rotasyon için fiyat geçmişi yok.</div>`;
-  const baseName=R.baseMissing?"evren ort.":(yabRotBase==="evren"?"evren ort.":yabRotBase);
-  const status=(rel,w)=>{
-    if(!isCmp)return ["dim",""];
-    if(rel>=thr)return w>=YAB_LOW?["pos","🟢 Pozitif ayrışma · taşıyoruz"]:(w>0?["opp",`⭐ Pozitif ayrışma · ağırlık düşük`]:["opp","⭐ Pozitif ayrışma · portföyde yok"]);
-    if(rel<=-thr)return w>0?["neg","🔴 Negatif ayrışma · maruziyet var"]:["dim","Negatif ayrışma · portföyde yok"];
-    return ["dim","Nötr"];
-  };
-  const opp=valid.filter(r=>isCmp&&r.rel>=thr&&(expo[r.sec.name]||0)<YAB_LOW);
-  const risk=valid.filter(r=>isCmp&&r.rel<=-thr&&expo[r.sec.name]>0);
-  const chip=(r,extra)=>`<span class="fon-chip"><span class="fc-tk">${esc(shortSec(r.sec.name))}</span> ${r.rel>=0?"+":""}${r.rel.toFixed(1)}p${extra||""}</span>`;
-  let hl="";
-  if(opp.length)hl+=`<div class="tr-hl">⭐ <b>Pozitif ayrışıyor, ${esc(fk)}'de yok ya da ağırlığı düşük:</b> ${opp.map(r=>chip(r,(expo[r.sec.name]?` · <span style="color:var(--muted)">%${expo[r.sec.name].toFixed(1)} fon</span>`:""))).join("")}</div>`;
-  if(risk.length)hl+=`<div class="tr-hl">🔴 <b>Negatif ayrışıyor, ${esc(fk)}'de var:</b> ${risk.map(r=>chip(r,` · <span style="color:var(--muted)">%${expo[r.sec.name].toFixed(1)} fon</span>`)).join("")}</div>`;
-  if(isCmp&&!hl)hl=`<div class="fon-sub-lbl">Bu pencerede ±${thr} puanı aşan belirgin bir ayrışma yok.</div>`;
-  const maxAbs=Math.max(0.01,...valid.map(r=>Math.abs(r.rel)));
-  const winLbl=(YAB_ROT_WIN.find(x=>x[0]===yabRotWin)||YAB_ROT_WIN[0])[1];
-  const rows=valid.map(r=>{
-    const nm=r.sec.name,w=expo[nm]||0,c=contrib[nm],[sc,st]=status(r.rel,w),pos=r.rel>=0,bw=Math.abs(r.rel)/maxAbs*50;
-    const bar=`<div class="rot-track" style="min-width:120px"><div class="rot-mid"></div><div class="rot-bar ${pos?"pos":"neg"}" style="${pos?`left:50%;width:${bw}%`:`left:${50-bw}%;width:${bw}%`}"></div></div>`;
-    const wCell=w>0?`<b>%${w.toFixed(1)}</b> <span style="color:var(--faint)">· ${fmtTL(D.tot*w/100)} · ${cnt[nm]}h</span>`:`<span style="color:var(--faint)">—</span>`;
-    return `<tr class="${w>0?"yab-held":""}"><td>${esc(nm)}${YAB_CRYPTO_BAN.length&&/kripto/i.test(nm)?` <span class="yab-st neg" title="İzahname: kripto işlem platformu payları alınamaz (COIN, HOOD, MSTR hariç tutulur)">⚠ izahname</span>`:""}</td><td>${bar}</td>
-      <td class="r">${yabPct(r.ret)}</td>${isCmp?`<td class="r"><b class="${pos?"up":"down"}">${pos?"+":""}${r.rel.toFixed(1)}</b></td>`:""}
-      <td class="r" style="color:var(--faint)">${r.n}h·${r.breadth}%↑</td>
-      <td class="r" style="white-space:nowrap">${wCell}</td>
-      <td class="r">${c!=null&&w>0?yabPts(c):`<span style="color:var(--faint)">—</span>`}</td>
-      <td>${st?`<span class="yab-st ${sc}">${st}</span>`:""}</td></tr>`;
-  }).join("");
-  const miss=R.baseMissing?`<div class="fon-sub-lbl">${esc(yabRotBase)} verisi yok — evren ortalamasına göre gösteriliyor.</div>`:"";
-  return `<div class="yab-hls">${hl}</div>${miss}
-    <div style="overflow-x:auto"><table class="fon-tbl"><thead><tr><th>Sektör</th><th>${isCmp?"Ayrışma":"Getiri"}</th><th class="r">Getiri</th>${isCmp?`<th class="r">vs ${esc(baseName)}</th>`:""}<th class="r">hisse·↑</th><th class="r">${esc(fk)}'de bulunma</th><th class="r">${esc(fk)} katkı (${esc(winLbl)})</th><th>Durum</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <div class="fon-sub-lbl" style="margin-top:8px">Getiri/ayrışma = ana sayfadaki Sektör Rotasyonu (takip listesinin eşit ağırlıklı getirisi). Bulunma = ${esc(fk)}'nin o sektördeki yabancı pozisyonlarının fon içindeki payı · TL · hisse sayısı. Katkı = ${esc(fk)}'nin o sektördeki pozisyonlarının seçili pencerede fona kazandırdığı puan. "Ağırlık düşük" = fonun %${YAB_LOW}'inin altı.</div>`;
-}
-/* ===== Haftalık Rotasyon Sepeti (rotasyon-sepet.json) ===== */
-const SEPET_L=[["1","1 hafta"],["4","1 ay"],["12","3 ay"],["26","6 ay"]];
-function sepetLLbl(l){return {1:"1 hafta",4:"1 ay",12:"3 ay",26:"6 ay"}[l]||(l+" hafta");}
-let sepetBtPer="all", sepetBtWeek="";
-// Haftalık getiri listesinden istatistik (yüzde cinsinden girdiler)
-function sepetStats(W){
-  const out={};
-  ["etf","stock","etfAll","uni","spy","qqq"].forEach(k=>{
-    const r=W.map(w=>w[k]).filter(v=>v!=null).map(v=>v/100);if(r.length<2){out[k]=null;return;}
-    let eq=1,pk=1,dd=0;r.forEach(x=>{eq*=1+x;pk=Math.max(pk,eq);dd=Math.min(dd,eq/pk-1);});
-    const m=r.reduce((a,b)=>a+b,0)/r.length,sd=Math.sqrt(r.reduce((a,b)=>a+(b-m)*(b-m),0)/(r.length-1));
-    const yrs=r.length/52,ann=eq>0?(Math.pow(eq,1/yrs)-1)*100:null;
-    let hit=null;if(k==="etf"||k==="stock"){const b=W.filter(w=>w[k]!=null&&w.spy!=null);hit=b.length?Math.round(b.filter(w=>w[k]>w.spy).length/b.length*100):null;}
-    out[k]={cum:(eq-1)*100,ann:r.length>=8?ann:null,vol:sd*Math.sqrt(52)*100,sharpe:sd?m*52/(sd*Math.sqrt(52)):null,maxDD:dd*100,hit};
-  });
-  return out;
-}
-function sepetCurveOf(W){
-  const c={d:W.length?[W[0].d].concat(W.map(w=>w.end)):[]};
-  ["etf","stock","etfAll","spy"].forEach(k=>{let e=100;c[k]=[100].concat(W.map(w=>(e*=1+(w[k]||0)/100,Math.round(e*100)/100)));});
-  return c;
-}
-function sepetKey(){return "L"+(yabSleeve.L||26)+"N"+(yabSleeve.n||3);}
-function fmtDM(d){return d?d.slice(8,10)+"."+d.slice(5,7):"";}
-// Cuma kapanışından (giriş) bu yana canlı getiri: Prizma fiyat verisinden
-function sepetLive(tk,px){const q=quoteOf(tk);if(!q||q.price==null||!px)return null;return (q.price/px-1)*100;}
-function sepetAvg(a){const v=a.filter(x=>x!=null);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null;}
-function drawSepetCurve(cv,curve,lines){
-  const dpr=window.devicePixelRatio||1,W=cv.clientWidth||900,H=240;
-  cv.style.height=H+"px";cv.width=W*dpr;cv.height=H*dpr;
-  const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-  const padL=44,padR=12,padT=12,padB=22,n=curve.d.length;if(n<2)return;
-  let lo=1e9,hi=-1e9;lines.forEach(l=>curve[l.k].forEach(v=>{if(v>0){lo=Math.min(lo,v);hi=Math.max(hi,v);}}));
-  const L=Math.log(lo*0.95),Hh=Math.log(hi*1.05);
-  const X=i=>padL+i/(n-1)*(W-padL-padR),Y=v=>padT+(1-(Math.log(v)-L)/(Hh-L))*(H-padT-padB);
-  ctx.font="9.5px ui-monospace,Consolas,monospace";ctx.textAlign="right";ctx.textBaseline="middle";
-  const ticks=[50,75,100,150,200,300,500,1000,2000].filter(v=>v>=lo*0.95&&v<=hi*1.05);
-  ticks.forEach(v=>{const y=Y(v);ctx.strokeStyle=gridCol(v===100);ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(W-padR,y);ctx.stroke();ctx.fillStyle="#7a828e";ctx.fillText(v,padL-6,y);});
-  ctx.textAlign="center";ctx.textBaseline="top";
-  [0,Math.floor((n-1)/2),n-1].forEach(i=>{const d=curve.d[i]||"";ctx.fillText(MONTHS_TR[parseInt(d.slice(5,7))-1]+" '"+d.slice(2,4),Math.min(Math.max(X(i),padL+20),W-padR-20),H-padB+6);});
-  lines.forEach(l=>{ctx.strokeStyle=l.c;ctx.lineWidth=l.w||1.6;ctx.setLineDash(l.dash||[]);ctx.beginPath();
-    curve[l.k].forEach((v,i)=>{const x=X(i),y=Y(Math.max(v,0.01));i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();ctx.setLineDash([]);});
-}
-function yabSleeveHtml(D,fk,X){
-  const P=yabSleeve.pct,N=yabSleeve.n||3,Lw=yabSleeve.L||26,key=sepetKey();
-  const ctl=`<span class="fon-sub-lbl">dilim</span> ${yabBtns([["5","%5"],["10","%10"],["15","%15"],["20","%20"]],String(P),"data-slpct")}
-    <span class="fon-sub-lbl">sinyal</span> ${yabBtns(SEPET_L,String(Lw),"data-sll")}
-    <span class="fon-sub-lbl">sektör</span> ${yabBtns([["2","2"],["3","3"],["4","4"]],String(N),"data-sln")}`;
-  const head=`<div class="fon-sec-h">🎯 Haftalık Rotasyon Sepeti — fonun %${P}'u ${ctl}</div>`;
-  const V=sepetData&&sepetData.variants&&sepetData.variants[key];
-  if(!V)return head+`<div class="fon-empty" style="padding:14px">Haftalık sepet verisi henüz yok — <code>rotasyon-sepet.py</code> her Cumartesi sabahı (Cuma kapanışından sonra) üretir.</div>`;
-  const held=new Set(D.rows.map(r=>r.tk)),cur=V.current,per=P/Math.max(1,cur.picks.length),sleeveTl=D.tot*P/100;
-  const spyQ=quoteOf("SPY"),spyH=histOf("SPY");let spyPx=null;
-  if(spyH){const i=spyH.d.indexOf(cur.asOf);if(i>=0)spyPx=spyH.c[i];}
-  const spyLive=spyPx?sepetLive("SPY",spyPx):null;
-  const lv=v=>v==null?`<span style="color:var(--faint)">—</span>`:yabPct(v);
-  // bu haftanın kartları
-  const etfL=[],stkL=[];
-  // kur: USD/TRY (Prizma fiyat verisi "TRY=X"); yoksa adet hesaplanmaz
-  const fxQ=quoteOf("TRY=X"),fx=(fxQ&&fxQ.price>5)?fxQ.price:null;
-  const adet=(tl,px)=>(fx&&px)?Math.round(tl/fx/px).toLocaleString("tr-TR"):"—";
-  let totAdd=0;
-  const cards=cur.picks.map((p,i)=>{
-    const eL=p.etf?sepetLive(p.etf,p.etfPx):null;
-    const sL=sepetAvg(p.stocks.map(x=>sepetLive(x.t,x.px)));
-    etfL.push(eL!=null?eL:sL);stkL.push(sL);
-    // hedef / mevcut / fark — hepsi FON TOPLAM DEĞERİNE göre
-    const tgtTl=D.tot*per/100;
-    const mine=D.rows.filter(r=>yabSecOf(r)===p.sector);
-    const curTl=mine.reduce((a,r)=>a+r.tl,0),curPct=D.tot?curTl/D.tot*100:0;
-    const gapTl=tgtTl-curTl,gapPct=per-curPct;totAdd+=Math.max(0,gapTl);
-    const heldTl=t=>{const r=mine.find(r=>r.tk===t);return r?r.tl:0;};
-    const mineTxt=mine.length?mine.map(r=>`${esc(r.tk)} %${r.wF.toFixed(2)}`).join(" · "):"yok";
-    const each=gapTl/Math.max(1,p.stocks.length);
-    const stockRows=p.stocks.map(x=>{const l=sepetLive(x.t,x.px),h=heldTl(x.t);
-      return `<tr><td class="l"><span class="ft-tk link" data-yabtk="${esc(x.t)}">${esc(x.t)}</span>${h?` <span class="fon-mkt">var ${fmtTL(h)}</span>`:""}</td><td>${x.px!=null?"$"+x.px:"—"}</td><td><b>${gapTl>0?fmtTL(each):"—"}</b></td><td>${gapTl>0?adet(each,x.px):"—"}</td><td>${lv(l)}</td></tr>`;}).join("");
-    return `<div class="yab-sl-card"><div class="yab-sl-h"><span class="idx">${i+1}</span><b>${esc(p.sector)}</b></div>
-      <div class="yab-sl-w"><span>Sinyal</span><b class="${p.score>=0?"up":"down"}">${p.score>=0?"+":""}${p.score.toFixed(1)}%</b><span style="color:var(--muted)">${p.rel!=null?`SPY'a göre ${p.rel>=0?"+":""}${p.rel.toFixed(1)}p`:""}</span></div>
-      <div class="yab-plan">
-        <div><span>Hedef</span><b>%${per.toFixed(2)}</b><em>${fmtTL(tgtTl)}</em></div>
-        <div><span>Mevcut</span><b>%${curPct.toFixed(2)}</b><em>${fmtTL(curTl)}</em></div>
-        <div class="${gapTl>=0?"add":"cut"}"><span>${gapTl>=0?"Eklenecek":"Fazla"}</span><b>${gapTl>=0?"+":""}%${gapPct.toFixed(2)}</b><em>${gapTl>=0?"+":"−"}${fmtTL(Math.abs(gapTl))}</em></div>
-      </div>
-      <div class="fon-sub-lbl" style="margin:2px 0 8px">mevcut: ${mineTxt} · oranlar fon toplam değerine göre</div>
-      <div class="yab-opt"><div class="yab-opt-h">A · ETF ile</div>${p.etf?`<div class="yab-sl-etf" style="margin-top:4px"><span class="fon-chip" data-yabtk="${esc(p.etf)}" style="cursor:pointer"><span class="fc-tk">${esc(p.etf)}</span></span>
-        <span>${p.etfPx!=null?"$"+p.etfPx:""}</span><b>${gapTl>0?fmtTL(gapTl):"—"}</b><span class="fon-sub-lbl">${gapTl>0?"≈ "+adet(gapTl,p.etfPx)+" adet":""} · sinyal ${p.etfMom!=null?(p.etfMom>=0?"+":"")+p.etfMom.toFixed(1)+"%":"—"} · bu hafta</span> ${lv(eL)}</div>`:`<div class="fon-sub-lbl" style="margin-top:4px">Temiz ETF karşılığı yok → yalnız hisse seçeneği</div>`}</div>
-      <div class="yab-opt"><div class="yab-opt-h">B · Hisse ile (eşit dağıtım)</div>
-        <table class="od-tbl" style="width:100%;margin-top:4px"><thead><tr><th class="l">Hisse</th><th>Cuma</th><th>Tutar</th><th>≈ Adet</th><th>Bu hafta</th></tr></thead><tbody>${stockRows}</tbody></table></div></div>`;}).join("");
-  const wkE=sepetAvg(etfL),wkS=sepetAvg(stkL);
-  let html=head+`<div class="fon-sub-lbl" style="margin:-4px 0 10px">Seçim: <b>Cuma ${fmtDM(cur.asOf)} kapanışı</b> · sinyal = sektördeki takip hisselerinin son ${sepetLLbl(Lw)} getirisi (eşit ağırlık) · en güçlü ${N} sektöre eşit ağırlık · dilim ${fmtTL(sleeveTl)} · her Cumartesi sabahı yenilenir ve kaydedilir</div>
-    <div class="yab-wk"><div><span>Bu hafta · ETF sepeti</span><b>${lv(wkE)}</b></div><div><span>Bu hafta · Hisse sepeti</span><b>${lv(wkS)}</b></div><div><span>SPY</span><b>${lv(spyLive)}</b></div>
-      <div><span>ETF − SPY</span><b>${wkE!=null&&spyLive!=null?yabPct(wkE-spyLive):"—"}</b></div><div class="fon-sub-lbl" style="align-self:center">Cuma ${fmtDM(cur.asOf)} kapanışından bugüne (Prizma fiyat verisi)</div></div>
-    <div class="yab-sl-grid">${cards}</div>
-    <div class="fon-sub-lbl" style="margin-top:8px">Toplam eklenecek <b>${fmtTL(totAdd)}</b> → yabancı hisse + ETF ≈ <b>%${(D.invPct+(D.tot?totAdd/D.tot*100:0)).toFixed(1)}</b>${FON_LIMITS[fk]?` (izahname %${FON_LIMITS[fk].yabTema[0]}–%${FON_LIMITS[fk].yabTema[1]})`:""} · adetler Cuma kapanışı ve USD/TRY ${fx?fx.toFixed(2):"—"} ile yaklaşık · her sektörde A ya da B seçilir, ikisi birden değil</div>`;
-  // canlı kayıt (dondurulmuş haftalar)
-  const log=((sepetData.live||{})[key]||[]).filter(e=>e.done).slice().reverse();
-  html+=`<div class="fon-sec-h">📒 Canlı Kayıt — her Cuma dondurulan sepetin hafta sonu performansı</div>`;
-  if(!log.length){
-    html+=`<div class="fon-sub-lbl" style="margin-bottom:6px">İlk kayıt Cuma ${fmtDM(cur.asOf)} sepeti; ilk sonuç bir sonraki Cuma kapanışından sonra (Cumartesi sabahı) burada görünür.</div>`;
-  }else{
-    let cE=1,cS=1,cP=1;log.slice().reverse().forEach(e=>{cE*=1+(e.etf||0)/100;cS*=1+(e.stock||0)/100;cP*=1+(e.spy||0)/100;});
-    html+=`<div class="yab-wk"><div><span>Toplam · ETF</span><b>${yabPct((cE-1)*100)}</b></div><div><span>Toplam · Hisse</span><b>${yabPct((cS-1)*100)}</b></div><div><span>Toplam · SPY</span><b>${yabPct((cP-1)*100)}</b></div><div><span>Hafta</span><b>${log.length}</b></div></div>
-      <div style="overflow-x:auto"><table class="fon-tbl"><thead><tr><th>Hafta</th><th>Sektörler</th><th class="r">ETF</th><th class="r">Hisse</th><th class="r">SPY</th><th class="r">ETF − SPY</th></tr></thead><tbody>${
-      log.map(e=>`<tr><td style="white-space:nowrap;font-family:var(--mono)">${fmtDM(e.d)} → ${fmtDM(e.end)}</td><td>${e.picks.map(p=>`<span class="fon-chip"><span class="fc-tk">${esc(p.etf||"—")}</span> ${esc(shortSec(p.sector))}</span>`).join("")}</td>
-        <td class="r">${yabPct(e.etf)}</td><td class="r">${yabPct(e.stock)}</td><td class="r">${yabPct(e.spy)}</td><td class="r">${e.etf!=null&&e.spy!=null?yabPct(e.etf-e.spy):"—"}</td></tr>`).join("")}</tbody></table></div>`;
-  }
-  // backtest — dönem seçimi istemci tarafında (weeks verisinden)
-  const allW=V.weeks||[];
-  const lastEnd=allW.length?allW[allW.length-1].end:"";
-  const mAgo=m=>{const d=new Date(lastEnd);d.setMonth(d.getMonth()-m);return d.toISOString().slice(0,10);};
-  const PER={all:["Tümü",""],ytd:["2026 başı","2026-01-01"],m6:["Son 6 ay",lastEnd?mAgo(6):""],m3:["Son 3 ay",lastEnd?mAgo(3):""]};
-  const perKey=PER[sepetBtPer]?sepetBtPer:"all",from=PER[perKey][1];
-  const W=allW.filter(w=>!from||w.d>=from);
-  const st=sepetStats(W),rows=[["etf","ETF rotasyonu","#6FA2CE"],["stock","Hisse rotasyonu","#E9A53C"],["etfAll","Tüm sektör ETF'leri (eşit ağ.)","#9FB87A"],["uni","Takip evreni (eşit ağ.)","#8B93A0"],["spy","SPY","#C77FA0"],["qqq","QQQ","#7E8AA0"]];
-  const sc=v=>v==null?"—":(v>=0?"+":"")+v.toFixed(1)+"%";
-  html+=`<div class="fon-sec-h">🧪 Geriye Dönük Test — ${esc(key.replace("L","sinyal ").replace("N"," hf · ")+" sektör")} ${yabBtns(Object.entries(PER).map(([k,v])=>[k,v[0]]),perKey,"data-btper")}
-      <span class="fon-sub-lbl">· ${W.length} hafta${W.length?` · ${fmtDM(W[0].d)}.${W[0].d.slice(2,4)} → ${fmtDM(lastEnd)}.${lastEnd.slice(2,4)}`:""}</span></div>
-    <div style="overflow-x:auto"><table class="fon-tbl"><thead><tr><th>Strateji</th><th class="r">Dönem getirisi</th><th class="r">Yıllık</th><th class="r">Oynaklık</th><th class="r">Sharpe</th><th class="r">Maks. düşüş</th><th class="r">SPY'ı geçtiği hafta</th></tr></thead><tbody>${
-    rows.map(([k,n,c])=>{const x=st[k];if(!x)return "";
-      return `<tr><td><span style="display:inline-block;width:10px;height:3px;background:${c};vertical-align:middle;margin-right:7px;border-radius:2px"></span>${n}</td><td class="r"><b>${sc(x.cum)}</b></td><td class="r">${sc(x.ann)}</td><td class="r">%${x.vol.toFixed(1)}</td><td class="r">${x.sharpe!=null?x.sharpe.toFixed(2):"—"}</td><td class="r"><span class="down">${x.maxDD.toFixed(1)}%</span></td><td class="r">${x.hit!=null?"%"+x.hit:"—"}</td></tr>`;}).join("")}</tbody></table></div>
-    <canvas id="sepetCurve" style="display:block;width:100%;margin-top:10px;border:1px solid var(--line-cool);border-radius:10px"></canvas>
-    <div class="fon-sub-lbl" style="margin-top:4px">Seçili dönemin başında 100 ile başlayan kümülatif değer (log ölçek) · mavi = ETF rotasyonu · turuncu = hisse rotasyonu · yeşil kesikli = tüm sektör ETF'leri · pembe = SPY</div>`;
-  // varyant karşılaştırma ızgarası (seçili dönemde)
-  const vs=sepetData.variants,Ls=sepetData.lookbacks||[1,4,12,26],Ns=sepetData.ns||[2,3,4];
-  html+=`<div class="fon-sec-h" style="margin-top:16px">Ayar karşılaştırması <span class="fon-sub-lbl">· ${esc(PER[perKey][0])} · dönem getirisi ETF / hisse · tıkla → seç</span></div>
-    <table class="fon-tbl" style="max-width:640px"><thead><tr><th>Sinyal \\ Sektör</th>${Ns.map(n=>`<th class="r">${n} sektör</th>`).join("")}</tr></thead><tbody>${
-    Ls.map(l=>`<tr><td>${sepetLLbl(l)}</td>${Ns.map(n=>{const v=vs["L"+l+"N"+n];if(!v)return "<td></td>";const on=("L"+l+"N"+n)===key;
-      const s2=sepetStats((v.weeks||[]).filter(w=>!from||w.d>=from));
-      return `<td class="r" data-slv="${l},${n}" style="cursor:pointer;${on?"background:rgba(233,165,60,.12);":""}">${sc(s2.etf&&s2.etf.cum)} <span style="color:var(--faint)">/ ${sc(s2.stock&&s2.stock.cum)}</span></td>`;}).join("")}</tr>`).join("")}</tbody></table>
-    <div class="fon-sub-lbl" style="margin-top:4px">Aynı dönemde: tüm sektör ETF'leri ${sc(st.etfAll&&st.etfAll.cum)} · SPY ${sc(st.spy&&st.spy.cum)} · QQQ ${sc(st.qqq&&st.qqq.cum)}.</div>`;
-  // tarih seçerek o haftanın seçimleri
-  const wsel=W.slice().reverse();
-  const curW=wsel.find(w=>w.d===sepetBtWeek)||wsel[0];
-  if(curW){
-    const det=curW.det||[];
-    const opts=wsel.map(w=>`<option value="${w.d}" ${w.d===curW.d?"selected":""}>${fmtDM(w.d)}.${w.d.slice(0,4)} → ${fmtDM(w.end)} · ETF ${sc(w.etf)} · hisse ${sc(w.stock)} · SPY ${sc(w.spy)}</option>`).join("");
-    html+=`<div class="fon-sec-h" style="margin-top:16px">🗓 Haftanın seçimleri <select class="minisel" id="sepetWeekSel" style="margin-left:8px;text-transform:none;letter-spacing:0">${opts}</select></div>
-      <div class="fon-sub-lbl" style="margin:-4px 0 10px">Cuma <b>${fmtDM(curW.d)}.${curW.d.slice(0,4)}</b> kapanışında seçildi → <b>${fmtDM(curW.end)}</b> Cuma kapanışına kadar tutuldu. "Sinyal" = seçim anındaki son ${sepetLLbl(Lw)} getirisi, "Hafta" = tutulan haftadaki gerçekleşen getiri.</div>
-      <div class="yab-wk"><div><span>ETF sepeti</span><b>${lv(curW.etf)}</b></div><div><span>Hisse sepeti</span><b>${lv(curW.stock)}</b></div><div><span>SPY</span><b>${lv(curW.spy)}</b></div><div><span>QQQ</span><b>${lv(curW.qqq)}</b></div><div><span>Tüm sektör ETF'leri</span><b>${lv(curW.etfAll)}</b></div></div>
-      <div class="yab-sl-grid">${det.map((p,i)=>`<div class="yab-sl-card"><div class="yab-sl-h"><span class="idx">${i+1}</span><b>${esc(p.s)}</b></div>
-        <div class="yab-sl-w"><span>Sinyal</span><b class="${(p.sc||0)>=0?"up":"down"}">${sc(p.sc)}</b><span style="color:var(--muted)">sektör ort.</span></div>
-        <div class="yab-sl-w"><span>ETF</span>${p.e?`<b>${esc(p.e)}</b> ${lv(p.er)}`:`<span style="color:var(--muted)">yok → hisse sepeti</span>`}</div>
-        <div class="yab-sl-w"><span>Hisse ort.</span>${lv(p.sr)}</div>
-        <table class="od-tbl" style="margin-top:6px;width:100%"><thead><tr><th class="l">Hisse</th><th>Sinyal</th><th>Hafta</th></tr></thead><tbody>${
-          (p.st||[]).map(x=>`<tr><td class="l" style="font-family:var(--mono)">${esc(x[0])}</td><td>${sc(x[1])}</td><td>${lv(x[2])}</td></tr>`).join("")}</tbody></table></div>`).join("")}</div>`;
-  }
-  html+=`<div class="yab-caveat">⚠️ <b>Backtest nasıl okunmalı:</b> Test bugünkü takip listesiyle yapıldı. Liste geriye dönük seçildiği için (bugün güçlü olan temalar) hisse rotasyonu ve evren rakamları <b>olduğundan iyimser</b>. Rotasyonun gerçek katkısını görmek için ETF rotasyonunu "tüm sektör ETF'leri" satırıyla kıyasla. Asıl ölçü <b>Canlı Kayıt</b>: her Cuma dondurulan sepetin sonraki haftası. Kripto sektörü ve ${(sepetData.excluded&&sepetData.excluded.tickers||[]).join(", ")} izahname gereği hariç. Getiriler USD, temettü düzeltmeli; işlem maliyeti dahil değil.</div>`;
-  return html;
-}
-function renderFonYabanci(body,fk){
-  const D=yabData(fk);
-  if(!D.rows.length&&!D.cashPct){body.innerHTML=`<div class="fon-empty">${esc(fk)} fonunda yabancı pozisyon yok.</div>`;return;}
-  const winLbl=(YAB_WIN.find(x=>x[0]===yabWin)||YAB_WIN[0])[1];
-  const secs=yabSectors(D,fk,yabWin);
-  const tot=secs.reduce((a,s)=>a+s.contrib,0),den=secs.reduce((a,s)=>a+(s.ret!=null?s.wF:0),0);
-  const wRet=den?tot*100/den:null;    // yabancı kısmın ağırlıklı getirisi
-  const nEq=D.rows.filter(r=>!r.etf).length,nEtf=D.rows.length-nEq;
-  const eqPct=D.rows.filter(r=>!r.etf).reduce((a,r)=>a+r.wF,0),etfPct=D.invPct-eqPct;
-  const yabPctAll=D.invPct+D.cashPct;
-  let html=`<div class="fon-cards">
-    <div class="fon-card" style="cursor:default"><div class="fc-name">YABANCI KISIM</div><div class="fc-tot">%${yabPctAll.toFixed(1)}</div><div class="fc-sub">${fmtTL(D.invTl+D.cashTl)} · fonun yurt dışı payı</div></div>
-    <div class="fon-card" style="cursor:default"><div class="fc-name">HİSSE${nEtf?" + ETF":""}</div><div class="fc-tot">%${D.invPct.toFixed(1)}</div><div class="fc-sub">${nEq} hisse${nEtf?` %${eqPct.toFixed(1)} · ${nEtf} ETF %${etfPct.toFixed(1)}`:""}</div></div>
-    <div class="fon-card" style="cursor:default"><div class="fc-name">DÖVİZ NAKİT</div><div class="fc-tot">%${D.cashPct.toFixed(1)}</div><div class="fc-sub">${fmtTL(D.cashTl)}</div></div>
-    <div class="fon-card" style="cursor:default"><div class="fc-name">GETİRİ · ${esc(winLbl.toUpperCase())}</div><div class="fc-tot">${yabPct(wRet,2)}</div><div class="fc-sub">ağırlıklı · fona katkı ${yabPts(tot)}</div></div>
-  </div>`;
-  // --- sektör bazında getiri (yabancı kısım) ---
-  const maxAbs=Math.max(1,...secs.map(s=>Math.abs(s.ret||0)));
-  html+=`<div class="fon-sec-h">Sektör Bazında Getiri — Yabancı ${yabBtns(YAB_WIN,yabWin,"data-yabwin")}
-    <span class="fon-sub-lbl">· ağırlıklı getiri · ağırlık = yabancı kısım içindeki pay · katkı = fona puan</span></div>`;
-  html+=`<div class="fon-retchart">`+secs.map(g=>{
-    const v=g.ret,has=v!=null,pos=has&&v>=0,bh=has?Math.round(Math.abs(v)/maxAbs*64):0;
-    const bar=has?`<div class="rc-bar ${pos?"up":"down"}" style="height:${bh}px;${pos?"bottom":"top"}:71px"></div>`:"";
-    const val=has?`<div class="rc-val ${pos?"up":"down"}">${pos?"+":""}${v.toFixed(Math.abs(v)<10?1:0)}%</div>`:`<div class="rc-val flat">—</div>`;
-    const tks=g.items.map(({r,v})=>{const cls=v==null?"flat":(v>=0?"up":"down");
-      return `<span class="rc-tk ${cls}" data-yabtk="${esc(r.tk)}" title="${esc(r.tk)} · fon %${r.wF.toFixed(2)} · yabancı %${r.wY.toFixed(1)}"><span>${esc(r.tk)}</span><span>${v!=null?(v>=0?"+":"")+v.toFixed(1)+"%":"–"}</span></span>`;}).join("");
-    return `<div class="rc-col"><div class="rc-plot">${bar}</div>${val}<div class="rc-name">${esc(shortSec(g.sec))}<span class="rc-w">%${g.wY.toFixed(1)} yab. · ${yabPts(g.contrib)}</span></div><div class="rc-tks">${tks}</div></div>`;
-  }).join("")+`</div>`;
-  // --- sektör rotasyonu × maruziyet ---
-  html+=`<div class="fon-sec-h">🔄 Sektör Rotasyonu × ${esc(fk)} ${yabBtns(YAB_ROT_WIN,yabRotWin,"data-yabrw")} <span class="fon-sub-lbl">kıyas</span> ${yabBtns(YAB_ROT_BASE,yabRotBase,"data-yabrb")}</div>`;
-  const X=yabRotCtx(D,fk);
-  html+=yabRotHtml(D,fk,X);
-  html+=yabSleeveHtml(D,fk,X);
-  html+=yabLimitsHtml(D,fk);
-  // --- pozisyonlar ---
-  const rows=D.rows.map(r=>{const c=yabRet(r.h,fk,yabWin);
-    return `<tr><td><span class="ft-tk ${quoteOf(r.tk)&&histOf(r.tk)?"link":"untracked"}" data-yabtk="${esc(r.tk)}">${esc(r.tk)}</span>${r.etf?`<span class="fon-mkt">ETF</span>`:""}</td>
-      <td style="color:var(--muted)">${esc(r.h.name||"")}</td><td style="color:var(--muted)">${esc(shortSec(yabSecOf(r)))}</td>
-      <td class="r">%${r.wF.toFixed(2)}</td><td class="r">%${r.wY.toFixed(1)}</td>
-      <td class="r">${yabPct(yabRet(r.h,fk,"1d"))}</td><td class="r">${yabPct(yabRet(r.h,fk,"1w"))}</td><td class="r">${yabPct(yabRet(r.h,fk,"1m"))}</td><td class="r">${yabPct(yabRet(r.h,fk,"cost"))}</td>
-      <td class="r">${c!=null?yabPts(r.wF*c/100):"—"}</td></tr>`;}).join("");
-  html+=`<div class="fon-sec-h">Yabancı Pozisyonlar <span class="fon-sub-lbl">· ${D.rows.length} pozisyon · katkı = ${esc(winLbl)}</span></div>
-    <div style="overflow-x:auto"><table class="fon-tbl"><thead><tr><th>Ticker</th><th>Şirket</th><th>Sektör</th><th class="r">Fon %</th><th class="r">Yabancı %</th><th class="r">1G</th><th class="r">1H</th><th class="r">1A</th><th class="r">Alış</th><th class="r">Katkı</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <div class="fon-sub-lbl" style="margin-top:10px">Getiriler canlı piyasa verisinden (Prizma fiyat güncellemesi), yoksa fon dosyasından (${esc(fonData.asOf||"")}). Alış = ortalama maliyete göre. Yabancı kısım = yurt dışı hisse/ETF + döviz nakit; döviz forward ve TR varlıklar hariç.</div>`;
-  body.innerHTML=html;
-  body.querySelectorAll("[data-yabwin]").forEach(b=>b.onclick=()=>{yabWin=b.dataset.yabwin;renderFon();});
-  body.querySelectorAll("[data-yabrw]").forEach(b=>b.onclick=()=>{yabRotWin=b.dataset.yabrw;renderFon();});
-  body.querySelectorAll("[data-yabrb]").forEach(b=>b.onclick=()=>{yabRotBase=b.dataset.yabrb;renderFon();});
-  body.querySelectorAll("[data-slpct]").forEach(b=>b.onclick=()=>{yabSleeve.pct=+b.dataset.slpct;saveYabSleeve();renderFon();});
-  body.querySelectorAll("[data-sln]").forEach(b=>b.onclick=()=>{yabSleeve.n=+b.dataset.sln;saveYabSleeve();renderFon();});
-  body.querySelectorAll("[data-sll]").forEach(b=>b.onclick=()=>{yabSleeve.L=+b.dataset.sll;saveYabSleeve();renderFon();});
-  body.querySelectorAll("[data-slv]").forEach(b=>b.onclick=()=>{const [l,n]=b.dataset.slv.split(",");yabSleeve.L=+l;yabSleeve.n=+n;saveYabSleeve();renderFon();});
-  body.querySelectorAll("[data-btper]").forEach(b=>b.onclick=()=>{sepetBtPer=b.dataset.btper;sepetBtWeek="";renderFon();});
-  const wsEl=document.getElementById("sepetWeekSel");if(wsEl)wsEl.onchange=()=>{sepetBtWeek=wsEl.value;const y=body.scrollTop;renderFon();body.scrollTop=y;};
-  const sc=document.getElementById("sepetCurve"),SV=sepetData&&sepetData.variants&&sepetData.variants[sepetKey()];
-  const PFROM={all:"",ytd:"2026-01-01"};let pf=PFROM[sepetBtPer];
-  if(pf==null&&SV&&SV.weeks&&SV.weeks.length){const d=new Date(SV.weeks[SV.weeks.length-1].end);d.setMonth(d.getMonth()-(sepetBtPer==="m6"?6:3));pf=d.toISOString().slice(0,10);}
-  if(sc&&SV&&SV.weeks)drawSepetCurve(sc,sepetCurveOf(SV.weeks.filter(w=>!pf||w.d>=pf)),[{k:"etfAll",c:"#9FB87A",dash:[5,4],w:1.3},{k:"spy",c:"#C77FA0",w:1.4},{k:"stock",c:"#E9A53C",w:1.4},{k:"etf",c:"#6FA2CE",w:2.2}]);
-  body.querySelectorAll("[data-yabtk]").forEach(el=>el.onclick=()=>{const t=el.dataset.yabtk;if(!histOf(t)){flash(t+" için grafik verisi yok");return;}
-    document.getElementById("chartModal").style.zIndex="95";openChart(t);});
-}
 /* ---------- Haftalık Sektör Bülteni (Rotasyon) ---------- */
 function openTarama(){document.getElementById("taramaModal").hidden=false;renderTarama();if(!taramaData&&ghReady())ghLoadTarama().then(()=>{if(!document.getElementById("taramaModal").hidden)renderTarama();}).catch(()=>{});}
 function closeTarama(){document.getElementById("taramaModal").hidden=true;}
@@ -4789,281 +3997,8 @@ function wireReportForm(){
     reportForm=null;render();flash("Rapor kaydedildi");
   };
 }
-/* ================= TR Terminal ================= */
-const TR_STOCKS=["AEFES","AFYON","AGHOL","AKBNK","AKCNS","AKFYE","AKGRT","AKHAN","AKSEN","AKSGY","ALARK","ALBRK","ALTNY","ALVES","ANSGR","ARASE","ARCLK","ARDYZ","ARENA","ASELS","ASGYO","ASTOR","ATATR","AYGAZ","AZTEK","BALSU","BANVT","BESLR","BIGEN","BIMAS","BORSK","BRSAN","CCOLA","CIMSA","CLEBI","DMLKT","DMLKTG","DOAS","DOHOL","DSTKF","DZGYO","EBEBK","ECILC","EKGYO","EMPAE","ENJSA","ENKAI","EREGL","ESCOM","FENER","FROTO","GARAN","GEDZA","GENTS","GESAN","GLCVY","GLRMK","GOKNR","GOZDE","GSRAY","GUBRF","GWIND","HALKB","HEDEF","HEKTS","HLGYO","HOROZ","HUBVC","INDES","INFO","ISCTR","ISGYO","ISMEN","KAREL","KATMR","KCAER","KCHOL","KERVT","KIMMR","KLGYO","KONTR","KOZAA","KOZAL","KRDMD","KRONT","KRVGD","KTLEV","LILAK","LMKDC","LOGO","MACKO","MAKIM","MAVI","MERKO","MGROS","MOGAN","MPARK","NETCD","NTGAZ","ODINE","OFSYM","ORGE","OTKAR","OYAKC","OZATD","OZGYO","OZKGY","PENTA","PETKM","PGSUS","PSGYO","REEDR","SAHOL","SASA","SISE","SKBNK","SNGYO","SOKM","SUWEN","TABGD","TATEN","TAVHL","TCELL","TERA","THYAO","TKFEN","TOASO","TRALT","TRGYO","TRMET","TSKB","TSPOR","TTKOM","TUPRS","TURSG","ULKER","VAKBN","VAKKO","VESTL","VKGYO","XLBNK","YKBNK"];
-const TR_PREFILL={"AGHOL":"Holding","AKBNK":"Banka","AKSGY":"GYO / İnşaat","ALBRK":"Banka","ASELS":"Savunma","AYGAZ":"Petrol","DOHOL":"Holding","EKGYO":"GYO / İnşaat","ENKAI":"GYO / İnşaat","GARAN":"Banka","GUBRF":"Madenciler","HALKB":"Banka","HLGYO":"GYO / İnşaat","ISCTR":"Banka","ISGYO":"GYO / İnşaat","KCHOL":"Holding","KLGYO":"GYO / İnşaat","NTGAZ":"Petrol","OTKAR":"Savunma","OZKGY":"GYO / İnşaat","PETKM":"Petrol","PGSUS":"Havacılık","SAHOL":"Holding","SKBNK":"Banka","SNGYO":"GYO / İnşaat","TAVHL":"Havacılık","THYAO":"Havacılık","TRALT":"Madenciler","TRGYO":"GYO / İnşaat","TRMET":"Madenciler","TSKB":"Banka","TUPRS":"Petrol","VAKBN":"Banka","VKGYO":"GYO / İnşaat","XLBNK":"Banka","YKBNK":"Banka"};
-const TR_SECTORS_DEFAULT=["Banka","Holding","GYO / İnşaat","Petrol","Madenciler","Savunma","Havacılık","Sanayi","Teknoloji & Bilişim","Kimya","Demir-Çelik","Otomotiv","Perakende","Gıda & İçecek","Enerji & Elektrik","Telekom","Cam & Çimento","Sağlık","Sigorta & Finans","Turizm","Emtia"];
-// Otomatik sınıflandırma taslağı (ticker -> sektör). Sadece boştaki hisselere uygulanır; Lara sonra düzeltir.
-const TR_AUTO={"AEFES":"Gıda & İçecek","AFYON":"Cam & Çimento","AKCNS":"Cam & Çimento","AKFYE":"Enerji & Elektrik","AKGRT":"Sigorta & Finans","AKSEN":"Enerji & Elektrik","ALARK":"Holding","ALTNY":"Savunma","ALVES":"Sanayi","ANSGR":"Sigorta & Finans","ARCLK":"Sanayi","ARDYZ":"Teknoloji & Bilişim","ARENA":"Teknoloji & Bilişim","ASGYO":"GYO / İnşaat","ASTOR":"Enerji & Elektrik","ATATP":"Teknoloji & Bilişim","ATATR":"Teknoloji & Bilişim","AZTEK":"Teknoloji & Bilişim","BALSU":"Gıda & İçecek","BANVT":"Gıda & İçecek","BESLR":"Gıda & İçecek","BIMAS":"Perakende","BRSAN":"Demir-Çelik","CCOLA":"Gıda & İçecek","CIMSA":"Cam & Çimento","CLEBI":"Havacılık","DOAS":"Otomotiv","DSTKF":"Sigorta & Finans","DZGYO":"GYO / İnşaat","EBEBK":"Perakende","ECILC":"Sağlık","ENJSA":"Enerji & Elektrik","EREGL":"Demir-Çelik","ESCOM":"Teknoloji & Bilişim","FROTO":"Otomotiv","GEDZA":"Sanayi","GENTS":"Sanayi","GESAN":"Enerji & Elektrik","GLCVY":"Sigorta & Finans","GLRMK":"GYO / İnşaat","GOKNR":"Gıda & İçecek","GOZDE":"Holding","GWIND":"Enerji & Elektrik","HEDEF":"Holding","HEKTS":"Kimya","HOROZ":"Sanayi","HUBVC":"Holding","INDES":"Teknoloji & Bilişim","INFO":"Sigorta & Finans","ISMEN":"Sigorta & Finans","KAREL":"Teknoloji & Bilişim","KATMR":"Savunma","KCAER":"Demir-Çelik","KERVT":"Gıda & İçecek","KONTR":"Enerji & Elektrik","KOZAA":"Madenciler","KOZAL":"Madenciler","KRDMD":"Demir-Çelik","KRONT":"Teknoloji & Bilişim","KRVGD":"Gıda & İçecek","LIDFA":"Sigorta & Finans","LILAK":"Sanayi","LMKDC":"Cam & Çimento","LOGO":"Teknoloji & Bilişim","MACKO":"Teknoloji & Bilişim","MAKIM":"Sanayi","MAVI":"Perakende","MERKO":"Gıda & İçecek","MGROS":"Perakende","MOGAN":"Enerji & Elektrik","MPARK":"Sağlık","NTHOL":"Turizm","ODINE":"Teknoloji & Bilişim","ORGE":"Enerji & Elektrik","OYAKC":"Cam & Çimento","OZGYO":"GYO / İnşaat","PENTA":"Teknoloji & Bilişim","PSGYO":"GYO / İnşaat","REEDR":"Teknoloji & Bilişim","SASA":"Kimya","SDTTR":"Savunma","SISE":"Cam & Çimento","SOKM":"Perakende","SUWEN":"Perakende","TABGD":"Gıda & İçecek","TATEN":"Enerji & Elektrik","TCELL":"Telekom","TERA":"Sigorta & Finans","TKFEN":"Holding","TOASO":"Otomotiv","TTKOM":"Telekom","TURSG":"Sigorta & Finans","ULKER":"Gıda & İçecek","ULUFA":"Sigorta & Finans","VAKKO":"Perakende","VESTL":"Sanayi"};
-let trFund="BV1", trTab="uni", trSectors, trMap;
-try{trSectors=JSON.parse(localStorage.getItem("sm-tr-sectors")||"null")||TR_SECTORS_DEFAULT.slice();}catch(e){trSectors=TR_SECTORS_DEFAULT.slice();}
-try{trMap=JSON.parse(localStorage.getItem("sm-tr-map")||"null");}catch(e){trMap=null;}
-// Eski fon-bazlı format {BV1:{ticker:{}}} -> global {ticker:{sektör:%}} taşıma (sektör fondan bağımsız)
-if(trMap&&trMap.BV1&&typeof trMap.BV1==="object"&&!Array.isArray(trMap.BV1)){
-  const flat={};Object.keys(trMap).forEach(f=>{const fm=trMap[f];if(fm&&typeof fm==="object")Object.keys(fm).forEach(tk=>{if(!flat[tk])flat[tk]=fm[tk];});});trMap=flat;saveTRMap();
-}
-if(!trMap){trMap={};TR_STOCKS.forEach(tk=>{const m={};if(TR_PREFILL[tk])m[TR_PREFILL[tk]]=100;trMap[tk]=m;});saveTRMap();}
-let trCustomStocks=[];
-try{trCustomStocks=JSON.parse(localStorage.getItem("sm-tr-stocks")||"[]")||[];}catch(e){trCustomStocks=[];}
-function saveTRStocks(){try{localStorage.setItem("sm-tr-stocks",JSON.stringify(trCustomStocks));}catch(e){}}
-function trAllStocks(){return Array.from(new Set(TR_STOCKS.concat(trCustomStocks))).sort();}
-let trDesc={};
-try{trDesc=JSON.parse(localStorage.getItem("sm-tr-desc")||"{}")||{};}catch(e){trDesc={};}
-function saveTRDesc(){try{localStorage.setItem("sm-tr-desc",JSON.stringify(trDesc));}catch(e){}}
-function saveTRMap(){try{localStorage.setItem("sm-tr-map",JSON.stringify(trMap));}catch(e){}}
-function saveTRSectors(){try{localStorage.setItem("sm-tr-sectors",JSON.stringify(trSectors));}catch(e){}}
-function trCell(tk,sec){const m=trMap[tk]||{};return m[sec]||0;}
-function trSetCell(tk,sec,v){trMap[tk]=trMap[tk]||{};if(v)trMap[tk][sec]=v;else delete trMap[tk][sec];saveTRMap();}
-function trRowTotal(tk){const m=trMap[tk]||{};return Object.values(m).reduce((a,b)=>a+(Number(b)||0),0);}
-// Tanınan boştaki hisseleri BİR KEZ otomatik sınıflandır (buton beklemeden). Lara sonra düzeltir.
-try{
-  if(!localStorage.getItem("sm-tr-autoapplied")){
-    let _n=0; trAllStocks().forEach(tk=>{const s=TR_AUTO[tk];if(s&&trRowTotal(tk)===0){if(!trSectors.includes(s))trSectors.push(s);trMap[tk]={[s]:100};_n++;}});
-    if(_n){saveTRMap();saveTRSectors();}
-    localStorage.setItem("sm-tr-autoapplied","1");
-  }
-}catch(e){}
-try{ if(!localStorage.getItem("sm-tr-emtia")){ if(!trSectors.includes("Emtia")){trSectors.push("Emtia");saveTRSectors();} localStorage.setItem("sm-tr-emtia","1"); } }catch(e){}
-const TR_PASS="BV888";
-function trUnlocked(){try{return sessionStorage.getItem("sm-tr-unlock")==="1";}catch(e){return false;}}
-function trShowContent(){document.getElementById("trLock").hidden=true;document.getElementById("trBody").hidden=false;renderTR();}
-function openTR(){
-  document.getElementById("trSheet").hidden=false;
-  if(trUnlocked()){trShowContent();return;}
-  document.getElementById("trBody").hidden=true;
-  document.getElementById("trLock").hidden=false;
-  const i=document.getElementById("trPass");if(i){i.value="";document.getElementById("trPassErr").textContent="";setTimeout(()=>i.focus(),60);}
-}
-function closeTR(){document.getElementById("trSheet").hidden=true;}
-function tryTRPass(){
-  const i=document.getElementById("trPass"),e=document.getElementById("trPassErr");
-  if(i.value===TR_PASS){try{sessionStorage.setItem("sm-tr-unlock","1");}catch(_){}trShowContent();}
-  else{e.textContent="Hatalı şifre";i.value="";i.focus();}
-}
-function trSetTab(t){trTab=t;document.getElementById("trTabUni").classList.toggle("active",t==="uni");document.getElementById("trTabRot").classList.toggle("active",t==="rot");document.getElementById("trTabFund").classList.toggle("active",t==="fund");renderTR();}
-function renderTR(){if(trTab==="uni")renderTRUniverse();else if(trTab==="rot")renderTRRot();else renderTRFund();}
-let trRotWin="w", trRotBase="mutlak";
-function trSectorRot(){
-  const days=trRotWin==="w"?5:21;
-  const rows=trSectors.map(s=>{
-    let num=0,den=0,upc=0,cnt=0; const zs=[];
-    trAllStocks().forEach(tk=>{const sh=trCell(tk,s);if(sh<=0)return;const q=(trHisseData&&trHisseData.quotes)?trHisseData.quotes[tk]:null;if(!q||!q.hist)return;const r=winReturn(q.hist,days);if(r!=null){const w=sh/100;num+=w*r;den+=w;cnt++;if(r>0)upc++;}const z=stockZSeries(q.hist);if(z)zs.push(z[z.length-1]);});
-    const ret=den?num/den:null;
-    const z=zs.length?zs.reduce((a,b)=>a+b,0)/zs.length:null;
-    return {s,ret,n:cnt,breadth:cnt?Math.round(upc/cnt*100):0,z};
-  }).filter(r=>r.ret!=null);
-  const uni=rows.length?rows.reduce((a,b)=>a+b.ret,0)/rows.length:0;
-  const base=trRotBase==="evren"?uni:0;
-  rows.forEach(r=>r.rel=r.ret-base);
-  rows.sort((a,b)=>b.rel-a.rel);
-  return {rows,uni};
-}
-function renderTRRot(){
-  const meta=document.getElementById("trBarMeta"), body=document.getElementById("trBody");
-  if(!trHisseData||!trHisseData.quotes){meta.textContent="";body.innerHTML=`<div style="padding:48px;text-align:center;color:var(--muted)"><div style="font-size:16px;margin-bottom:10px">📊 Sektör Rotasyonu</div><div class="tr-hint" style="max-width:520px;margin:0 auto">TR hisse verisi gerekli (fiyat geçmişi). ABD tarafında <b>Token</b> gir; veri gelince rotasyon hesaplanır.</div></div>`;return;}
-  const {rows,uni}=trSectorRot();
-  meta.textContent=`${trSectors.length} sektör · evren ort. ${uni>0?'+':''}${uni.toFixed(1)}%`;
-  const maxAbs=Math.max(...rows.map(r=>Math.abs(r.rel)),0.1);
-  const winBtns=[["w","1 Hafta"],["m","1 Ay"]].map(x=>`<button class="trot-pbtn${trRotWin===x[0]?' on':''}" data-rw="${x[0]}">${x[1]}</button>`).join("");
-  const baseBtns=[["mutlak","Mutlak"],["evren","Evren"]].map(x=>`<button class="trot-pbtn${trRotBase===x[0]?' on':''}" data-rb="${x[0]}">${x[1]}</button>`).join("");
-  const rowsHtml=rows.map(r=>{
-    const pos=r.rel>=0, w=(Math.abs(r.rel)/maxAbs*50).toFixed(1);
-    const bar=`<div class="trot-bar ${pos?'up':'down'}" style="${pos?`left:50%;width:${w}%`:`right:50%;width:${w}%`}"></div>`;
-    const rc=r.ret>0?'trr-up':(r.ret<0?'trr-dn':'');
-    const zc=r.z>0?'trr-up':(r.z<0?'trr-dn':'');
-    return `<div class="trot-row"><div class="trot-name" title="${r.s}">${r.s}</div><div class="trot-track">${bar}</div><div class="trot-ret ${rc}">${r.ret>0?'+':''}${r.ret.toFixed(1)}%</div><div class="trot-br">${r.n}h·${r.breadth}%↑</div><div class="trot-z ${zc}" title="252g doygunluk z-score">Z ${r.z!=null?(r.z>0?'+':'')+r.z.toFixed(2):'–'}</div></div>`;
-  }).join("");
-  body.innerHTML=`<div class="trot-hd"><span class="trot-grp">${winBtns}</span><span class="trot-grp">${baseBtns}</span><span class="tr-hint">bar = ${trRotBase==='evren'?'evrene göreli':'mutlak'} getiri · Z = 252g fiyat doygunluğu (+tepe / −dip)</span></div>
-    <div class="trot-head"><span>SEKTÖR</span><span></span><span class="trot-ret">${trRotWin==='w'?'1H':'1A'}</span><span class="trot-br">breadth</span><span class="trot-z">252g Z</span></div>
-    <div class="trot-list">${rowsHtml}</div>`;
-  document.querySelectorAll("#trBody .trot-pbtn[data-rw]").forEach(b=>b.onclick=()=>{trRotWin=b.dataset.rw;renderTRRot();});
-  document.querySelectorAll("#trBody .trot-pbtn[data-rb]").forEach(b=>b.onclick=()=>{trRotBase=b.dataset.rb;renderTRRot();});
-}
-let trUniFilter="", trFundPeriod="w", trAttrPer="w", trFundSub="genel";
-function renderTRUniverse(){
-  const secs=trSectors, stocks=trAllStocks();
-  const unclassified=stocks.filter(tk=>trRowTotal(tk)===0);
-  let cards="";
-  secs.forEach(s=>{
-    const inSec=stocks.filter(tk=>trCell(tk,s)>0);
-    const chips=inSec.map(tk=>truCo(tk,s)).join("");
-    const pes=inSec.map(tk=>{const q=(trHisseData&&trHisseData.quotes)?trHisseData.quotes[tk]:null;return q&&q.pe;}).filter(v=>v&&v>0).sort((a,b)=>a-b);
-    const medTag=pes.length?`<span class="tru-med">Medyan F/K ${pes[Math.floor((pes.length-1)/2)].toFixed(1)}</span>`:'';
-    cards+=`<div class="tru-card"><div class="tru-head"><span class="tru-name">${s}</span><span class="tru-cnt">${inSec.length}</span>${medTag}<button class="tru-add" data-sec="${s}">+ hisse</button></div><div class="tru-chips">${chips||'<span class="tr-hint">— boş —</span>'}</div></div>`;
-  });
-  cards+=`<div class="tru-card tru-newsec"><button class="tru-newbtn" id="trAddSec">+ yeni sektör</button></div>`;
-  let unclHtml="";
-  if(unclassified.length){
-    const uc=unclassified.map(tk=>`<button class="tru-uchip" data-tk="${tk}" title="Sektöre ata">${tk}</button>`).join("");
-    unclHtml=`<div class="tru-card tru-unclassified" style="margin-top:12px"><div class="tru-head"><span class="tru-name">Sınıfsız</span><span class="tru-cnt">${unclassified.length}</span></div><div class="tru-chips">${uc}</div><div class="tr-hint" style="margin-top:8px">Bir hisseye tıkla → sektör ata (varsayılan %100).</div></div>`;
-  }
-  document.getElementById("trBody").innerHTML=`<div class="tr-toolbar">
-      <input class="tr-filter" id="trFilter" placeholder="Hisse ara (örn. SAHOL)" value="${trUniFilter}">
-      <button class="tr-addsec" id="trAddStock">+ hisse ekle</button>
-    </div>
-    <div class="tru-grid">${cards}</div>${unclHtml}`;
-  document.getElementById("trBarMeta").textContent=`Fon: ${trFund} · ${stocks.length} hisse · ${secs.length} sektör`;
-  const applyF=()=>{const q=trUniFilter.trim().toUpperCase();document.querySelectorAll("#trBody .tru-co3,#trBody .tru-uchip").forEach(ch=>{ch.style.display=(!q||(ch.dataset.tk||"").toUpperCase().indexOf(q)>=0)?"":"none";});};
-  applyF();
-  document.querySelectorAll("#trBody .tru-note").forEach(el=>{el.onblur=()=>{trDesc[el.dataset.tk]=el.innerText.trim();saveTRDesc();};});
-  document.querySelectorAll("#trBody .tru-w").forEach(inp=>{inp.onchange=()=>{let v=parseFloat(inp.value);if(isNaN(v)||v<0)v=0;if(v>100)v=100;trSetCell(inp.dataset.tk,inp.dataset.sec,v);renderTRUniverse();};});
-  document.querySelectorAll("#trBody .tru-x").forEach(b=>{b.onclick=()=>{trSetCell(b.dataset.tk,b.dataset.sec,0);renderTRUniverse();};});
-  document.querySelectorAll("#trBody .tru-add").forEach(b=>{b.onclick=()=>{const t=prompt("Bu sektöre eklenecek hisse kodu:");if(!t||!t.trim())return;const tk=t.trim().toUpperCase();if(!trAllStocks().includes(tk)){trCustomStocks.push(tk);saveTRStocks();}if(!trCell(tk,b.dataset.sec))trSetCell(tk,b.dataset.sec,100);renderTRUniverse();};});
-  document.querySelectorAll("#trBody .tru-uchip").forEach(b=>{b.onclick=()=>{const s=prompt("Hangi sektöre atansın?\nMevcut: "+trSectors.join(", "));if(!s||!s.trim())return;const sec=s.trim();if(!trSectors.includes(sec)){if(!confirm('"'+sec+'" yeni sektör olarak eklensin mi?'))return;trSectors.push(sec);saveTRSectors();}trSetCell(b.dataset.tk,sec,100);renderTRUniverse();};});
-  document.getElementById("trFilter").oninput=e=>{trUniFilter=e.target.value;applyF();};
-  document.getElementById("trAddStock").onclick=()=>{const t=prompt("Yeni hisse kodu (evrene eklenir, sonra sektöre atarsın):");if(!t||!t.trim())return;const tk=t.trim().toUpperCase();if(trAllStocks().includes(tk)){alert(tk+" zaten var.");return;}trCustomStocks.push(tk);saveTRStocks();renderTRUniverse();};
-  document.getElementById("trAddSec").onclick=()=>{const n=prompt("Yeni sektör adı:");if(n&&n.trim()&&!trSectors.includes(n.trim())){trSectors.push(n.trim());saveTRSectors();renderTRUniverse();}};
-  document.querySelectorAll("#trBody .tru-tk").forEach(el=>el.onclick=()=>openTRDetail(el.textContent.trim()));
-}
-function trRet(v){if(v==null)return '<span class="trr-na">–</span>';const c=v>0?'trr-up':(v<0?'trr-dn':'');return `<span class="${c}">${v>0?'+':''}${v.toFixed(1)}%</span>`;}
-function trPts(v){const c=v>0?'trr-up':(v<0?'trr-dn':'');return `<span class="${c}">${v>0?'+':''}${v.toFixed(2)} p</span>`;}
-function trPts3(v){const c=v>0?'trr-up':(v<0?'trr-dn':'');return `<span class="${c}">${v>0?'+':''}${v.toFixed(3)} p</span>`;}
-function trFmtMn(v){return (v/1e6).toFixed(1).replace('.',',')+" mn ₺";}
-function trFbSec(e){return e.market==="ABD"?"ABD (Yabancı)":((e.market&&e.market!=="TR")?"Yabancı":"(Sınıfsız)");}
-function trhFmtCap(v){if(!v)return "—";if(v>=1e9)return (v/1e9).toFixed(1).replace('.',',')+" mr ₺";if(v>=1e6)return (v/1e6).toFixed(0)+" mn ₺";return Math.round(v).toLocaleString("tr-TR")+" ₺";}
-function trSpark(cl,H){const h=H||120;if(!cl||cl.length<2)return (H?'':'<div class="tr-hint" style="padding:20px;text-align:center">Grafik verisi yok</div>');const w=600,p=6,mn=Math.min(...cl),mx=Math.max(...cl),rng=(mx-mn)||1;const pts=cl.map((c,i)=>`${(p+i/(cl.length-1)*(w-2*p)).toFixed(1)},${(h-p-(c-mn)/rng*(h-2*p)).toFixed(1)}`).join(" ");const up=cl[cl.length-1]>=cl[0];return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${up?'var(--good)':'var(--bad)'}" stroke-width="1.6"/></svg>`;}
-function truCo(tk,s){
-  const v=trCell(tk,s), tot=trRowTotal(tk), warn=Math.abs(tot-100)>=0.05;
-  const q=(trHisseData&&trHisseData.quotes)?trHisseData.quotes[tk]:null;
-  const E=x=>(x||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
-  let pxLine="", metrics="", nm=tk, spark='<div class="tru3-nochart">grafik yok</div>';
-  if(q){
-    nm=q.name||tk;
-    if(q.price!=null){const chg=q.changePct,cls=chg>0?"up":(chg<0?"down":"");pxLine=`<div class="tru3-px">${q.price.toLocaleString("tr-TR")}${(q.ccy==='TRY'||!q.ccy)?' ₺':' '+q.ccy}${chg!=null?` <span class="chg ${cls}">${chg>0?'+':''}${chg.toFixed(2)}%</span>`:''}</div>`;}
-    const p=[];
-    if(q.pe!=null)p.push(`<span class="m">F/K <b>${q.pe.toFixed(1)}</b></span>`);
-    if(q.fwdPe!=null)p.push(`<span class="m">İleri F/K <b>${q.fwdPe.toFixed(1)}</b></span>`);
-    if(q.marketCap)p.push(`<span class="m">Piy.Değ. <b>${trhFmtCap(q.marketCap)}</b></span>`);
-    metrics=`<div class="tru3-metrics">${p.join("")}</div>`;
-    if(q.hist&&q.hist.length>1)spark=trSpark(q.hist,72);
-  }
-  return `<div class="tru-co3${warn?' tru-warn':''}" data-tk="${tk}">
-    <div class="tru3-fin"><div class="tru3-tkline"><span class="tkr">${tk}</span></div>${pxLine}${metrics}<div class="tru3-wbox"><input class="tru-w" data-tk="${tk}" data-sec="${s}" value="${v}"> % <button class="tru-x" data-tk="${tk}" data-sec="${s}" title="Sektörden çıkar">×</button></div></div>
-    <div class="tru3-mid"><div class="tru3-nm2">${E(nm)}</div><div class="note tru-note" contenteditable data-tk="${tk}">${E(trDesc[tk])}</div></div>
-    <div class="tru3-chart">${spark}</div>
-  </div>`;
-}
-function openTRDetail(tk){
-  const d=(trHisseData&&trHisseData.quotes)?trHisseData.quotes[tk]:null;
-  const card=document.getElementById("trDetailCard");
-  const secs=Object.keys(trMap[tk]||{});
-  const E=s=>(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
-  if(!d){card.innerHTML=`<button class="modal-x" data-close="trd">✕</button><div class="trd-top"><div><div class="trd-tk">${tk}</div></div></div><div class="tr-hint" style="margin-top:14px">Bu hisse için veri yok — TR hisse verisi henüz gelmedi ya da ${tk} yfinance'te bulunamadı. (Veri için ABD tarafında token gerekir.)</div>`;}
-  else{
-    const chg=d.changePct,chgC=chg>0?'trr-up':(chg<0?'trr-dn':'');
-    card.innerHTML=`<button class="modal-x" data-close="trd">✕</button>
-      <div class="trd-top"><div><div class="trd-tk">${tk}</div><div class="trd-nm">${E(d.name)}</div></div>
-        <div class="trd-px"><div class="trd-price">${d.price!=null?d.price.toLocaleString("tr-TR"):'—'} <span class="trd-ccy">${d.ccy||''}</span></div><div class="${chgC}" style="font-family:var(--mono)">${chg!=null?(chg>0?'+':'')+chg.toFixed(2)+'%':''}</div></div></div>
-      <div class="trd-chart">${trSpark(d.hist)}</div>
-      <div class="trd-fins">
-        <div class="trd-f"><span>Piyasa Değeri</span><b>${trhFmtCap(d.marketCap)}</b></div>
-        <div class="trd-f"><span>F/K</span><b>${d.pe!=null?d.pe.toFixed(1):'—'}</b></div>
-        <div class="trd-f"><span>İleri F/K</span><b>${d.fwdPe!=null?d.fwdPe.toFixed(1):'—'}</b></div>
-        <div class="trd-f"><span>Evrende sektör</span><b>${secs.join(', ')||'—'}</b></div>
-      </div>
-      ${d.industry?`<div class="trd-ind">${E(d.industry)}${d.sector?' · '+E(d.sector):''}</div>`:''}
-      <div class="trd-sum">${E(d.summary)||'<span class="tr-hint">Açıklama yok.</span>'}</div>`;
-  }
-  document.getElementById("trDetail").hidden=false;
-}
-function closeTRDetail(){document.getElementById("trDetail").hidden=true;}
-function renderTRFund(){
-  const d=trRapors[trFund], body=document.getElementById("trBody"), meta=document.getElementById("trBarMeta");
-  if(!d){meta.textContent="";body.innerHTML=`<div style="padding:48px;text-align:center;color:var(--muted)"><div style="font-size:16px;margin-bottom:10px">📄 ${trFund} Fon Raporu</div><div class="tr-hint" style="max-width:540px;margin:0 auto">Rapor verisi özel repodan gelir. Görmek için ABD tarafında sağ üstten <b>Token</b> gir. fon_database güncellenince rapor otomatik yenilenir.</div></div>`;return;}
-  meta.textContent=`Fon: ${d.fund} · ${d.asOf} · ${trFmtMn(d.totalTl)}`;
-  const TRA_COLORS=['var(--accent)','#5b8fb0','#6f9e78','#b3708f','#9a8fb0','#c68a5a','#7ba7ad','#8a8a8a'];
-  const stackSegs=d.assets.map((a,i)=>`<div class="tra-seg" style="width:${a.pct}%;background:${TRA_COLORS[i%TRA_COLORS.length]}" title="${a.name} %${a.pct}"></div>`).join("");
-  const legend=d.assets.map((a,i)=>`<div class="tra-li"><span class="tra-dot" style="background:${TRA_COLORS[i%TRA_COLORS.length]}"></span>${a.name} <b>%${a.pct.toFixed(1)}</b> <span class="trr-sub">${trFmtMn(a.tl)}</span></div>`).join("");
-  const er=d.eqReturns||{};
-  const retStrip=`<div class="trg"><div class="trg-i"><span class="trg-k">Günlük</span><span class="trg-v">${trRet(er.d)}</span></div><div class="trg-i"><span class="trg-k">Haftalık</span><span class="trg-v">${trRet(er.w)}</span></div><div class="trg-i"><span class="trg-k">Aylık</span><span class="trg-v">${trRet(er.m)}</span></div></div>`;
-  const bySec={};
-  d.equities.forEach(e=>{const m=trMap[e.ticker]||{};let tot=0;for(const s in m)tot+=(+m[s]||0);
-    const tg=tot>0?Object.keys(m).map(s=>[s,(+m[s]||0)/tot]):[[trFbSec(e),1]];
-    tg.forEach(([s,sh])=>{const w=e.wEq*sh;const o=bySec[s]||(bySec[s]={w:0,wn:0,wd:0});o.w+=w;if(e.ret1w!=null){o.wn+=w*e.ret1w;o.wd+=w;}});});
-  const unc=(bySec["(Sınıfsız)"]||{}).w||0;
-  const PER={d:'ret1d',w:'ret1w',m:'ret1m'}, perKey=PER[trFundPeriod]||'ret1w';
-  const perName={d:'1 gün',w:'1 hafta',m:'1 ay'}[trFundPeriod]||'1 hafta';
-  const contrib=d.equities.filter(e=>e[perKey]!=null).map(e=>({t:e.ticker,c:e.wEq*e[perKey]/100})).sort((a,b)=>b.c-a.c);
-  const win=contrib.filter(x=>x.c>0).slice(0,6), los=contrib.filter(x=>x.c<0).slice(-6).reverse();
-  const ci=(arr)=>arr.length?arr.map(x=>`<div class="trr-ci"><span>${x.t}</span>${trPts(x.c)}</div>`).join(""):`<div class="tr-hint">—</div>`;
-  const comm=d.commodities||[];
-  let commHtml="";
-  if(comm.length){
-    const crows=comm.map(c=>{
-      const mid=c.viop?`<span class="trp-wv">VİOP</span>`:`<span class="trp-wv">${c.tl!=null?trFmtMn(c.tl):''}</span>`;
-      const rv=c.viop?`<span class="trp-rv trr-sub">pozisyon</span>`:`<span class="trp-rv">%${c.wFund.toFixed(2)}</span>`;
-      return `<div class="trp-row"><span style="font-family:var(--mono);font-weight:600;color:var(--text)">${c.name}</span>${mid}${rv}</div>`;
-    }).join("");
-    commHtml=`<div class="trr-card" style="margin-top:14px"><div class="trr-h">Emtia <span class="trr-sub">(Varlık Dağılımı'ndaki Emtia kaleminin dökümü)</span></div><div class="trp-rows" style="border-top:none;padding-top:0">${crows}</div><div class="tr-hint" style="margin-top:8px">Fiziki altın fon ağırlığına dahildir. VİOP emtia futures'ları teminatla tutulduğundan ağırlığı %0 görünür (notional sayılmaz), yalnızca pozisyon olarak listelenir.</div></div>`;
-  }
-  const posBySec={};
-  d.equities.forEach(e=>{const m=trMap[e.ticker]||{};let t=0;for(const k in m)t+=(+m[k]||0);const tg=t>0?Object.keys(m).map(k=>[k,(+m[k]||0)/t]):[[trFbSec(e),1]];tg.forEach(([s,sh])=>{(posBySec[s]=posBySec[s]||[]).push({tk:e.ticker,w:e.wEq*sh,r:e[perKey]});});});
-  const posSecs=Object.entries(posBySec).map(([s,arr])=>{arr.sort((a,b)=>b.w-a.w);const w=arr.reduce((a,x)=>a+x.w,0);let rn=0,rd=0;arr.forEach(x=>{if(x.r!=null){rn+=x.w*x.r;rd+=x.w;}});return{s,arr,w,r:rd?rn/rd:null};}).sort((a,b)=>(b.r==null?-1e9:b.r)-(a.r==null?-1e9:a.r));
-  const rmax=Math.max(...posSecs.map(x=>Math.abs(x.r||0)),1);
-  const posCards=posSecs.map(sec=>{const chips=sec.arr.map(x=>`<div class="trp-row"><span class="trp-tk">${x.tk}</span><span class="trp-wv">%${x.w.toFixed(1)}</span><span class="trp-rv">${trRet(x.r)}</span></div>`).join("");const bw=(Math.abs(sec.r||0)/rmax*100).toFixed(0);return `<div class="trp-card"><div class="trp-ret">${trRet(sec.r)}</div><div class="trp-name">${sec.s}</div><div class="trp-subw">%${sec.w.toFixed(1)} ağırlık · ${sec.arr.length} hisse</div><div class="trp-scale"><i style="width:${bw}%;background:${(sec.r||0)>=0?'var(--good)':'var(--bad)'}"></i></div><div class="trp-rows">${chips}</div></div>`;}).join("");
-  const perBtns=['d','w','m'].map(p=>`<button class="trp-pbtn${trFundPeriod===p?' on':''}" data-per="${p}">${p==='d'?'1G':p==='w'?'1H':'1A'}</button>`).join('');
-  const uni=new Set(trAllStocks());
-  const missing=d.equities.filter(e=>(e.market==="TR"||!e.market)&&!uni.has(e.ticker)).map(e=>e.ticker);
-  const warn=missing.length?`<div class="trr-warn">⚠️ Raporda olup Yatırım Evreni'nde olmayan <b>${missing.length}</b> hisse: ${missing.join(", ")}<button class="tr-addsec" id="trAddMissing" style="margin-left:auto">+ Evrene ekle ve güncelle</button></div>`:"";
-  const bb=d.bondBuckets||[], bonds=d.bonds||[];
-  let bondHtml="";
-  if(bb.length){
-    const bmax=Math.max(...bb.map(x=>x.pct),1);
-    const bRows=bb.map(x=>`<div class="trr-bar"><div class="trr-bl">${x.bucket}</div><div class="trr-bt"><div class="trr-bf" style="width:${(x.pct/bmax*100).toFixed(1)}%"></div></div><div class="trr-bv">%${x.pct.toFixed(1)} <span class="trr-sub">${x.avgVade!=null?x.avgVade+'g vade':''} · ${x.count} adet</span></div></div>`).join("");
-    const bTbl=bonds.map(b=>`<tr><td class="trm-tk">${b.isin}</td><td>${b.issuer||'–'}</td><td>${b.bucket}</td><td>${b.getiriTuru||'–'}</td><td class="r">${b.vadeGun!=null?b.vadeGun:'–'}</td><td class="r">${(b.tl/1e6).toFixed(1)}</td><td class="r">%${b.wFund.toFixed(2)}</td></tr>`).join("");
-    bondHtml=`<div class="trr-card" style="margin-top:14px"><div class="trr-h">Borçlanma Araçları <span class="trr-sub">(BIST tbliste eşleşmesi · toplam %${(d.bondTl/d.totalTl*100).toFixed(1)})</span></div>${bRows}
-      <div style="overflow:auto;margin-top:12px"><table class="trr-tbl"><thead><tr><th>ISIN</th><th>İhraççı</th><th>Tür</th><th>Getiri</th><th class="r">Vade (g)</th><th class="r">mn ₺</th><th class="r">Fon %</th></tr></thead><tbody>${bTbl}</tbody></table></div></div>`;
-  }
-  const at=d.attribution?d.attribution[trAttrPer]:null;
-  let attrHtml="";
-  if(at&&at.classes&&at.classes.length){
-    const amax=Math.max(...at.classes.map(c=>Math.abs(c.c)),0.01);
-    const clsRows=at.classes.map(c=>{
-      const pos=c.c>=0,w=(Math.abs(c.c)/amax*100).toFixed(0);
-      let sub="";
-      if(c.name==="Sabit Getiri"&&at.fixed&&at.fixed.length)sub=`<div class="attr-sub">`+at.fixed.map(fb=>`<div class="attr-subrow"><span>${fb.name}</span>${trPts3(fb.c)}</div>`).join("")+`</div>`;
-      return `<div class="attr-row"><div class="attr-nm">${c.name}</div><div class="attr-track"><div class="attr-bar ${pos?'up':'down'}" style="width:${w}%"></div></div><div class="attr-c ${pos?'up':'down'}">${trPts(c.c)}</div></div>${sub}`;
-    }).join("");
-    const apBtns=[["d","Günlük"],["w","Haftalık"],["m","Aylık"]].map(x=>`<button class="trp-pbtn${trAttrPer===x[0]?' on':''}" data-ap="${x[0]}">${x[1]}</button>`).join("");
-    attrHtml=`<div class="trr-card" style="margin-top:14px"><div class="trr-h" style="display:flex;align-items:center">Getiri Katkısı — neyden kazandık? <span class="trr-sub" style="margin-left:6px">toplam ${trPts(at.total)}</span><span class="trp-per">${apBtns}</span></div>${clsRows}<div class="tr-hint" style="margin-top:8px">Fonun kendi günlük değerlemesinden (birim fiyat = TL/nominal). VİOP/nakit/döviz hariç. Puan = fona katkı.</div></div>`;
-  }
-  const overviewHtml=`<div class="trr-card"><div class="trh-row">
-      <div class="trh-alloc"><div class="trr-h">Varlık Dağılımı</div><div class="tra-stack">${stackSegs}</div><div class="tra-legend">${legend}</div></div>
-      <div class="trh-ret"><div class="trr-h">Hisse Getirisi <span class="trr-sub">(piyasa · ağırlıklı)</span></div>${retStrip}</div>
-    </div></div>
-    ${commHtml}
-    ${attrHtml}`;
-  const hisseHtml=`<div class="trr-card"><div class="trr-h" style="display:flex;align-items:center">Sektör Bazında <span class="trr-sub" style="margin-left:6px">(${d.equities.length} hisse${unc>0?` · sınıfsız %${unc.toFixed(1)}`:''})</span><span class="trp-per">${perBtns}</span></div>
-      <div class="trp-grid">${posCards}</div></div>
-    <div class="trr-card" style="margin-top:14px"><div class="trr-h" style="display:flex;align-items:center">Katkı Puanı <span class="trr-sub" style="margin-left:6px">(${perName} · ağırlık × getiri, puan)</span><span class="trp-per">${perBtns}</span></div>
-      <div class="trr-grid" style="margin-top:2px">
-        <div><div class="trr-ci-h">🟢 En çok kazandıran</div>${ci(win)}</div>
-        <div><div class="trr-ci-h">🔴 En çok kaybettiren</div>${ci(los)}</div>
-      </div></div>`;
-  const borcHtml=bondHtml||`<div class="trr-card"><div class="tr-hint" style="padding:20px;text-align:center">Bu fonda borçlanma aracı yok.</div></div>`;
-  const subTabs=[["genel","Genel"],["hisse","Hisse"],["borc","Borçlanma"]];
-  const tabBar=`<div class="trf-tabs">`+subTabs.map(t=>`<button class="trf-tab${trFundSub===t[0]?' on':''}" data-sub="${t[0]}">${t[1]}</button>`).join("")+`</div>`;
-  const section=trFundSub==="hisse"?hisseHtml:(trFundSub==="borc"?borcHtml:overviewHtml);
-  body.innerHTML=`${warn}<div class="trr-tools"><button class="tr-addsec" id="trRecalc">🔄 Yeniden hesapla</button></div>
-    ${tabBar}
-    ${section}`;
-  document.querySelectorAll("#trBody .trf-tab").forEach(b=>{b.onclick=()=>{trFundSub=b.dataset.sub;renderTRFund();};});
-  const am=document.getElementById("trAddMissing");if(am)am.onclick=()=>{missing.forEach(t=>{if(!trAllStocks().includes(t))trCustomStocks.push(t);});saveTRStocks();flash(missing.length+" hisse Yatırım Evreni'ne eklendi");renderTRFund();};
-  document.getElementById("trRecalc").onclick=()=>renderTRFund();
-  document.querySelectorAll("#trBody .trp-pbtn[data-per]").forEach(b=>{b.onclick=()=>{trFundPeriod=b.dataset.per;renderTRFund();};});
-  document.querySelectorAll("#trBody .trp-pbtn[data-ap]").forEach(b=>{b.onclick=()=>{trAttrPer=b.dataset.ap;renderTRFund();};});
-  document.querySelectorAll("#trBody .trp-tk").forEach(el=>el.onclick=()=>openTRDetail(el.textContent.trim()));
-}
-document.getElementById("trBtn").onclick=openTR;
-document.getElementById("trTabUni").onclick=()=>trSetTab("uni");
-document.getElementById("trTabRot").onclick=()=>trSetTab("rot");
-document.getElementById("trTabFund").onclick=()=>trSetTab("fund");
-document.getElementById("trFundSel").onchange=(e)=>{trFund=e.target.value;if(trTab==="fund")renderTRFund();};
-document.getElementById("trPassGo").onclick=tryTRPass;
-document.getElementById("trPass").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();tryTRPass();}});
 document.getElementById("newsBtn").onclick=()=>openNews("");
 document.getElementById("reportsBtn").onclick=openReports;
-document.getElementById("fonBtn").onclick=openFon;
 document.getElementById("akisBtn").onclick=openAkis;
 document.getElementById("quantBtn").onclick=openQuant;
 document.getElementById("shortBtn").onclick=openShort;
@@ -5216,9 +4151,6 @@ document.getElementById("optBtn").onclick=openOpt;
 document.getElementById("optSearch").oninput=e=>{optQ=e.target.value;renderOpt();};
 document.querySelectorAll('[data-close="opt"]').forEach(el=>el.onclick=closeOpt);
 document.querySelectorAll('[data-close="optd"]').forEach(el=>el.onclick=closeOptDetail);
-document.getElementById("fonPrintBtn").onclick=fonPrintSummary;
-document.getElementById("fonPassGo").onclick=tryFonPass;
-document.getElementById("fonPass").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();tryFonPass();}});
 document.getElementById("riskBadge").onclick=openRegimeModal;
 // Temalar: koyu → açık → pastel (pastel = açık temanın üstüne data-skin="pastel")
 function currentTheme(){const r=document.documentElement.dataset;return r.skin==="pastel"?"pastel":(r.theme==="light"?"light":"dark");}
@@ -5242,22 +4174,19 @@ syncThemeBtn();
 document.querySelectorAll('[data-close="news"]').forEach(el=>el.onclick=closeNews);
 document.querySelectorAll('[data-close="reports"]').forEach(el=>el.onclick=closeReports);
 document.querySelectorAll('[data-close="regime"]').forEach(el=>el.onclick=closeRegimeModal);
-document.querySelectorAll('[data-close="fon"]').forEach(el=>el.onclick=closeFon);
 document.querySelectorAll('[data-close="tarama"]').forEach(el=>el.onclick=closeTarama);
 document.querySelectorAll('[data-close="akis"]').forEach(el=>el.onclick=closeAkis);
 document.querySelectorAll('[data-close="quant"]').forEach(el=>el.onclick=closeQuant);
 document.querySelectorAll('[data-close="short"]').forEach(el=>el.onclick=closeShort);
-document.querySelectorAll('[data-close="tr"]').forEach(el=>el.onclick=closeTR);
-document.querySelectorAll('[data-close="trd"]').forEach(el=>el.onclick=closeTRDetail);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.getElementById("regimeModal").hidden)closeRegimeModal();});
-document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!document.getElementById("newsModal").hidden)closeNews();else if(!document.getElementById("reportsModal").hidden)closeReports();else if(!document.getElementById("fonModal").hidden)closeFon();else if(!document.getElementById("taramaModal").hidden)closeTarama();else if(!document.getElementById("quantModal").hidden){if(window._chartOpenAtKey)return;if(quantSel){quantSel=null;renderQuant();}else closeQuant();}else if(!document.getElementById("akisModal").hidden)closeAkis();else if(!document.getElementById("shortModal").hidden)closeShort();else if(!document.getElementById("trDetail").hidden)closeTRDetail();else if(!document.getElementById("trSheet").hidden)closeTR();});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!document.getElementById("newsModal").hidden)closeNews();else if(!document.getElementById("reportsModal").hidden)closeReports();else if(!document.getElementById("taramaModal").hidden)closeTarama();else if(!document.getElementById("quantModal").hidden){if(window._chartOpenAtKey)return;if(quantSel){quantSel=null;renderQuant();}else closeQuant();}else if(!document.getElementById("akisModal").hidden)closeAkis();else if(!document.getElementById("shortModal").hidden)closeShort();});
 
 /* ---------- startup ---------- */
 async function init(){
   state=loadLocal();              // önce yereldeki son kopyayı göster (anında)
   render(true);
   if(!IN_FRAME && ghReady()){
-    try{await ghLoadData();await ghLoadPrice();await ghLoadNews();await ghLoadRegime();await ghLoadRegimeChart();await ghLoadFon();await ghLoadTarama();await ghLoadAkis();await ghLoadTRRapor();await ghLoadTRHisse();await ghLoadShort();await ghLoadOption();await ghLoadSepet();await ghLoadNotes();startGitPoll();render(true);}
+    try{await ghLoadData();await ghLoadPrice();await ghLoadNews();await ghLoadRegime();await ghLoadRegimeChart();await ghLoadTarama();await ghLoadAkis();await ghLoadShort();await ghLoadOption();await ghLoadNotes();startGitPoll();render(true);}
     catch(e){flash("GitHub bağlantı hatası: "+e.message);}
   }
 }
