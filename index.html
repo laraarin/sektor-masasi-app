@@ -122,6 +122,7 @@
   body.viewer #exportBtn,body.viewer #importBtn,body.viewer .card-actions,body.viewer .addco,body.viewer .add-sector,
   body.viewer .iconbtn[data-act="editCo"],body.viewer .iconbtn[data-act="delCo"],body.viewer .iconbtn[data-star],
   body.viewer #pcStar,body.viewer #repAdd,body.viewer .rep-edit{display:none !important}
+  body.noreports #reportsBtn,body.nostars .fchip.star{display:none !important}
   .viewer-empty{display:none}
   body.nodata .tape,body.nodata .stats,body.nodata .rotation,body.nodata .filterbar,body.nodata main{display:none}
   body.nodata .viewer-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:46vh;color:var(--muted);font-size:14px;letter-spacing:.02em}
@@ -1360,7 +1361,8 @@ async function writeNow(){
   try{const f=await fileHandle.getFile();lastMod=f.lastModified;}catch(e){}
 }
 /* ================= GitHub canlı senkron ================= */
-const GH={user:"laraarin",repo:"sektor-masasi",branch:"main",dataFile:"sektor-masasi-veri.json",priceFile:"piyasa-verileri.json",newsFile:"haberler.json",regimeFile:"rejim.json",regimeChartFile:"rejim_spx.png",fonFile:"fon_portfoy.json",taramaFile:"sektor-tarama.json",akisFile:"sektor_akis.json",quantFile:"quant.json",raporFiles:{BV1:"bv1-rapor.json",BVD:"bvd-rapor.json"},trHisseFile:"tr-hisse-verileri.json",shortFile:"short-interest.json",optionFile:"option-screening.json",sepetFile:"rotasyon-sepet.json",notesFile:"grafik-notlari.json"};
+const GH={user:"laraarin",repo:"sektor-masasi",pubRepo:"prizma-veri",   // pubRepo: ziyaretçilerin okuduğu herkese açık kopya (yayin-esitle iş akışı günceller)
+  branch:"main",dataFile:"sektor-masasi-veri.json",priceFile:"piyasa-verileri.json",newsFile:"haberler.json",regimeFile:"rejim.json",regimeChartFile:"rejim_spx.png",fonFile:"fon_portfoy.json",taramaFile:"sektor-tarama.json",akisFile:"sektor_akis.json",quantFile:"quant.json",raporFiles:{BV1:"bv1-rapor.json",BVD:"bvd-rapor.json"},trHisseFile:"tr-hisse-verileri.json",shortFile:"short-interest.json",optionFile:"option-screening.json",sepetFile:"rotasyon-sepet.json",notesFile:"grafik-notlari.json"};
 let ghToken=localStorage.getItem("sm-gh-token")||"";
 let dataSha=null, priceCommit=null, newsCommit=null, ghWriteTimer=null, ghPollTimer=null, ghBusy=false;
 let baseState=null, pendingWrite=false, updating=false, updTimer=null;  // merge + güncelle butonu
@@ -1384,7 +1386,7 @@ function ghApi(path,opts){
   if(!ghToken){
     if(path.startsWith("/contents/")&&(!opts||!opts.method||opts.method==="GET")){
       const f=path.slice(10).split("?")[0];
-      return fetch("https://raw.githubusercontent.com/"+GH.user+"/"+GH.repo+"/"+GH.branch+"/"+f,{cache:"no-store"});
+      return fetch("https://raw.githubusercontent.com/"+GH.user+"/"+GH.pubRepo+"/"+GH.branch+"/"+f,{cache:"no-store"});
     }
     return Promise.resolve(new Response("",{status:403}));
   }
@@ -3169,6 +3171,8 @@ function renderSrcBar(){
   const admin=ghReady();
   document.body.classList.toggle("viewer",!admin);
   document.body.classList.toggle("nodata",!admin&&!hasContent());
+  document.body.classList.toggle("noreports",!admin&&!(state.reports&&state.reports.length));
+  document.body.classList.toggle("nostars",!admin&&!starCount());
   const ve=document.getElementById("viewerEmpty");
   if(ve)ve.innerHTML=viewerState==="fail"?"<b>Veriler şu anda görüntülenemiyor.</b><span>Lütfen daha sonra tekrar deneyin.</span>":"<b>Veriler yükleniyor…</b>";
   const upd=priceData&&priceData.updated?fmtStamp(priceData.updated):"";
