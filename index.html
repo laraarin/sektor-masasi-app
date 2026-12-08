@@ -2768,6 +2768,8 @@ function drawBump(cv,data,metric){
 // sıraya (percentile) çevrilir; koyu yeşil = o günün en güçlüsü, kırmızı = en zayıfı.
 // Satırlar ortalama sıraya göre dizilir. Tamamen tarayıcıda, mevcut fiyat geçmişinden.
 const HEAT_MOM=63, HEAT_L=126;
+let heatMode=localStorage.getItem("sm-heatmode")==="3a"?"3a":"ytd";   // ytd = yıl başından bugüne getiri (varsayılan) · 3a = son 6 ay, 3 aylık momentum
+function heatLbl(){return heatMode==="ytd"?"YTD":"3A mom.";}
 const MONTHS_TR=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
 function refDates(){
   for(const t of ["SPY","QQQ","IWM"]){const q=quoteOf(t);if(q&&q.hist&&q.hist.d&&q.hist.d.length)return q.hist.d;}
@@ -2795,17 +2797,31 @@ function heatColor(v){
 }
 function heatGradientCss(){return "linear-gradient(90deg,"+heatStops().map(s=>`rgb(${s[1].join(",")}) ${Math.round(s[0]*100)}%`).join(",")+")";}
 function heatData(){
-  const D=refDates();if(!D||D.length<HEAT_MOM+10)return null;
-  const EXT=Math.min(HEAT_L+HEAT_MOM,D.length),dispLen=EXT-HEAT_MOM;
-  if(dispLen<5)return null;
-  const dates=D.slice(-EXT).slice(HEAT_MOM);
+  const D=refDates();if(!D||D.length<12)return null;
+  const ytd=heatMode==="ytd";
+  let EXT,OFF;
+  if(ytd){   // baz = önceki yılın son kapanışı (geçmiş oraya uzanmıyorsa eldeki ilk gün)
+    const y0=D[D.length-1].slice(0,4)+"-01-01";let bi=0;
+    for(let i=D.length-1;i>=0;i--){if(D[i]<y0){bi=i;break;}}
+    EXT=D.length-bi;OFF=1;
+  }else{
+    if(D.length<HEAT_MOM+10)return null;
+    EXT=Math.min(HEAT_L+HEAT_MOM,D.length);OFF=HEAT_MOM;
+  }
+  const dispLen=EXT-OFF;
+  if(dispLen<2)return null;
+  const dates=D.slice(-EXT).slice(OFF);
+  const momAt=(arr,c)=>{if(!ytd)return heatMom(arr,EXT,OFF+c);
+    const b=heatVal(arr,EXT,OFF+c);if(b==null)return null;
+    const first=EXT-arr.length;if(OFF+c<=first)return null;   // sonradan başlayan seri: kendi ilk gününe göre
+    const a=heatVal(arr,EXT,Math.max(0,first));return a?(b/a-1)*100:null;};
   const raw=[];
   state.sectors.forEach((sec,i)=>{
     const members=sec.companies.map(c=>histOf(c.ticker)).filter(h=>h&&h.c&&h.c.length>1).map(h=>h.c);
     if(!members.length)return;
     const arr=eqWeightIndex(members,EXT);if(!arr)return;
     const mom=[];let any=false;
-    for(let c=0;c<dispLen;c++){const v=heatMom(arr,EXT,HEAT_MOM+c);mom.push(v);if(v!=null)any=true;}
+    for(let c=0;c<dispLen;c++){const v=momAt(arr,c);mom.push(v);if(v!=null)any=true;}
     if(any)raw.push({name:sec.name,mom});
   });
   if(!raw.length)return null;
@@ -2823,7 +2839,7 @@ function heatData(){
   let reg=null,idxMom=null;
   if(regimeData&&regimeData.segments&&regimeData.segments.length){reg=dates.map(d=>d?regimeAt(d):null);if(!reg.some(v=>v!=null))reg=null;}
   const sq=quoteOf("SPY");
-  if(sq&&sq.hist&&sq.hist.c&&sq.hist.c.length>1){idxMom=[];for(let c=0;c<dispLen;c++)idxMom.push(heatMom(sq.hist.c,EXT,HEAT_MOM+c));}
+  if(sq&&sq.hist&&sq.hist.c&&sq.hist.c.length>1){idxMom=[];for(let c=0;c<dispLen;c++)idxMom.push(momAt(sq.hist.c,c));}
   return {rows:order.map(r=>({name:raw[r].name,pct:sm[r],mom:raw[r].mom,rank:rank[r],
       dRank:(rank[r][last]!=null&&rank[r][ago]!=null)?rank[r][ago]-rank[r][last]:null})),dates,dispLen,cnt,reg,idxMom};
 }
@@ -2849,7 +2865,7 @@ function drawHeat(cv,data){
   ctx.textAlign="left";ctx.fillText("SEKTÖR",30,regY-8);
   ctx.textAlign="right";
   const cRank=padL+plotW+46,cD=padL+plotW+88,cMom=W-12;
-  ctx.fillText("SIRA",cRank,regY-8);ctx.fillText("Δ1A",cD,regY-8);ctx.fillText("3A MOM.",cMom,regY-8);
+  ctx.fillText("SIRA",cRank,regY-8);ctx.fillText("Δ1A",cD,regY-8);ctx.fillText(heatMode==="ytd"?"YTD":"3A MOM.",cMom,regY-8);
   // sabit üst şerit: Risk İştahı rejimi (sıralamaya girmez, hep en üstte)
   if(reg){
     const h=rowH-gap,last=dispLen-1,st=reg[last],iv=data.idxMom?data.idxMom[last]:null;
@@ -2919,13 +2935,13 @@ function wireHeatHover(cv){
       const st=L.data.reg[c],iv=L.data.idxMom?L.data.idxMom[c]:null;
       tip.innerHTML=`<div class="ht-n">${esc(HEAT_REG_LABEL)}</div><div class="ht-d">${heatDate(L.data.dates[c])}</div>
       <div class="ht-r"><span>Rejim</span><b>${st==null?"—":REGIME_NAMES_TR[st]}</b></div>
-      <div class="ht-r"><span>S&amp;P 500 3A mom.</span><b class="${iv==null?"":(iv>=0?"up":"down")}">${iv==null?"—":(iv>=0?"+":"")+iv.toFixed(1)+"%"}</b></div>`;
+      <div class="ht-r"><span>S&amp;P 500 ${heatLbl()}</span><b class="${iv==null?"":(iv>=0?"up":"down")}">${iv==null?"—":(iv>=0?"+":"")+iv.toFixed(1)+"%"}</b></div>`;
       place();return;}
     if(c<0||c>=L.data.dispLen||r<0||r>=L.nrow||(y-L.padT)%L.rowH>L.rowH-L.gap){tip.hidden=true;return;}
     const row=L.data.rows[r],mv=row.mom[c],rk=row.rank[c],n=L.data.cnt[c];
     tip.innerHTML=`<div class="ht-n">${esc(row.name)}</div><div class="ht-d">${heatDate(L.data.dates[c])}</div>
       <div class="ht-r"><span>Sıra</span><b>${rk!=null?"#"+rk+" / "+n:"—"}</b></div>
-      <div class="ht-r"><span>3A momentum</span><b class="${mv==null?"":(mv>=0?"up":"down")}">${mv==null?"—":(mv>=0?"+":"")+mv.toFixed(1)+"%"}</b></div>`;
+      <div class="ht-r"><span>${heatMode==="ytd"?"YTD getiri":"3A momentum"}</span><b class="${mv==null?"":(mv>=0?"up":"down")}">${mv==null?"—":(mv>=0?"+":"")+mv.toFixed(1)+"%"}</b></div>`;
     place();
   };
 }
@@ -3006,20 +3022,22 @@ function renderRotation(){
       }
     }
   }else{ // heat — momentum ısı-şeridi
-    ctrls=`<span class="rot-ref">günlük · ${Math.round(HEAT_MOM/21)} ay momentum · sektörler-arası sıra</span>
+    ctrls=`<span class="rot-view">${[["ytd","YTD","Yıl başından bugüne getiri"],["3a","3A","Son 6 ay · 3 aylık momentum"]].map(v=>`<button class="rotview ${heatMode===v[0]?'on':''}" data-hm="${v[0]}" title="${v[2]}">${v[1]}</button>`).join("")}</span>
+      <span class="rot-ref">günlük · ${heatMode==="ytd"?"yıl başından bugüne getiri":Math.round(HEAT_MOM/21)+" ay momentum"} · sektörler-arası sıra</span>
       <span class="heat-legend" title="Her gün sektörler kendi aralarında sıralanır"><span>zayıf</span><i style="background:${heatGradientCss()}"></i><span>güçlü</span></span>`;
     if(rotationOpen){
       heatHD=heatData();
       if(!heatHD){body=`<div class="rrg-empty">Isı-şeridi için yeterli fiyat geçmişi yok — verileri güncelle (her sektörde ~4 ay+ geçmiş gerekir).</div>`;}
       else{
         body=`<div class="heat-wrap"><canvas class="heat-canvas" id="heatCanvas"></canvas></div>
-          <div class="rrg-note" style="margin:-4px 0 12px">Her gün sektörler ${Math.round(HEAT_MOM/21)} aylık momentuma göre kendi aralarında sıralanır · renk = o günkü sıra (${HEAT_SMOOTH} günlük ortalama) · satırlar bugünkü sıraya göre${heatHD.reg?" · en üstteki sabit şerit = Risk İştahı rejimi (yeşil Risk-On · sarı Nötr · kırmızı Risk-Off), sağında S&P 500 3A momentumu":""} · Δ1A = 1 ay önceki sıraya göre değişim · üzerine gel → detay</div>`;
+          <div class="rrg-note" style="margin:-4px 0 12px">Her gün sektörler ${heatMode==="ytd"?"yıl başından o güne kadarki getiriye (YTD)":Math.round(HEAT_MOM/21)+" aylık momentuma"} göre kendi aralarında sıralanır · renk = o günkü sıra (${HEAT_SMOOTH} günlük ortalama) · satırlar bugünkü sıraya göre${heatHD.reg?" · en üstteki sabit şerit = Risk İştahı rejimi (yeşil Risk-On · sarı Nötr · kırmızı Risk-Off), sağında S&P 500 "+(heatMode==="ytd"?"YTD getirisi":"3A momentumu"):""} · Δ1A = 1 ay önceki sıraya göre değişim · üzerine gel → detay</div>`;
       }
     }
   }
   const head=`<div class="rot-head"><span class="rot-title">Sektör Rotasyonu</span>${viewToggle}${rotationOpen?ctrls:""}
     <span class="rot-spacer"></span><button class="rot-toggle">${rotationOpen?"gizle ▾":"göster ▸"}</button></div>`;
   el.innerHTML=head+body;
+  el.querySelectorAll(".rotview[data-hm]").forEach(b=>b.onclick=()=>{heatMode=b.dataset.hm;localStorage.setItem("sm-heatmode",heatMode);renderRotation();});
   el.querySelectorAll(".rotview[data-rv]").forEach(b=>b.onclick=()=>{
     rotView=b.dataset.rv;localStorage.setItem("sm-rotview",rotView);
     if(rotView==="bump"&&!taramaData&&ghReady())ghLoadTarama().then(()=>renderRotation()).catch(()=>{});
