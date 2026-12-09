@@ -67,6 +67,26 @@
   .regime-body img{width:100%;height:auto;display:block;border-radius:8px;
     border:1px solid var(--line-cool);background:#fff}
   .regime-body .regime-empty{padding:40px 16px;text-align:center;color:var(--muted);font-size:13px}
+  /* ---------- Risk-Off takip (Risk İştahı penceresinin altında) ---------- */
+  .ro{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-cool)}
+  .ro:empty{display:none}
+  .ro-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .ro-hd h4{margin:0;font-size:14px;font-weight:650;letter-spacing:.02em}
+  .ro-hd span{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .ro-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  @media(max-width:860px){.ro-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .ro-kpi{padding:10px 12px;border:1px solid var(--line-cool);border-radius:9px;background:var(--surface)}
+  .ro-kpi .k{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .ro-kpi .v{font-family:var(--mono);font-size:19px;font-weight:650;margin-top:4px;line-height:1.15}
+  .ro-kpi .s{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+  .ro-call{display:grid;gap:5px;margin:14px 0 8px;font-size:12.5px;line-height:1.45}
+  .ro-call b{font-weight:650}
+  .ro-call .lbl{display:inline-block;min-width:148px;color:var(--faint);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+  .ro-scroll{overflow-x:auto}.ro-tbl{min-width:600px}.ro-tbl td.r,.ro-tbl th.r{white-space:nowrap}
+  .ro-tbl td.up{color:var(--good)}.ro-tbl td.down{color:var(--bad)}
+  .ro-tbl tr.top td:first-child{font-weight:650}
+  .ro-tag{display:inline-block;margin-left:7px;padding:1px 6px;border-radius:5px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line-cool);color:var(--muted)}
+  .ro-tag.epi{border-color:var(--bad);color:var(--bad)}.ro-tag.lead{border-color:var(--good);color:var(--good)}
   .riskbadge .rb-dot{width:9px;height:9px;border-radius:50%;flex:none}
   .riskbadge .rb-lbl{color:var(--faint);font-size:9.5px;letter-spacing:.14em}
   .riskbadge .rb-state{font-size:13px;font-weight:700;letter-spacing:.02em}
@@ -948,10 +968,13 @@
 
 <div class="modal" id="regimeModal" hidden>
   <div class="modal-bg" data-close="regime"></div>
-  <div class="modal-card big">
+  <div class="modal-card big" style="width:min(1040px,96vw);max-height:92vh">
     <button class="modal-x" data-close="regime" title="Kapat">✕</button>
-    <div class="sheet-head"><h3>📊 Risk İştahı — Rejim & S&amp;P 500 (Son 6 Ay)</h3><div id="regimeMeta" class="regime-meta"></div></div>
+    <div class="sheet-head"><h3>📊 Risk İştahı — Rejim, S&amp;P 500 ve Risk-Off takip</h3><div id="regimeMeta" class="regime-meta"></div></div>
+    <div class="sheet-body">
     <div class="regime-body" id="regimeBody"></div>
+    <div class="ro" id="roBody" lang="tr"></div>
+    </div>
   </div>
 </div>
 
@@ -4627,6 +4650,78 @@ function renderRegimeModal(){
   }else{
     body.innerHTML=`<div class="regime-empty">Grafik yükleniyor… Görünmüyorsa GitHub'a bağlan; grafik her gün otomatik koşuyla üretilir (elle: Actions → Run workflow).</div>`;
   }
+  renderRiskOff();
+}
+/* ---------- Risk-Off takip ----------
+   Son Risk-Off dönemini izler: kaçıncı gün, geçmiş dönemlere göre uzunluğu, çıkış sinyali,
+   dönem içinde en sert düşen sektörler ve dipten bu yana öne çıkanlar.
+   Dönem: rejim.json segmentlerinden; RO_GAP günden kısa aralar aynı dönem sayılır.
+   Sektör getirisi: üye hisselerin dönem getirilerinin medyanı. Dip: S&P 500 (SPY) dönem içi en düşük kapanış. */
+const RO_GAP=10,RO_CONFIRM=5,RO_PRE=15;
+const roDay=s=>Date.parse(s+"T00:00:00Z")/864e5;
+const roDate=s=>s?(+s.slice(8,10))+" "+MONTHS_TR[+s.slice(5,7)-1]+" "+s.slice(0,4):"";
+const roFmt=v=>v==null?"–":(v>0?"+":v<0?"−":"")+"%"+Math.abs(v).toFixed(1).replace(".",",");
+const roCls=v=>v==null?"":v>0?"up":v<0?"down":"";
+function roEpisodes(){
+  const segs=regimeData.segments,last=regimeData.last_date,out=[];
+  for(let i=0;i<segs.length;i++){if(segs[i].s!==2)continue;
+    const a=segs[i].d,open=i+1>=segs.length,b=open?last:segs[i+1].d,p=out[out.length-1];
+    if(p&&roDay(a)-roDay(p.b)<=RO_GAP){p.b=b;p.open=open;}else out.push({a,b,open});}
+  out.forEach(e=>{e.days=Math.round(roDay(e.b)-roDay(e.a));});
+  return out;
+}
+function roPx(h,day){const d=h.d;let lo=0,hi=d.length-1,k=-1;while(lo<=hi){const m=(lo+hi)>>1;if(d[m]<=day){k=m;lo=m+1;}else hi=m-1;}return k<0?null:h.c[k];}
+function roSecRet(sec,a,b){const v=[];sec.companies.forEach(c=>{const h=histOf(c.ticker);if(!h||!h.d)return;const p0=roPx(h,a),p1=roPx(h,b);if(p0&&p1)v.push((p1/p0-1)*100);});return v.length?median(v):null;}
+function renderRiskOff(){
+  const el=document.getElementById("roBody");if(!el)return;
+  if(!regimeData||!regimeData.segments||!regimeData.last_date){el.innerHTML="";return;}
+  const eps=roEpisodes();if(!eps.length){el.innerHTML="";return;}
+  const ep=eps[eps.length-1],today=regimeData.last_date,active=regimeData.last_state===2;
+  const sinceEnd=Math.round(roDay(today)-roDay(ep.b)),pending=!active&&sinceEnd<=RO_GAP;
+  const len=Math.round(roDay(active?today:ep.b)-roDay(ep.a));
+  // geçmiş dönemlere göre uzunluk
+  const prev=eps.slice(0,-1).map(e=>e.days).sort((x,y)=>x-y),q=p=>prev.length?prev[Math.min(prev.length-1,Math.floor(prev.length*p))]:null;
+  const longer=prev.length?Math.round(100*prev.filter(d=>d<len).length/prev.length):null;
+  // çıkış sinyali: skor eşiğin altında art arda kaç işlem günü
+  const thr=+regimeData.thr_high,sc=+regimeData.last_score,H=regimeData.history;
+  let below=null;if(H&&H.score&&H.score.length){below=0;for(let i=H.score.length-1;i>=0&&H.score[i]<thr;i--)below++;}
+  const num=(v,d)=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(d==null?2:d).replace(".",",");
+  const stTxt=active?`Risk-Off · ${len}. gün`:pending?"Çıkış teyidi bekleniyor":"Risk-Off yok";
+  const stSub=active?`başlangıç ${roDate(ep.a)}`:pending?`Risk-Off ${roDate(ep.b)} tarihinde bitti (${len} gün sürdü); ${RO_GAP} gün içinde dönerse aynı dönem sayılır`:`son dönem ${roDate(ep.a)} – ${roDate(ep.b)} (${len} gün) · ${sinceEnd} gün önce bitti`;
+  const sigTxt=below==null?"–":active&&below===0?"Yok":below>=RO_CONFIRM?"Teyitli":`${below} / ${RO_CONFIRM} gün`;
+  const sigSub=`skor ${num(sc)} · eşik ${num(thr)}`+(sc>=thr?` · çıkışa ${num(sc-thr).replace("+","")}`:` · eşiğin ${num(thr-sc).replace("+","")} altında`);
+  // pencereler ve sektör getirileri
+  const spy=histOf("SPY");let tbl="",call="",spyKpi=`<div class="ro-kpi"><div class="k">S&amp;P 500</div><div class="v">–</div><div class="s">fiyat verisi yok</div></div>`,note="";
+  if(spy&&spy.d&&spy.d.length&&state&&state.sectors){
+    const end=spy.d[spy.d.length-1];let i0=spy.d.findIndex(d=>d>=ep.a);if(i0<0)i0=spy.d.length-1;
+    const start=spy.d[i0],pre=spy.d[Math.max(0,i0-RO_PRE)];
+    const iEnd=active||pending?spy.d.length-1:Math.max(i0,spy.d.findIndex(d=>d>=ep.b));
+    let iLow=i0;for(let i=i0;i<=iEnd;i++)if(spy.c[i]<spy.c[iLow])iLow=i;
+    const low=spy.d[iLow],sr=(a,b)=>{const p0=roPx(spy,a),p1=roPx(spy,b);return p0&&p1?(p1/p0-1)*100:null;};
+    const rows=state.sectors.map(s=>({name:s.name,pre:roSecRet(s,pre,start),fall:roSecRet(s,start,low),reb:roSecRet(s,low,end),tot:roSecRet(s,start,end)})).filter(r=>r.tot!=null);
+    if(rows.length){
+      rows.sort((x,y)=>(y.reb==null?-1e9:y.reb)-(x.reb==null?-1e9:x.reb));
+      const falls=rows.slice().sort((x,y)=>x.fall-y.fall).slice(0,3),epi=falls[0],lead=rows.slice(0,5),early=rows.slice().sort((x,y)=>x.pre-y.pre).slice(0,3);
+      spyKpi=`<div class="ro-kpi"><div class="k">S&amp;P 500</div><div class="v"><span style="color:var(--${sr(start,end)>=0?"good":"bad"})">${roFmt(sr(start,end))}</span></div><div class="s">başlangıçtan bugüne · dipte ${roFmt(sr(start,low))} (${roDate(low)}) · dipten ${roFmt(sr(low,end))}</div></div>`;
+      call=`<div class="ro-call">
+        <div><span class="lbl">En sert düşenler</span>${falls.map(r=>`<b>${esc(r.name)}</b> ${roFmt(r.fall)}`).join(" · ")} <span style="color:var(--muted)">(başlangıçtan dibe)</span></div>
+        <div><span class="lbl">Dipten bu yana öndekiler</span>${lead.map(r=>`<b>${esc(r.name)}</b> ${roFmt(r.reb)}`).join(" · ")}</div>
+        <div><span class="lbl">İlk sinyal verenler</span>${early.map(r=>`<b>${esc(r.name)}</b> ${roFmt(r.pre)}`).join(" · ")} <span style="color:var(--muted)">(rejim dönmeden önceki ${RO_PRE} işlem günü)</span></div></div>`;
+      const td=v=>`<td class="r ${roCls(v)}">${roFmt(v)}</td>`;
+      tbl=`<div class="ro-scroll"><table class="fon-tbl ro-tbl"><thead><tr><th>Sektör</th><th class="r">Önceki ${RO_PRE} gün</th><th class="r">Başlangıç → dip</th><th class="r">Dip → bugün</th><th class="r">Başlangıç → bugün</th></tr></thead><tbody>${
+        rows.map((r,i)=>`<tr class="${i<5?"top":""}"><td>${esc(r.name)}${r===epi?'<span class="ro-tag epi">en sert düşen</span>':""}${i<5?'<span class="ro-tag lead">önde</span>':""}</td>${td(r.pre)}${td(r.fall)}${td(r.reb)}${td(r.tot)}</tr>`).join("")
+        }<tr><td style="color:var(--muted)">S&amp;P 500 (SPY)</td>${td(sr(pre,start))}${td(sr(start,low))}${td(sr(low,end))}${td(sr(start,end))}</tr></tbody></table></div>`;
+      note=`Pencereler: önceki ${RO_PRE} gün ${roDate(pre)} → ${roDate(start)} · dip ${roDate(low)} (S&amp;P 500'ün dönem içindeki en düşük kapanışı) · son veri ${roDate(end)}. Sektör getirisi, üye hisselerin medyanıdır; sıralama dipten bugüne getiriye göre. `;
+    }
+  }else note="Sektör tablosu için piyasa verisi (SPY dahil) gerekli. ";
+  note+=`Dönem tanımı: ${RO_GAP} günden kısa aralar aynı Risk-Off dönemi sayılır. Çıkış teyidi: skorun art arda ${RO_CONFIRM} işlem günü eşiğin altında kalması. Dip geriye bakılarak belirlenir; yeni bir dip oluşursa pencereler değişir.`;
+  el.innerHTML=`<div class="ro-hd"><h4>Risk-Off takip</h4><span>${esc(stSub)}</span></div>
+    <div class="ro-kpis">
+      <div class="ro-kpi"><div class="k">Durum</div><div class="v" style="color:${REGIME_COL[active?2:pending?1:0]}">${stTxt}</div><div class="s">${esc(stSub)}</div></div>
+      <div class="ro-kpi"><div class="k">Geçmişe göre</div><div class="v">${longer==null?"–":"%"+longer}</div><div class="s">${prev.length} geçmiş dönemin bu kadarından uzun${prev.length?` · medyan ${q(.5)} gün · %90'ı ${q(.9)} günden kısa`:""}</div></div>
+      <div class="ro-kpi"><div class="k">Çıkış sinyali</div><div class="v">${sigTxt}</div><div class="s">${sigSub}</div></div>
+      ${spyKpi}
+    </div>${call}${tbl}<div class="fon-sub-lbl" style="margin-top:10px">${note}</div>`;
 }
 function renderNews(){
   const body=document.getElementById("newsBody"),ctl=document.getElementById("newsControls");
