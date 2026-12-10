@@ -2055,7 +2055,7 @@ function ohlcFileOf(t){return "ohlc/"+(((t||"").toUpperCase().replace(/[^A-Z0-9]
 async function pcLoadOhlc(t){
   const c=pcOhlcCache[t];if(c&&Date.now()-c._at<10*60e3)return c;
   let d=null;
-  if(ghReady()){try{
+  if(!IN_FRAME){try{
     const r=await ghApi("/contents/"+ohlcFileOf(t)+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders({Accept:"application/vnd.github.raw"}),cache:"no-store"});
     if(r.ok){const j=await r.json();if(j&&j.d&&j.d.length>1)d={d:j.d,o:j.o,h:j.h,l:j.l,c:j.c,v:j.v||[],ohlc:true,updated:j.updated||""};}
   }catch(e){}}
@@ -2516,9 +2516,11 @@ function pcDraw(){
   const ctx=ov.getContext("2d"),dpr=window.devicePixelRatio||1;ctx.setTransform(dpr,0,0,dpr,0,0);
   const W=pc.paneW,H=pc.paneH,C=pcColors(),ts=pc.chart.timeScale();ctx.clearRect(0,0,W,H);
   if(pcOpt.regime&&regimeData){const vr=ts.getVisibleLogicalRange(),D=pc.data.d;
+    // Not: logicalToCoordinate yalnızca TAM SAYI indeks kabul eder (kesirlide 0 döner) → bant kenarı = mum merkezi − yarım mum
+    const bs=ts.options().barSpacing||0,bx=l=>{const c=ts.logicalToCoordinate(l);return c==null?null:c-bs/2;};
     if(vr){const i0=Math.max(0,Math.floor(vr.from)),i1=Math.min(D.length-1,Math.ceil(vr.to));let rs=i0,st=regimeAt(D[i0]);
       for(let i=i0+1;i<=i1+1;i++){const s=i<=i1?regimeAt(D[i]):"_end";
-        if(s!==st){if(st!=null&&st!=="_end"){const xa=ts.logicalToCoordinate(rs-0.5),xb=ts.logicalToCoordinate(i-0.5);
+        if(s!==st){if(st!=null&&st!=="_end"){const xa=bx(rs),xb=bx(i);
           if(xa!=null&&xb!=null){ctx.fillStyle=hexA(REGIME_COL[st],.10);ctx.fillRect(xa,0,xb-xa,H);}}rs=i;st=s;}}}}
   pc.boxes=new Map();
   if(!pcOpt.hide&&notesCount(pc.t))drawingsOf(pc.t).forEach(o=>pcDrawOne(ctx,o,W,H,C,false));
