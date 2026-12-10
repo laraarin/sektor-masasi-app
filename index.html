@@ -76,6 +76,33 @@
   .riskbadge .rb-state{font-size:13px;font-weight:700;letter-spacing:.02em}
   .riskbadge .rb-score{font-size:13px;font-weight:600;color:var(--text)}
   .riskbadge .rb-date{font-size:11px;color:var(--muted)}
+  .riskbadge .rb-sep{width:1px;align-self:stretch;background:var(--line-cool);margin:0 2px}
+  .riskbadge .rb-delta{font-size:11.5px;font-weight:600}
+  .riskbadge .rb-delta.up{color:var(--good)}.riskbadge .rb-delta.down{color:var(--bad)}
+  .rb-live{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--accent)}
+  .rb-live i{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:rbpulse 1.8s ease-in-out infinite}
+  .rb-live.off{color:var(--faint)}.rb-live.off i{background:var(--faint);animation:none}
+  @keyframes rbpulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .rl-wrap{border:1px solid var(--line-cool);border-radius:12px;padding:14px 16px;margin:0 0 14px;background:rgba(0,0,0,.12)}
+  .rl-wrap.stale{opacity:.82}
+  .rl-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .rl-when{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .rl-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px 20px;align-items:start}
+  .rl-kpis{grid-column:1/-1;display:flex;gap:26px;flex-wrap:wrap}
+  .rl-kpi span{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+  .rl-kpi b{font-family:var(--mono);font-size:17px;font-weight:650}
+  .rl-kpi b.up{color:var(--good)}.rl-kpi b.down{color:var(--bad)}
+  .rl-kpi em{display:block;font-style:normal;font-size:10.5px;color:var(--accent);margin-top:2px}
+  .rl-spark{width:100%;height:120px;display:block}
+  .rl-ax{font:9.5px var(--mono);fill:var(--faint)}
+  .rl-none{color:var(--faint);font-size:12px;padding:30px 0;text-align:center}
+  .rl-tbl{width:100%;border-collapse:collapse;font-size:12px}
+  .rl-tbl th{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:600;text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+  .rl-tbl td{padding:6px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+  .rl-tbl td:first-child{font-family:inherit}
+  .rl-tbl .r{text-align:right}.rl-tbl .up{color:var(--good)}.rl-tbl .down{color:var(--bad)}.rl-tbl .dim{color:var(--faint);font-size:10.5px}
+  .rl-note{margin-top:10px;font-size:11px;line-height:1.5;color:var(--faint)}
+  @media(max-width:760px){.rl-grid{grid-template-columns:1fr}}
   .search{
     display:flex;align-items:center;gap:7px;background:var(--surface);
     border:1px solid var(--line-cool);border-radius:7px;padding:7px 10px;
@@ -1362,7 +1389,7 @@ async function writeNow(){
 }
 /* ================= GitHub canlı senkron ================= */
 const GH={user:"laraarin",repo:"sektor-masasi",pubRepo:"prizma-veri",   // pubRepo: ziyaretçilerin okuduğu herkese açık kopya (yayin-esitle iş akışı günceller)
-  branch:"main",dataFile:"sektor-masasi-veri.json",priceFile:"piyasa-verileri.json",newsFile:"haberler.json",regimeFile:"rejim.json",regimeChartFile:"rejim_spx.png",fonFile:"fon_portfoy.json",taramaFile:"sektor-tarama.json",akisFile:"sektor_akis.json",quantFile:"quant.json",raporFiles:{BV1:"bv1-rapor.json",BVD:"bvd-rapor.json"},trHisseFile:"tr-hisse-verileri.json",shortFile:"short-interest.json",optionFile:"option-screening.json",sepetFile:"rotasyon-sepet.json",notesFile:"grafik-notlari.json"};
+  branch:"main",dataFile:"sektor-masasi-veri.json",priceFile:"piyasa-verileri.json",newsFile:"haberler.json",regimeFile:"rejim.json",canliFile:"rejim-canli.json",regimeChartFile:"rejim_spx.png",fonFile:"fon_portfoy.json",taramaFile:"sektor-tarama.json",akisFile:"sektor_akis.json",quantFile:"quant.json",raporFiles:{BV1:"bv1-rapor.json",BVD:"bvd-rapor.json"},trHisseFile:"tr-hisse-verileri.json",shortFile:"short-interest.json",optionFile:"option-screening.json",sepetFile:"rotasyon-sepet.json",notesFile:"grafik-notlari.json"};
 let ghToken=localStorage.getItem("sm-gh-token")||"";
 let dataSha=null, priceCommit=null, newsCommit=null, ghWriteTimer=null, ghPollTimer=null, ghBusy=false;
 let baseState=null, pendingWrite=false, updating=false, updTimer=null;  // merge + güncelle butonu
@@ -1455,7 +1482,21 @@ async function ghLoadRegime(){
   const txt=await r.text();
   if(txt.trim()){const d=JSON.parse(txt);if(d&&d.segments)regimeData=d;}
   regimeCommit=await ghLatestCommit(GH.regimeFile);
+  await ghLoadRegimeLive();
 }
+let regimeLive=null, regimeLiveCommit=null;   // rejim-canli.json: Risk İştahı modelinin gün içi ön-okuması (rejim-canli.py, seans boyunca yarım saatte bir)
+async function ghLoadRegimeLive(){
+  try{
+    const r=await ghApi("/contents/"+GH.canliFile+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders({Accept:"application/vnd.github.raw"}),cache:"no-store"});
+    if(!r.ok)return;
+    const txt=await r.text();
+    if(txt.trim()){const d=JSON.parse(txt);if(d&&d.score!=null)regimeLive=d;}
+    regimeLiveCommit=await ghLatestCommit(GH.canliFile);
+  }catch(e){}
+}
+const LIVE_MAX_AGE=50*60*1000;   // bundan eski okuma "canlı" sayılmaz (rozette gösterilmez)
+function liveAge(){if(!regimeLive||!regimeLive.updated)return Infinity;const t=Date.parse(regimeLive.updated);return isNaN(t)?Infinity:Date.now()-t;}
+function liveFresh(){return liveAge()<LIVE_MAX_AGE;}
 async function ghLoadTarama(){
   const r=await ghApi("/contents/"+GH.taramaFile+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders({Accept:"application/vnd.github.raw"}),cache:"no-store"});
   if(!r.ok)return;
@@ -1536,6 +1577,8 @@ function startGitPoll(){
       if(nc&&nc!==newsCommit){await ghLoadNews();render(true);flash("Haberler güncellendi");}
       const rc=await ghLatestCommit(GH.regimeFile);
       if(rc&&rc!==regimeCommit){await ghLoadRegime();render(true);flash("Risk rejimi güncellendi");}
+      const lc=await ghLatestCommit(GH.canliFile);
+      if(lc&&lc!==regimeLiveCommit){await ghLoadRegimeLive();renderRiskBadge();if(!document.getElementById("regimeModal").hidden)renderRegimeModal();}
       const rcc=await ghLatestCommit(GH.regimeChartFile);
       if(rcc&&rcc!==regimeChartCommit){await ghLoadRegimeChart();if(!document.getElementById("regimeModal").hidden)renderRegimeModal();}
       const tc=await ghLatestCommit(GH.taramaFile);
@@ -3108,6 +3151,51 @@ function renderRotation(){
 }
 
 const REGIME_NAMES_TR=["Risk-On","Nötr","Risk-Off"];
+function fmtClock(t){try{const d=new Date(t);if(isNaN(d))return "";return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");}catch(e){return "";}}
+// Canlı (gün içi) Risk İştahı paneli — rozet penceresinin üst kısmı
+function regimeLiveHtml(){
+  const L=regimeLive;if(!L)return "";
+  const fresh=liveFresh(),lc=REGIME_COL[L.state],pv=L.prev||{},dl=L.delta;
+  const ptsRaw=(L.path||[]).filter(x=>x&&x.s!=null);
+  let spark="";
+  if(ptsRaw.length>1){
+    const W=560,H=120,pl=6,pr=44,pt=8,pb=18;
+    const vals=ptsRaw.map(x=>x.s).concat([L.thr_low,L.thr_high],pv.score!=null?[pv.score]:[]);
+    let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo)*.12||.1;lo-=pad;hi+=pad;
+    const X=i=>pl+i*(W-pl-pr)/(ptsRaw.length-1),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+    const band=(a,b,c)=>{const y1=Y(Math.min(hi,b)),y2=Y(Math.max(lo,a));return y2>y1?`<rect x="${pl}" y="${y1.toFixed(1)}" width="${W-pl-pr}" height="${(y2-y1).toFixed(1)}" fill="${hexA(c,.10)}"/>`:"";};
+    const line=ptsRaw.map((x,i)=>X(i).toFixed(1)+","+Y(x.s).toFixed(1)).join(" ");
+    const thr=(v,t)=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line-cool)" stroke-dasharray="3 3"/><text x="${W-pr+4}" y="${(Y(v)+3).toFixed(1)}" class="rl-ax">${t}</text>`;
+    const loc=t=>{const d=new Date(L.session+"T"+t+":00Z");return isNaN(d)?t:fmtClock(d);};
+    spark=`<svg class="rl-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+      ${band(lo,L.thr_low,REGIME_COL[0])}${band(L.thr_low,L.thr_high,REGIME_COL[1])}${band(L.thr_high,hi,REGIME_COL[2])}
+      ${thr(L.thr_low,fNum(L.thr_low,2))}${thr(L.thr_high,fNum(L.thr_high,2))}
+      ${pv.score!=null?`<line x1="${pl}" x2="${W-pr}" y1="${Y(pv.score).toFixed(1)}" y2="${Y(pv.score).toFixed(1)}" stroke="var(--muted)" stroke-width="1" opacity=".55"/>`:""}
+      <polyline points="${line}" fill="none" stroke="${lc}" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <circle cx="${X(ptsRaw.length-1).toFixed(1)}" cy="${Y(L.score).toFixed(1)}" r="3.2" fill="${lc}"/>
+      <text x="${pl}" y="${H-4}" class="rl-ax">${loc(ptsRaw[0].t)}</text><text x="${W-pr}" y="${H-4}" class="rl-ax" text-anchor="end">${loc(ptsRaw[ptsRaw.length-1].t)}</text>
+    </svg>`;
+  }
+  const comp=L.comp||{},row=(k,ad)=>{const c=comp[k];if(!c)return "";
+    return `<tr><td>${ad}</td><td class="r">${fNum(c.v,2)}</td><td class="r ${c.z>0?'down':'up'}">${fSgn(c.z,2)}</td><td class="r dim">${c.live?"gün içi":"son günlük"}</td></tr>`;};
+  return `<div class="rl-wrap ${fresh?"":"stale"}">
+    <div class="rl-head"><span class="rb-live ${fresh?"":"off"}"><i></i>${fresh?"CANLI":"SON OKUMA"}</span>
+      <span class="rl-when">${esc(fmtStamp(L.asOf||L.updated))}${fresh?"":" · seans kapalı ya da veri güncel değil"}</span></div>
+    <div class="rl-grid">
+      <div class="rl-kpis">
+        <div class="rl-kpi"><span>Canlı rejim</span><b style="color:${lc}">${REGIME_NAMES_TR[L.state]}</b>${L.flip?`<em>gün sonu rejiminden farklı</em>`:""}</div>
+        <div class="rl-kpi"><span>Canlı skor</span><b>${fSgn(Number(L.score),2)}</b></div>
+        <div class="rl-kpi"><span>Önceki gün sonu${pv.d?" · "+fDay(pv.d):""}</span><b>${pv.score==null?"—":fSgn(Number(pv.score),2)}</b></div>
+        <div class="rl-kpi"><span>Değişim</span><b class="${dl>0?'down':(dl<0?'up':'')}">${dl==null?"—":fSgn(dl,2)}</b></div>
+        ${L.spx?`<div class="rl-kpi"><span>S&amp;P 500</span><b class="${L.spx.chgPct>=0?'up':'down'}">${fPctS(L.spx.chgPct,2)}</b></div>`:""}
+      </div>
+      <div class="rl-chart">${spark||'<div class="rl-none">Gün içi seri henüz oluşmadı.</div>'}</div>
+      <table class="rl-tbl"><thead><tr><th>Bileşen</th><th class="r">Değer</th><th class="r">Z</th><th class="r">Veri</th></tr></thead>
+        <tbody>${row("VIX","VIX")}${row("MOVE","MOVE")}${row("HY","HY spread")}</tbody></table>
+    </div>
+    <div class="rl-note">Skor = VIX, MOVE ve yüksek getirili tahvil spreadinin 252 günlük Z ortalaması; skor yükseldikçe risk iştahı azalır. VIX ve MOVE yaklaşık 15 dakika gecikmelidir, spread son günlük değerdir. Canlı okuma bir ön göstergedir; resmî rejim gün sonu modelinin sonucudur.</div>
+  </div>`;
+}
 function renderRiskBadge(){
   const el=document.getElementById("riskBadge");if(!el)return;
   if(!regimeData||regimeData.last_state==null){el.hidden=true;el.innerHTML="";return;}
@@ -3122,6 +3210,16 @@ function renderRiskBadge(){
     `<span class="rb-state" style="color:${col}">${REGIME_NAMES_TR[st]}</span>`+
     `<span class="rb-score">${score}</span>`+
     `<span class="rb-date">${dlbl}</span>`;
+  if(liveFresh()){
+    const L=regimeLive,lc=REGIME_COL[L.state],dl=L.delta;
+    el.innerHTML+=`<span class="rb-sep"></span><span class="rb-live"><i></i>CANLI</span>`+
+      `<span class="rb-state" style="color:${lc}">${REGIME_NAMES_TR[L.state]}</span>`+
+      `<span class="rb-score">${fSgn(Number(L.score),2)}</span>`+
+      (dl==null?"":`<span class="rb-delta ${dl>0?'down':(dl<0?'up':'')}" title="Önceki gün sonu skoruna göre değişim (skor yükselirse risk iştahı azalır)">${dl>0?"▲":(dl<0?"▼":"")}${fNum(Math.abs(dl),2)}</span>`)+
+      `<span class="rb-date">${fmtClock(L.asOf||L.updated)}</span>`;
+    el.title+=`\n\nCanlı ön-okuma (${fmtStamp(L.asOf||L.updated)}): ${REGIME_NAMES_TR[L.state]}, skor ${fSgn(Number(L.score),2)}`+(L.flip?" — gün sonu rejiminden FARKLI":"");
+    if(L.flip)el.style.borderColor=hexA(lc,.85);
+  }
   el.hidden=false;
 }
 function render(fromRemote){renderSrcBar();renderRiskBadge();renderStats();renderRotation();renderFilter();renderTape();renderGrid();drawSparklines();wireEditForms();
@@ -3914,10 +4012,11 @@ function renderRegimeModal(){
     const st=regimeData.last_state,sc=fSgn(Number(regimeData.last_score),2);
     meta.innerHTML=`<b style="color:${REGIME_COL[st]}">${REGIME_NAMES_TR[st]}</b> · skor ${sc} · ${regimeData.last_date||""}`;
   }else meta.textContent="";
+  const live=regimeLiveHtml();
   if(regimeChartUrl){
-    body.innerHTML=`<img src="${regimeChartUrl}" alt="Risk İştahı — Rejim & S&P 500 (Son 6 Ay)">`;
+    body.innerHTML=live+`<img src="${regimeChartUrl}" alt="Risk İştahı — Rejim & S&P 500 (Son 6 Ay)">`;
   }else{
-    body.innerHTML=`<div class="regime-empty">Grafik yükleniyor…</div>`;
+    body.innerHTML=live+`<div class="regime-empty">Grafik yükleniyor…</div>`;
   }
 }
 function renderNews(){
