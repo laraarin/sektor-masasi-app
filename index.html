@@ -1494,8 +1494,8 @@ async function ghLoadRegimeLive(){
     regimeLiveCommit=await ghLatestCommit(GH.canliFile);
   }catch(e){}
 }
-const LIVE_MAX_AGE=50*60*1000;   // bundan eski okuma "canlı" sayılmaz (rozette gösterilmez)
-function liveAge(){if(!regimeLive||!regimeLive.updated)return Infinity;const t=Date.parse(regimeLive.updated);return isNaN(t)?Infinity:Date.now()-t;}
+const LIVE_MAX_AGE=65*60*1000;   // son VERİ noktası bundan eskiyse okuma "canlı" sayılmaz (rozette gösterilmez)
+function liveAge(){if(!regimeLive)return Infinity;const t=Date.parse(regimeLive.asOf||regimeLive.updated);return isNaN(t)?Infinity:Date.now()-t;}
 function liveFresh(){return liveAge()<LIVE_MAX_AGE;}
 async function ghLoadTarama(){
   const r=await ghApi("/contents/"+GH.taramaFile+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders({Accept:"application/vnd.github.raw"}),cache:"no-store"});
