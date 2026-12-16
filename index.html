@@ -944,7 +944,7 @@
   <div class="foot-row"><span class="foot-brand">◆ Prizma</span><span id="footUpd"></span></div>
   <p>Bu sitedeki içerik yalnızca genel bilgilendirme amacıyla hazırlanmıştır; yatırım danışmanlığı kapsamında değildir ve hiçbir menkul kıymet için alım-satım tavsiyesi niteliği taşımaz. Yatırım kararları, kişinin kendi mali durumu ile risk ve getiri tercihleri dikkate alınarak verilmelidir.</p>
   <p>Fiyat ve piyasa verileri gün sonu / gecikmeli olup üçüncü taraf kaynaklardan derlenmiştir; doğruluğu ve eksiksizliği garanti edilmez. Geçmiş performans gelecekteki sonuçların göstergesi değildir.</p>
-  <div class="foot-row"><span>© 2026 Prizma</span><a href="#" id="adminLink">Yönetici girişi</a></div>
+  <div class="foot-row"><span>© 2026 Prizma</span><a href="#" id="adminLink">Erişim anahtarı</a></div>
 </footer>
 
 <div class="modal" id="chartModal" hidden>
@@ -1414,6 +1414,8 @@ async function writeNow(){
 const GH={user:"laraarin",repo:"sektor-masasi",pubRepo:"prizma-veri",   // pubRepo: ziyaretçilerin okuduğu herkese açık kopya (yayin-esitle iş akışı günceller)
   branch:"main",dataFile:"sektor-masasi-veri.json",priceFile:"piyasa-verileri.json",newsFile:"haberler.json",regimeFile:"rejim.json",canliFile:"rejim-canli.json",regimeChartFile:"rejim_spx.png",fonFile:"fon_portfoy.json",taramaFile:"sektor-tarama.json",akisFile:"sektor_akis.json",quantFile:"quant.json",raporFiles:{BV1:"bv1-rapor.json",BVD:"bvd-rapor.json"},trHisseFile:"tr-hisse-verileri.json",shortFile:"short-interest.json",optionFile:"option-screening.json",sepetFile:"rotasyon-sepet.json",notesFile:"grafik-notlari.json"};
 let ghToken=localStorage.getItem("sm-gh-token")||"";
+// Rol: admin = özel veri deposuna erişen yönetici anahtarı · guest = yalnızca yayın kopyasını okuyan (süreli) misafir anahtarı
+let ghRole=ghToken?(localStorage.getItem("sm-gh-role")==="guest"?"guest":"admin"):"";
 let dataSha=null, priceCommit=null, newsCommit=null, ghWriteTimer=null, ghPollTimer=null, ghBusy=false;
 let baseState=null, pendingWrite=false, updating=false, updTimer=null;  // merge + güncelle butonu
 let newsData=null;  // haberler.json (salt-okunur, Actions üretir)
@@ -1427,7 +1429,8 @@ let akisData=null, akisCommit=null, akisWin="1h";  // sektor_akis.json (ETF fon 
 let shortData=null, shortCommit=null;  // short-interest.json (FINRA ABD + yfinance yabancı; her hisse için short serisi)
 let optData=null, optCommit=null;
 // option-screening.json (ABD opsiyon tarama: P/C OI, IV/skew, max pain, sahiplik/insider)
-function ghReady(){return !!ghToken;}
+function ghReady(){return !!ghToken&&ghRole!=="guest";}
+function ghGuest(){return !!ghToken&&ghRole==="guest";}
 function ghHeaders(extra){return Object.assign(ghToken?{Authorization:"Bearer "+ghToken}:{},{"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},extra||{});}
 function b64encUtf8(s){const b=new TextEncoder().encode(s);let bin="";for(let i=0;i<b.length;i++)bin+=String.fromCharCode(b[i]);return btoa(bin);}
 function b64decUtf8(b){const bin=atob((b||"").replace(/\s/g,""));const u=Uint8Array.from(bin,c=>c.charCodeAt(0));return new TextDecoder().decode(u);}
@@ -1438,6 +1441,12 @@ function ghApi(path,opts){
       const f=path.slice(10).split("?")[0];
       return fetch("https://raw.githubusercontent.com/"+GH.user+"/"+GH.pubRepo+"/"+GH.branch+"/"+f,{cache:"no-store"});
     }
+    return Promise.resolve(new Response("",{status:403}));
+  }
+  // Misafir anahtarı: yalnızca yayın kopyasından okuma; yazma ve sürüm sorguları yapılmaz.
+  if(ghRole==="guest"){
+    if(path.startsWith("/contents/")&&(!opts||!opts.method||opts.method==="GET"))
+      return fetch("https://api.github.com/repos/"+GH.user+"/"+GH.pubRepo+path,{headers:ghHeaders({Accept:"application/vnd.github.raw"}),cache:"no-store"});
     return Promise.resolve(new Response("",{status:403}));
   }
   return fetch("https://api.github.com/repos/"+GH.user+"/"+GH.repo+path,opts);
@@ -1471,8 +1480,8 @@ function mergeData(base, mine, remote){
 }
 async function ghFetchData(){
   const r=await ghApi("/contents/"+GH.dataFile+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders(),cache:"no-store"});
-  if(r.status===404)return {data:null,sha:null};
-  if(!ghToken){if(!r.ok)throw new Error("Veri okunamadı");const t=await r.text();return {data:(t.trim()?JSON.parse(t):null),sha:null};}
+  if(r.status===404&&ghReady())return {data:null,sha:null};
+  if(!ghReady()){if(!r.ok)throw new Error("Veri okunamadı");const t=await r.text();return {data:(t.trim()?JSON.parse(t):null),sha:null};}
   if(r.status===401)throw new Error("Erişim anahtarı geçersiz");
   if(!r.ok)throw new Error("Veri okunamadı ("+r.status+")");
   const j=await r.json();
@@ -1563,7 +1572,7 @@ async function ghLoadRegimeChart(){
   regimeChartUrl=URL.createObjectURL(blob);
   regimeChartCommit=await ghLatestCommit(GH.regimeChartFile);
 }
-async function ghLatestCommit(path){if(!ghToken)return null;try{const r=await ghApi("/commits?path="+encodeURIComponent(path)+"&sha="+GH.branch+"&per_page=1&_="+Date.now(),{headers:ghHeaders(),cache:"no-store"});if(!r.ok)return null;const a=await r.json();return (a&&a[0])?a[0].sha:null;}catch(e){return null;}}
+async function ghLatestCommit(path){if(!ghReady())return null;try{const r=await ghApi("/commits?path="+encodeURIComponent(path)+"&sha="+GH.branch+"&per_page=1&_="+Date.now(),{headers:ghHeaders(),cache:"no-store"});if(!r.ok)return null;const a=await r.json();return (a&&a[0])?a[0].sha:null;}catch(e){return null;}}
 async function ghSaveData(){
   if(!ghReady()){pendingWrite=false;return;}
   try{
@@ -1640,14 +1649,39 @@ async function dispatchUpdate(){
     else{flash("Başlatılamadı ("+r.status+")");}
   }catch(e){flash("Hata: "+e.message);}
 }
-function setToken(){
-  const t=prompt("Yönetici erişim anahtarı (yalnızca bu tarayıcıda saklanır; boş bırakırsan oturum kapanır):", "");
-  if(t===null)return;
-  ghToken=t.trim();
-  if(ghToken)localStorage.setItem("sm-gh-token",ghToken);else localStorage.removeItem("sm-gh-token");
-  if(!ghToken){if(ghPollTimer)clearInterval(ghPollTimer);render(true);flash("Yönetici oturumu kapatıldı");viewerLoad();return;}
+function ghSetAuth(tok,role){
+  ghToken=tok||"";ghRole=ghToken?role:"";
+  if(ghToken){localStorage.setItem("sm-gh-token",ghToken);localStorage.setItem("sm-gh-role",ghRole);}
+  else{localStorage.removeItem("sm-gh-token");localStorage.removeItem("sm-gh-role");}
+}
+// Anahtarın hangi depoya eriştiğine bakarak rolü belirler: admin | guest | null (geçersiz / süresi dolmuş)
+async function ghProbeRole(tok){
+  const h={Authorization:"Bearer "+tok,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
+  const ok=async repo=>{try{const r=await fetch("https://api.github.com/repos/"+GH.user+"/"+repo,{headers:h,cache:"no-store"});return r.ok;}catch(e){return false;}};
+  if(await ok(GH.repo))return "admin";
+  if(await ok(GH.pubRepo))return "guest";
+  return null;
+}
+function emptyState(){return {seq:0,sectors:[],personalStars:[],sharedStars:[],reports:[]};}
+async function applyToken(tok){
+  tok=(tok||"").trim();
+  if(!tok){
+    const was=ghToken;ghSetAuth("","");if(ghPollTimer)clearInterval(ghPollTimer);
+    if(was){state=emptyState();saveLocal();priceData=null;viewerState="loading";}
+    render(true);if(was)flash("Oturum kapatıldı");viewerLoad();return;
+  }
   flash("Bağlanılıyor…");
-  (async()=>{try{await ghLoadData();await ghLoadPrice();await ghLoadNews();await ghLoadRegime();await ghLoadRegimeChart();await ghLoadTarama();await ghLoadAkis();await ghLoadShort();await ghLoadOption();await ghLoadNotes();startGitPoll();render(true);flash("Yönetici oturumu açıldı");}catch(e){flash("Hata: "+e.message);renderSrcBar();}})();
+  const role=await ghProbeRole(tok);
+  if(!role){flash("Erişim anahtarı geçersiz veya süresi dolmuş");return;}
+  if(ghPollTimer)clearInterval(ghPollTimer);
+  ghSetAuth(tok,role);
+  if(role==="guest"){viewerState="loading";render(true);await viewerLoad();flash(viewerState==="ok"?"Erişim sağlandı":"Veriler okunamadı");return;}
+  try{await ghLoadData();await ghLoadPrice();await ghLoadNews();await ghLoadRegime();await ghLoadRegimeChart();await ghLoadTarama();await ghLoadAkis();await ghLoadShort();await ghLoadOption();await ghLoadNotes();startGitPoll();render(true);flash("Yönetici oturumu açıldı");}catch(e){flash("Hata: "+e.message);renderSrcBar();}
+}
+function setToken(){
+  const t=prompt("Erişim anahtarı (yalnızca bu tarayıcıda saklanır; boş bırakırsan oturum kapanır):", "");
+  if(t===null)return;
+  applyToken(t);
 }
 function startPolling(){
   if(pollTimer)clearInterval(pollTimer);
@@ -3293,11 +3327,17 @@ function renderSrcBar(){
   }
   const admin=ghReady();
   document.body.classList.toggle("viewer",!admin);
-  document.body.classList.toggle("nodata",!admin&&!hasContent());
+  document.body.classList.toggle("nodata",!admin&&(!hasContent()||viewerState==="fail"));
   document.body.classList.toggle("noreports",!admin&&!(state.reports&&state.reports.length));
   document.body.classList.toggle("nostars",!admin&&!starCount());
   const ve=document.getElementById("viewerEmpty");
-  if(ve)ve.innerHTML=viewerState==="fail"?"<b>Veriler şu anda görüntülenemiyor.</b><span>Lütfen daha sonra tekrar deneyin.</span>":"<b>Veriler yükleniyor…</b>";
+  if(ve){
+    ve.innerHTML=viewerState!=="fail"?"<b>Veriler yükleniyor…</b>"
+      :(ghGuest()?"<b>Erişim anahtarınız geçersiz veya süresi dolmuş.</b><span>Yeni bir anahtar için terminal yöneticisine başvurun.</span>"
+        :"<b>Bu terminal davetle erişime açıktır.</b><span>Görüntülemek için size iletilen erişim anahtarını girin.</span>")
+      +'<button class="btn sm" id="veKey" style="margin-top:10px">Erişim anahtarı gir</button>';
+    const vk=document.getElementById("veKey");if(vk)vk.onclick=setToken;
+  }
   const upd=priceData&&priceData.updated?fmtStamp(priceData.updated):"";
   const fu=document.getElementById("footUpd");if(fu)fu.textContent=upd?"Son veri güncellemesi: "+upd:"";
   if(!admin){
@@ -4464,7 +4504,8 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!document.
 let viewerState="loading";   // loading | ok | fail
 async function viewerLoad(){
   if(ghReady())return;
-  try{await ghLoadData();viewerState="ok";}catch(e){if(viewerState!=="ok")viewerState="fail";}
+  try{await ghLoadData();viewerState=hasContent()?"ok":"fail";}catch(e){if(viewerState!=="ok"||ghGuest())viewerState="fail";}
+  if(viewerState==="fail"){if(!ui.openForm)render(true);return;}
   for(const f of [ghLoadPrice,ghLoadNews,ghLoadRegime,ghLoadRegimeChart,ghLoadTarama,ghLoadAkis,ghLoadShort,ghLoadOption]){try{await f();}catch(e){}}
   if(!ui.openForm)render(true);
 }
@@ -4472,6 +4513,14 @@ function hasContent(){return !!(state&&state.sectors&&state.sectors.some(s=>s.co
 /* ---------- startup ---------- */
 async function init(){
   state=loadLocal();              // önce yereldeki son kopyayı göster (anında)
+  // Davet bağlantısı: …/#anahtar=<erişim anahtarı> — anahtar alınır, adres çubuğundan silinir
+  const hk=/^#anahtar=(.+)$/.exec(location.hash||"");
+  if(hk&&!IN_FRAME){
+    try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}
+    const tok=decodeURIComponent(hk[1]).trim(),role=await ghProbeRole(tok);
+    if(role){if(ghToken&&ghToken!==tok)state=emptyState();ghSetAuth(tok,role);}
+    else if(!ghToken){viewerState="fail";ghSetAuth(tok,"guest");}
+  }
   render(true);
   if(!IN_FRAME && ghReady()){
     try{await ghLoadData();await ghLoadPrice();await ghLoadNews();await ghLoadRegime();await ghLoadRegimeChart();await ghLoadTarama();await ghLoadAkis();await ghLoadShort();await ghLoadOption();await ghLoadNotes();startGitPoll();render(true);}
