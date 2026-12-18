@@ -1344,6 +1344,31 @@ table.trm tr.trm-full td.trm-tot{color:var(--good)}
 .trlk input{width:100%;background:var(--surface-2);border:1px solid var(--line-cool);color:var(--text);border-radius:8px;padding:10px 12px;font-size:15px;text-align:center;letter-spacing:3px;outline:none;box-sizing:border-box}
 .trlk input:focus{border-color:var(--accent-2)}
 .trlk .err{color:var(--bad);font-size:12px;min-height:16px;margin-top:10px}
+/* ===== Telefon (≤700px): sade başlık, kaydırılabilir menü, tam ekran paneller, büyük dokunma alanları ===== */
+@media (max-width:700px){
+  header.bar{position:static;padding:10px 12px;gap:10px}
+  .brand .sub{display:none}
+  .tools{width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .tools::-webkit-scrollbar{display:none}
+  .tools>*{flex:0 0 auto}
+  .tools .btn{min-height:38px;white-space:nowrap}
+  .search{min-width:170px}
+  .search input{width:100%}
+  input[type=text],input[type=search],input[type=number],input:not([type]),textarea,select{font-size:16px}  /* iOS odaklanınca yakınlaştırmasın */
+  #exportBtn,#importBtn{display:none}
+  .srcbar,.stats,.filterbar{padding-left:12px;padding-right:12px}
+  .rotation{padding:0 12px}
+  main{padding:16px 12px 40px}
+  .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .foot{padding:18px 14px 26px}
+  .rot-head{gap:8px}
+  .rot-name{flex-basis:96px;font-size:12px}
+  .rotwin,.rotview{padding:7px 10px;min-height:32px}
+  .modal-card{width:calc(100vw - 16px);padding:14px 12px}
+  .modal-card.big,.pc-card.pro{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;border-radius:0;border-left:none;border-right:none}
+  .modal-card.big .sheet-body{flex:1;min-height:0;overflow-x:auto}
+  .modal-x{top:4px;right:4px;font-size:20px;padding:10px 12px}
+}
 </style>
 
 
@@ -2678,12 +2703,28 @@ function pcRenderEdit(focus){
 let rotationWin=localStorage.getItem("sm-rotwin")||"1A";
 let rotationOpen=localStorage.getItem("sm-rotopen")!=="0";
 let rotBase=localStorage.getItem("sm-rotbase")||"mutlak";   // kıyas: mutlak | evren | SPY | QQQ | IWM
-const ROT_WINDOWS=[["1G",1],["1H",5],["1A",21]]; // işlem günü: son gün / ~1 hafta / ~1 ay
-const ROT_WIN_LBL={"1G":"1 Gün","1H":"1 Hafta","1A":"1 Ay"};
+const ROT_WINDOWS=[["1G",1],["1H",5],["1A",21],["AB","AB"]]; // işlem günü: son gün / ~1 hafta / ~1 ay · AB = ay başından beri (takvim)
+const ROT_WIN_LBL={"1G":"1 Gün","1H":"1 Hafta","1A":"1 Ay","AB":"Ay Başından"};
 const BENCHES=["SPY","QQQ","IWM"];
 let rotView=localStorage.getItem("sm-rotview")||"list"; if(rotView!=="list"&&rotView!=="heat")rotView="list";      // list | heat (Kadran/Zaman kaldırıldı)
 let rrgBench=localStorage.getItem("sm-rrgbench")||"SPY";     // RRG kadranı benchmark'ı
 let bumpMetric=localStorage.getItem("sm-bumpmetric")||"rank";// zaman çizgisi ölçütü: rank | ret
+// Ay başından beri (MTD): son kapanış / önceki ayın son işlem günü kapanışı − 1.
+// Referans ay SPY/QQQ/IWM'nin son tarihinden alınır; bu ay hiç işlem görmemiş (bayat) hisse dışarıda kalır.
+function mtdReturn(hist){
+  if(!hist||!hist.c||!hist.d||hist.d.length!==hist.c.length||hist.c.length<2)return null;
+  const rd=refDates(),ref=(rd&&rd.length?rd[rd.length-1]:hist.d[hist.d.length-1]).slice(0,7);
+  const d=hist.d,n=d.length;
+  if(d[n-1].slice(0,7)<ref)return null;
+  let i=n-1;while(i>=0&&d[i].slice(0,7)>=ref)i--;
+  if(i<0)return null;                       // geçmiş bu ay başlıyor: kıyas kapanışı yok
+  return winReturn(hist.c,n-1-i);
+}
+// Pencere getirisi: sayı = son n işlem günü, "AB" = ay başından beri
+function histReturn(hist,days){
+  if(!hist||!hist.c)return null;
+  return days==="AB"?mtdReturn(hist):winReturn(hist.c,days);
+}
 function winReturn(closes,n){
   if(!closes||closes.length<n+1)return null;
   const last=closes[closes.length-1],prev=closes[closes.length-1-n];
@@ -2746,12 +2787,12 @@ function drawZAxis(cv,z,dates){
     idxs.forEach((idx,j)=>{const d=dates[idx]||"";const lbl=d?AYLAR[parseInt(d.slice(5,7))-1]+" '"+d.slice(2,4):"";ctx.textAlign=al[j];ctx.fillText(lbl,Math.min(Math.max(X(idx),padL),W-padR),H-5);});
   }
 }
-function benchReturns(days){const o={};BENCHES.forEach(b=>{const q=quoteOf(b);o[b]=(q&&q.hist&&q.hist.c)?winReturn(q.hist.c,days):null;});return o;}
+function benchReturns(days){const o={};BENCHES.forEach(b=>{const q=quoteOf(b);o[b]=(q&&q.hist&&q.hist.c)?histReturn(q.hist,days):null;});return o;}
 function sectorRotation(days,base){
   base=base||rotBase;
   const rows=state.sectors.map(sec=>{
     const rets=[];
-    sec.companies.forEach(c=>{const q=quoteOf(c.ticker);if(q&&q.hist&&q.hist.c){const r=winReturn(q.hist.c,days);if(r!=null)rets.push(r);}});
+    sec.companies.forEach(c=>{const q=quoteOf(c.ticker);if(q&&q.hist&&q.hist.c){const r=histReturn(q.hist,days);if(r!=null)rets.push(r);}});
     if(!rets.length)return {sec,n:0,ret:null};
     const mean=rets.reduce((a,b)=>a+b,0)/rets.length;        // eşit ağırlık getiri
     const up=rets.filter(r=>r>0).length;
@@ -2761,7 +2802,7 @@ function sectorRotation(days,base){
   const uni=valid.length?valid.reduce((a,b)=>a+b.ret,0)/valid.length:0;  // kendi evren ortalaman
   const isBench=(base!=="mutlak"&&base!=="evren");
   let benchRet=null;
-  if(isBench){const bq=quoteOf(base);benchRet=(bq&&bq.hist&&bq.hist.c)?winReturn(bq.hist.c,days):null;}
+  if(isBench){const bq=quoteOf(base);benchRet=(bq&&bq.hist&&bq.hist.c)?histReturn(bq.hist,days):null;}
   const baseMissing=isBench&&benchRet==null;
   let baseline=0;                                       // Mutlak: kıyas yok (taban 0)
   if(base==="evren"||baseMissing)baseline=uni;          // Evren ort. (bench eksikse de buna düş)
@@ -3124,7 +3165,7 @@ function renderRotation(){
         const baseName=rotBase==="evren"?"evren ort.":rotBase;
         const colhead=`<div class="rot-row rot-colhead">
           <span class="rot-name">Sektör</span><div class="rot-track"></div>
-          <span class="rot-ret">${esc(rotationWin)} getiri</span>
+          <span class="rot-ret">${rotationWin==="AB"?"Ay başından":esc(rotationWin)+" getiri"}</span>
           ${isCmp?`<span class="rot-exc">vs ${esc(baseName)}</span>`:""}
           <span class="rot-meta">hisse</span>
         </div>`;
