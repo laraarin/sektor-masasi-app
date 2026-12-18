@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Prizma — ABD Sektör ve Tematik Hisse Terminali",
+  "short_name": "Prizma",
+  "description": "ABD piyasalarında sektör rotasyonu, tematik hisse takibi, fon akışı, açığa satış ve opsiyon konumlanması için analiz terminali.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0E1318",
+  "theme_color": "#0E1318",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
