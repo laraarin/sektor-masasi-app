@@ -186,6 +186,7 @@
   .foot-brand{color:var(--muted);font-weight:650;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
   .foot a{color:var(--faint);text-decoration:none}.foot a:hover{color:var(--muted);text-decoration:underline}
   body:not(.viewer) #adminLink{display:none}
+  #liveLink{margin-right:14px}
   .srcbar .hint{color:var(--faint)}
 
   /* ---------- ticker tape ---------- */
@@ -950,7 +951,7 @@
   <div class="foot-row"><span class="foot-brand">◆ Prizma</span><span id="footUpd"></span></div>
   <p>Bu sitedeki içerik yalnızca genel bilgilendirme amacıyla hazırlanmıştır; yatırım danışmanlığı kapsamında değildir ve hiçbir menkul kıymet için alım-satım tavsiyesi niteliği taşımaz. Yatırım kararları, kişinin kendi mali durumu ile risk ve getiri tercihleri dikkate alınarak verilmelidir.</p>
   <p>Fiyat ve piyasa verileri gün sonu / gecikmeli olup üçüncü taraf kaynaklardan derlenmiştir; doğruluğu ve eksiksizliği garanti edilmez. Geçmiş performans gelecekteki sonuçların göstergesi değildir.</p>
-  <div class="foot-row"><span>© 2026 Prizma</span><a href="#" id="adminLink">Erişim anahtarı</a></div>
+  <div class="foot-row"><span>© 2026 Prizma</span><span><a href="#" id="liveLink">Canlı fiyat</a> <a href="#" id="adminLink">Erişim anahtarı</a></span></div>
 </footer>
 
 <div class="modal" id="chartModal" hidden>
@@ -1528,7 +1529,7 @@ async function ghLoadPrice(){
   const r=await ghApi("/contents/"+GH.priceFile+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders({Accept:"application/vnd.github.raw"}),cache:"no-store"});
   if(!r.ok)return;
   const txt=await r.text();
-  if(txt.trim()){const d=JSON.parse(txt);if(d&&d.quotes){priceData=d;let lbl="yüklendi";if(d.updated){try{lbl=fmtStamp(d.updated);}catch(e){}}priceData.updatedLabel=lbl;}}
+  if(txt.trim()){const d=JSON.parse(txt);if(d&&d.quotes){priceData=d;let lbl="yüklendi";if(d.updated){try{lbl=fmtStamp(d.updated);}catch(e){}}priceData.updatedLabel=lbl;liveApplyAll();}}
   priceCommit=await ghLatestCommit(GH.priceFile);
   updating=false;
 }
@@ -1768,7 +1769,7 @@ async function readPriceFile(){
   if(t){const d=JSON.parse(t);priceData=(d&&d.quotes)?d:{quotes:{}};
     let lbl="yüklendi";
     if(priceData.updated){try{lbl=fmtStamp(priceData.updated);}catch(e){}}
-    priceData.updatedLabel=lbl;
+    priceData.updatedLabel=lbl;liveApplyAll();
   }else{priceData={quotes:{}};}
 }
 async function connectPrices(){
@@ -3388,14 +3389,15 @@ function renderSrcBar(){
   const upd=priceData&&priceData.updated?fmtStamp(priceData.updated):"";
   const fu=document.getElementById("footUpd");if(fu)fu.textContent=upd?"Son veri güncellemesi: "+upd:"";
   if(!admin){
-    el.hidden=!upd;
-    el.innerHTML=upd?`<div class="status"><span class="sdot on"></span><span class="path">Son veri güncellemesi: <b>${esc(upd)}</b> · gün sonu verisi</span></div>`:"";
+    const lv=liveStatusHtml();
+    el.hidden=!upd&&!lv;
+    el.innerHTML=(upd||lv)?`<div class="status">${upd?`<span class="sdot on"></span><span class="path">Son veri güncellemesi: <b>${esc(upd)}</b> · gün sonu verisi</span>`:""}${lv}</div>`:"";
     return;
   }
   el.hidden=false;
   {
     const pl=upd?`<span class="srcsep"></span><span class="pxstat">Son veri güncellemesi: ${esc(upd)}</span>`:"";
-    left=`<span class="sdot on"></span><span class="path"><b>Yönetici modu</b></span>${pl}`;
+    left=`<span class="sdot on"></span><span class="path"><b>Yönetici modu</b></span>${pl}${liveStatusHtml()}`;
     let uCls,uLbl,uTitle;
     if(updating){uCls="warn";uLbl="Güncelleniyor…";uTitle="Güncelleme sürüyor (2-3 dakika)";}
     else{const miss=staleTickers();
@@ -4534,6 +4536,7 @@ function toggleTheme(){
 }
 document.getElementById("themeBtn").onclick=toggleTheme;
 document.getElementById("adminLink").onclick=e=>{e.preventDefault();setToken();};
+document.getElementById("liveLink").onclick=e=>{e.preventDefault();setLiveKey();};
 window.addEventListener("resize",()=>{clearTimeout(window._heatRz);window._heatRz=setTimeout(()=>{const cv=document.getElementById("heatCanvas");if(cv&&cv._heat)drawHeat(cv,cv._heat.data);},150);});
 syncThemeBtn();
 
@@ -4557,6 +4560,102 @@ async function viewerLoad(){
   if(!ui.openForm)render(true);
 }
 function hasContent(){return !!(state&&state.sectors&&state.sectors.some(s=>s.companies&&s.companies.length));}
+/* ---------- Canlı fiyat katmanı (Finnhub, isteğe bağlı) ----------
+   Anahtar yalnız bu cihazda (localStorage "sm-finnhub-key") durur; repoya, veri dosyalarına ya da GitHub'a gitmez.
+   Anahtar yoksa hiçbir şey çalışmaz, site gün sonu verisiyle eskisi gibi açılır.
+   Ücretsiz plan dakikada 60 istek veriyor: /quote uçtan tek tek, 1,25 sn arayla (≈48/dk) sırayla sorulur.
+   Ücretsiz plan yalnız ABD hisselerini kapsar; .HK, .DE, TYO: gibi semboller gün sonu verisinde kalır.
+   Gelen fiyat q.price/q.changePct'e ve geçmişin son gününe yazılır, böylece getiriler (1G, 1H, 1A, Ay Başından) da canlanır. */
+const LIVE_KEY="sm-finnhub-key", LIVE_GAP=1250, LIVE_RENDER_MS=45e3;
+let liveKey=(()=>{try{return localStorage.getItem(LIVE_KEY)||"";}catch(e){return "";}})();
+const liveQ={}, liveBad=new Set();
+let liveTimer=null, liveIdx=0, liveDirty=false, liveLastRender=0, liveLast=0, liveCycleAt=0, liveErr="";
+function liveSym(t){return /^[A-Z]{1,5}$/.test(t||"")&&!liveBad.has(t);}
+function liveList(){
+  if(!priceData||!priceData.quotes)return [];
+  const ks=Object.keys(priceData.quotes).filter(liveSym).sort();
+  return BENCHES.filter(b=>ks.includes(b)).concat(ks.filter(k=>!BENCHES.includes(k)));
+}
+function nyParts(ms){
+  const o={};new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"})
+    .formatToParts(new Date(ms)).forEach(p=>{o[p.type]=p.value;});
+  return {date:o.year+"-"+o.month+"-"+o.day,wd:o.weekday,hm:parseInt(o.hour,10)*60+parseInt(o.minute,10)};
+}
+function usMarketOpen(){const p=nyParts(Date.now());return !["Sat","Sun"].includes(p.wd)&&p.hm>=9*60+30&&p.hm<16*60;}
+function liveApply(t){
+  const L=liveQ[t],q=priceData&&priceData.quotes?priceData.quotes[t]:null;
+  if(!L||!q)return;
+  q.price=L.c;if(L.pc)q.prevClose=L.pc;if(L.dp!=null)q.changePct=Math.round(L.dp*100)/100;q.live=L.t;
+  const h=q.hist;if(!h||!h.c||!h.d||h.c.length!==h.d.length||!h.d.length)return;
+  const day=nyParts(L.t*1000).date,last=h.d[h.d.length-1],n=h.c.length;
+  if(day===last){h.c[n-1]=L.c;}
+  else if(day>last){
+    // yeni günü ancak önceki kapanış dosyadaki son kapanışla örtüşüyorsa ekle; arada eksik gün varsa geçmişe dokunma
+    if(L.pc&&h.c[n-1]&&Math.abs(L.pc/h.c[n-1]-1)<0.003){h.d.push(day);h.c.push(L.c);}
+  }
+}
+function liveApplyAll(){Object.keys(liveQ).forEach(liveApply);}
+function liveStamp(){if(!liveLast)return "";const d=new Date(liveLast);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");}
+async function liveFetch(t,key){
+  const r=await fetch("https://finnhub.io/api/v1/quote?symbol="+encodeURIComponent(t)+"&token="+encodeURIComponent(key),{cache:"no-store"});
+  if(r.status===401)return {err:"key"};
+  if(r.status===429)return {err:"limit"};
+  if(r.status===403)return {err:"nosym"};
+  if(!r.ok)return {err:"http"};
+  const j=await r.json();
+  if(!j||!(j.c>0)||!j.t)return {err:"nosym"};
+  return {q:{c:j.c,pc:j.pc,dp:j.dp,t:j.t}};
+}
+function liveRenderMaybe(force){
+  if(!liveDirty)return;
+  if(!force&&Date.now()-liveLastRender<LIVE_RENDER_MS)return;
+  if(ui.openForm||document.querySelector(".modal:not([hidden])"))return;   // açık form ya da panel varken ekranı yeniden çizme
+  liveDirty=false;liveLastRender=Date.now();render(true);
+}
+function liveSchedule(ms){clearTimeout(liveTimer);liveTimer=setTimeout(liveTick,ms);}
+async function liveTick(){
+  liveTimer=null;
+  if(!liveKey||IN_FRAME)return;
+  if(document.visibilityState==="hidden"){return;}            // arka planda istek atma; görünür olunca devam eder
+  const list=liveList();
+  if(!list.length){liveSchedule(5000);return;}
+  // piyasa kapalıyken bir tam tur yeterli (kapanış fiyatları değişmez); saatte bir yeniden bakar
+  if(!usMarketOpen()&&liveCycleAt&&Date.now()-liveCycleAt<60*60e3){liveRenderMaybe(true);liveSchedule(10*60e3);return;}
+  if(liveIdx>=list.length)liveIdx=0;
+  const t=list[liveIdx];
+  let res;try{res=await liveFetch(t,liveKey);}catch(e){res={err:"net"};}
+  if(res.err==="key"){liveErr="Finnhub anahtarı geçersiz";renderSrcBar();flash(liveErr+"; canlı fiyat durdu");return;}
+  if(res.err==="limit"){liveErr="Finnhub istek sınırı, 1 dk bekleniyor";renderSrcBar();liveSchedule(60e3);return;}
+  if(res.err==="net"){liveErr="Finnhub'a ulaşılamadı";renderSrcBar();liveSchedule(30e3);return;}
+  if(res.err==="nosym")liveBad.add(t);
+  if(res.q){liveQ[t]=res.q;liveApply(t);liveDirty=true;liveLast=Date.now();if(liveErr){liveErr="";renderSrcBar();}}
+  if(res.err!=="nosym")liveIdx++;        // listeden düşen sembolde sıra kaymasın
+  if(liveIdx>=list.length-(res.err==="nosym"?1:0)){liveIdx=0;liveCycleAt=Date.now();liveRenderMaybe(true);}
+  else liveRenderMaybe(false);
+  liveSchedule(LIVE_GAP);
+}
+function liveStart(){if(liveKey&&!IN_FRAME&&!liveTimer)liveSchedule(1500);}
+function liveStop(){clearTimeout(liveTimer);liveTimer=null;}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){liveStart();}else{liveRenderMaybe(true);liveStop();}});
+async function setLiveKey(){
+  const t=prompt("Finnhub API anahtarı (yalnızca bu cihazda saklanır; boş bırakırsan canlı fiyat kapanır):","");
+  if(t===null)return;
+  const k=t.trim();
+  if(!k){liveStop();liveKey="";try{localStorage.removeItem(LIVE_KEY);}catch(e){}liveErr="";flash("Canlı fiyat kapatıldı");renderSrcBar();return;}
+  flash("Anahtar deneniyor…");
+  let res;try{res=await liveFetch("SPY",k);}catch(e){res={err:"net"};}
+  if(res.err==="key"){flash("Finnhub anahtarı geçersiz");return;}
+  if(res.err==="net"||res.err==="http"){flash("Finnhub'a ulaşılamadı, anahtar kaydedilmedi");return;}
+  liveKey=k;try{localStorage.setItem(LIVE_KEY,k);}catch(e){}
+  liveErr="";liveIdx=0;liveCycleAt=0;liveStop();liveStart();
+  flash("Canlı fiyat açıldı");renderSrcBar();
+}
+function liveStatusHtml(){
+  if(!liveKey)return "";
+  if(liveErr)return `<span class="srcsep"></span><span class="pxstat" style="color:var(--down,#e5484d)">${esc(liveErr)}</span>`;
+  const s=liveStamp();
+  return `<span class="srcsep"></span><span class="pxstat"><span class="sdot on"></span> Canlı fiyat${s?": "+esc(s):" başlıyor…"} · Finnhub</span>`;
+}
 /* ---------- startup ---------- */
 async function init(){
   state=loadLocal();              // önce yereldeki son kopyayı göster (anında)
@@ -4569,6 +4668,7 @@ async function init(){
     else if(!ghToken){viewerState="fail";ghSetAuth(tok,"guest");}
   }
   render(true);
+  liveStart();               // Finnhub anahtarı bu cihazda kayıtlıysa canlı fiyat katmanı başlar
   if(!IN_FRAME && ghReady()){
     try{await ghLoadData();await ghLoadPrice();await ghLoadNews();await ghLoadRegime();await ghLoadRegimeChart();await ghLoadTarama();await ghLoadAkis();await ghLoadShort();await ghLoadOption();await ghLoadNotes();startGitPoll();render(true);}
     catch(e){flash("Veri bağlantısı kurulamadı");}
