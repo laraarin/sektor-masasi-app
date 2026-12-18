@@ -6,6 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Prizma: ABD piyasalarında sektör rotasyonu, tematik hisse takibi, fon akışı, açığa satış ve opsiyon konumlanması için analiz terminali." />
 <meta name="theme-color" content="#0E1318" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-title" content="Prizma" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1318'/%3E%3Cpath d='M16 5l11 11-11 11L5 16z' fill='%23E0A33A'/%3E%3C/svg%3E" />
 <style>
   :root{
@@ -4531,4 +4537,10 @@ async function init(){
   }
 }
 init();
+</script>
+<script>
+/* Telefona uygulama olarak kurulum (PWA): service worker kaydı. Çerçeve içinde ve https dışında (yerel dosya) çalışmaz. */
+if("serviceWorker" in navigator&&window.top===window.self&&location.protocol==="https:"){
+  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
+}
 </script>
