@@ -957,7 +957,6 @@
 <div class="tape" aria-hidden="true"><div class="tape-track" id="tape"></div></div>
 <div class="stats" id="stats"></div>
 <div class="rotation" id="rotation"></div>
-<div class="rotation" id="rankChange" hidden></div>
 <div class="filterbar" id="filterbar"></div>
 
 <div class="viewer-empty" id="viewerEmpty"></div>
@@ -2722,7 +2721,7 @@ let rotBase=localStorage.getItem("sm-rotbase")||"mutlak";   // kıyas: mutlak | 
 const ROT_WINDOWS=[["1G",1],["1H",5],["1A",21],["AB","AB"]]; // işlem günü: son gün / ~1 hafta / ~1 ay · AB = ay başından beri (takvim)
 const ROT_WIN_LBL={"1G":"1 Gün","1H":"1 Hafta","1A":"1 Ay","AB":"Ay Başından"};
 const BENCHES=["SPY","QQQ","IWM"];
-let rotView=localStorage.getItem("sm-rotview")||"list"; if(rotView!=="list"&&rotView!=="heat")rotView="list";      // list | heat (Kadran/Zaman kaldırıldı)
+let rotView=localStorage.getItem("sm-rotview")||"list"; if(!["list","heat","rank"].includes(rotView))rotView="list";      // list | heat | rank (Kadran/Zaman kaldırıldı)
 let rrgBench=localStorage.getItem("sm-rrgbench")||"SPY";     // RRG kadranı benchmark'ı
 let bumpMetric=localStorage.getItem("sm-bumpmetric")||"rank";// zaman çizgisi ölçütü: rank | ret
 // Ay başından beri (MTD): son kapanış / önceki ayın son işlem günü kapanışı − 1.
@@ -3160,8 +3159,8 @@ function wireHeatHover(cv){
 function renderRotation(){
   const el=document.getElementById("rotation");if(!el)return;
   if(!priceData||!priceData.quotes){el.innerHTML="";return;}             // fiyat verisi yoksa gizle
-  const views=[["list","Liste"],["heat","Isı"]];
-  const viewToggle=`<span class="rot-view">${views.map(v=>`<button class="rotview ${rotView===v[0]?'on':''}" data-rv="${v[0]}" title="${v[0]==='list'?'Sıralı getiri listesi':(v[0]==='rrg'?'Rotasyon kadranı — göreli güç × momentum':'Sıralamanın zaman içindeki hareketi')}">${v[1]}</button>`).join("")}</span>`;
+  const views=[["list","Liste"],["heat","Isı"],["rank","Sıralama"]];
+  const viewToggle=`<span class="rot-view">${views.map(v=>`<button class="rotview ${rotView===v[0]?'on':''}" data-rv="${v[0]}" title="${v[0]==='list'?'Sıralı getiri listesi':(v[0]==='heat'?'Günlük sıra ısı şeridi':'Sıralamanın 1 gün · 1 hafta · 1 ay içindeki değişimi')}">${v[1]}</button>`).join("")}</span>`;
   let ctrls="",body="",heatHD=null;
   if(rotView==="list"){
     const days=(ROT_WINDOWS.find(w=>w[0]===rotationWin)||ROT_WINDOWS[1])[1];
@@ -3222,6 +3221,9 @@ function renderRotation(){
           <div class="rrg-note">Sektörler saat yönünde döner: İyileşiyor → Öncüler → Zayıflıyor → Geride. Nokta = bugün, kuyruk son ~${RRG_TAIL} hafta. Benchmark: ${esc(rrgBench)}.</div></div></div>`;
       }
     }
+  }else if(rotView==="rank"){
+    ctrls=rankCtrlsHtml();
+    if(rotationOpen)body=rankBodyHtml();
   }else if(rotView==="bump"){
     ctrls=`<span class="rot-klabel">Ölçüt</span><span class="rot-win">${[["rank","Sıra"],["ret","1H getiri"]].map(m=>`<button class="rotwin ${bumpMetric===m[0]?'on':''}" data-bm="${m[0]}">${m[1]}</button>`).join("")}</span>`;
     if(rotationOpen){
@@ -3262,6 +3264,8 @@ function renderRotation(){
   }else if(rotView==="rrg"){
     el.querySelectorAll(".rotwin[data-rrgb]").forEach(b=>b.onclick=()=>{rrgBench=b.dataset.rrgb;localStorage.setItem("sm-rrgbench",rrgBench);renderRotation();});
     const cv=document.getElementById("rrgCanvas");if(cv){const R=rrgSeries();if(R.series&&R.series.length)drawRRG(cv,R.series);}
+  }else if(rotView==="rank"){
+    wireRank(el);
   }else if(rotView==="bump"){
     el.querySelectorAll(".rotwin[data-bm]").forEach(b=>b.onclick=()=>{bumpMetric=b.dataset.bm;localStorage.setItem("sm-bumpmetric",bumpMetric);renderRotation();});
     const cv=document.getElementById("bumpCanvas");if(cv){const B=bumpSeries();if(B&&B.n>=2)drawBump(cv,B,bumpMetric);}
@@ -3277,7 +3281,6 @@ function renderRotation(){
 const RANK_WINDOWS=[["1G",[1,0],"1 gün"],["1H",[5,4,3,2,1,0],"1 hafta"],["1A",[21,15,10,5,0],"1 ay"]];
 let rankWin=localStorage.getItem("sm-rankwin")||"1H"; if(!RANK_WINDOWS.some(w=>w[0]===rankWin))rankWin="1H";
 let rankBasis=localStorage.getItem("sm-rankbasis")==="3a"?"3a":"ytd";
-let rankOpen=localStorage.getItem("sm-rankopen")!=="0";
 let rankSel=null, rankLastW=0;
 function rankChangeData(){
   const H=heatData(rankBasis);if(!H||H.dispLen<2)return null;
@@ -3328,40 +3331,35 @@ function rankSvg(R,W){
   });
   return s+`</svg>`;
 }
-function renderRankChange(){
-  const el=document.getElementById("rankChange");if(!el)return;
-  if(!priceData||!priceData.quotes||!state.sectors||!state.sectors.length){el.innerHTML="";el.hidden=true;return;}
-  el.hidden=false;
+// Sektör Rotasyonu bölümündeki "Sıralama" görünümü: kontroller, gövde ve çizim
+function rankCtrlsHtml(){
   const winBtns=RANK_WINDOWS.map(w=>`<button class="rotwin ${rankWin===w[0]?'on':''}" data-rkw="${w[0]}">${w[2]}</button>`).join("");
   const basisBtns=[["ytd","YTD"],["3a","3A mom."]].map(b=>`<button class="rotview ${rankBasis===b[0]?'on':''}" data-rkb="${b[0]}" title="${b[0]==='ytd'?'Sıra: yıl başından bugüne getiri':'Sıra: 3 aylık momentum'}">${b[1]}</button>`).join("");
-  const ctrls=`<span class="rot-win">${winBtns}</span><span class="rot-klabel">Sıra ölçütü</span><span class="rot-view">${basisBtns}</span>`;
-  let body="";
-  if(rankOpen){
-    const R=rankChangeData();
-    if(!R)body=`<div class="rrg-empty">Sıralama için yeterli fiyat geçmişi yok — verileri güncelle.</div>`;
-    else if(R.short)body=`<div class="rrg-empty">${rankBasis==="ytd"?"Yılın ilk günlerinde YTD sırası için yeterli gün yok; 3A mom. ölçütünü dene.":"Bu pencere için yeterli fiyat geçmişi yok."}</div>`;
-    else{
-      const up=R.rows.filter(r=>r.d>0).sort((a,b)=>b.d-a.d)[0],dn=R.rows.filter(r=>r.d<0).sort((a,b)=>a.d-b.d)[0];
-      const sum=[up?`en çok yükselen <b class="up">${esc(rankShortName(up.name))} +${up.d}</b>`:"",dn?`en çok düşen <b class="down">${esc(rankShortName(dn.name))} −${Math.abs(dn.d)}</b>`:""].filter(Boolean).join(" · ");
-      body=`<div class="rrg-note" style="margin-bottom:6px">${sum?sum+" · ":""}${fDay(R.dates[0])} → ${fDay(R.dates[R.dates.length-1])}${R.full?"":" (geçmiş kısa, pencere kısaltıldı)"}</div>
-        <div class="rk-wrap" id="rkWrap"></div>
-        <div class="rrg-note" style="margin:4px 0 12px">Her gün sektörler eşit ağırlıklı ${rankBasis==="ytd"?"yıl başından o güne kadarki getiriye (YTD)":"3 aylık momentuma"} göre kendi aralarında sıralanır, 1 = lider · yeşil = sırası yükseldi, kırmızı = düştü · Fark = ilk sütundaki sıra − bugünkü sıra · bir çizgiye dokun → öne çıkar</div>`;
-    }
-  }
-  el.innerHTML=`<div class="rot-head"><span class="rot-title">Sıralama Değişimi</span>${rankOpen?ctrls:""}<span class="rot-spacer"></span><button class="rot-toggle">${rankOpen?"gizle ▾":"göster ▸"}</button></div>`+body;
-  const tg=el.querySelector(".rot-toggle");if(tg)tg.onclick=()=>{rankOpen=!rankOpen;localStorage.setItem("sm-rankopen",rankOpen?"1":"0");renderRankChange();};
-  el.querySelectorAll("[data-rkw]").forEach(b=>b.onclick=()=>{rankWin=b.dataset.rkw;localStorage.setItem("sm-rankwin",rankWin);renderRankChange();});
-  el.querySelectorAll("[data-rkb]").forEach(b=>b.onclick=()=>{rankBasis=b.dataset.rkb;localStorage.setItem("sm-rankbasis",rankBasis);renderRankChange();});
-  const wrap=document.getElementById("rkWrap");
-  if(wrap){
-    const R=rankChangeData();const W=Math.max(320,Math.floor(wrap.clientWidth||el.clientWidth||600));rankLastW=W;
-    wrap.innerHTML=rankSvg(R,W);
-    wrap.querySelectorAll(".rk-g").forEach(g=>g.onclick=()=>{const k=g.dataset.rk;rankSel=(rankSel===k)?null:k;
-      const svg=wrap.querySelector(".rk-svg");svg.classList.toggle("sel",!!rankSel);
-      wrap.querySelectorAll(".rk-g").forEach(x=>x.classList.toggle("on",x.dataset.rk===rankSel));});
-  }
+  return `<span class="rot-win">${winBtns}</span><span class="rot-klabel">Sıra ölçütü</span><span class="rot-view">${basisBtns}</span>`;
 }
-window.addEventListener("resize",()=>{clearTimeout(renderRankChange._t);renderRankChange._t=setTimeout(()=>{const w=document.getElementById("rkWrap");if(w&&Math.abs(Math.floor(w.clientWidth)-rankLastW)>8)renderRankChange();},200);});
+function rankBodyHtml(){
+  const R=rankChangeData();
+  if(!R)return `<div class="rrg-empty">Sıralama için yeterli fiyat geçmişi yok — verileri güncelle.</div>`;
+  if(R.short)return `<div class="rrg-empty">${rankBasis==="ytd"?"Yılın ilk günlerinde YTD sırası için yeterli gün yok; 3A mom. ölçütünü dene.":"Bu pencere için yeterli fiyat geçmişi yok."}</div>`;
+  const up=R.rows.filter(r=>r.d>0).sort((a,b)=>b.d-a.d)[0],dn=R.rows.filter(r=>r.d<0).sort((a,b)=>a.d-b.d)[0];
+  const sum=[up?`en çok yükselen <b class="up">${esc(rankShortName(up.name))} +${up.d}</b>`:"",dn?`en çok düşen <b class="down">${esc(rankShortName(dn.name))} −${Math.abs(dn.d)}</b>`:""].filter(Boolean).join(" · ");
+  return `<div class="rrg-note" style="margin-bottom:6px">${sum?sum+" · ":""}${fDay(R.dates[0])} → ${fDay(R.dates[R.dates.length-1])}${R.full?"":" (geçmiş kısa, pencere kısaltıldı)"}</div>
+    <div class="rk-wrap" id="rkWrap"></div>
+    <div class="rrg-note" style="margin:4px 0 12px">Her gün sektörler eşit ağırlıklı ${rankBasis==="ytd"?"yıl başından o güne kadarki getiriye (YTD)":"3 aylık momentuma"} göre kendi aralarında sıralanır, 1 = lider · yeşil = sırası yükseldi, kırmızı = düştü · Fark = ilk sütundaki sıra − bugünkü sıra · bir çizgiye dokun → öne çıkar</div>`;
+}
+function wireRank(el){
+  el.querySelectorAll("[data-rkw]").forEach(b=>b.onclick=()=>{rankWin=b.dataset.rkw;localStorage.setItem("sm-rankwin",rankWin);renderRotation();});
+  el.querySelectorAll("[data-rkb]").forEach(b=>b.onclick=()=>{rankBasis=b.dataset.rkb;localStorage.setItem("sm-rankbasis",rankBasis);renderRotation();});
+  const wrap=document.getElementById("rkWrap");
+  if(!wrap)return;
+  const R=rankChangeData();if(!R||R.short)return;
+  const W=Math.max(320,Math.floor(wrap.clientWidth||el.clientWidth||600));rankLastW=W;
+  wrap.innerHTML=rankSvg(R,W);
+  wrap.querySelectorAll(".rk-g").forEach(g=>g.onclick=()=>{const k=g.dataset.rk;rankSel=(rankSel===k)?null:k;
+    const svg=wrap.querySelector(".rk-svg");svg.classList.toggle("sel",!!rankSel);
+    wrap.querySelectorAll(".rk-g").forEach(x=>x.classList.toggle("on",x.dataset.rk===rankSel));});
+}
+window.addEventListener("resize",()=>{clearTimeout(wireRank._t);wireRank._t=setTimeout(()=>{const w=document.getElementById("rkWrap");if(rotView==="rank"&&w&&Math.abs(Math.floor(w.clientWidth)-rankLastW)>8)renderRotation();},200);});
 
 const REGIME_NAMES_TR=["Risk-On","Nötr","Risk-Off"];
 function fmtClock(t){try{const d=new Date(t);if(isNaN(d))return "";return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");}catch(e){return "";}}
@@ -3435,7 +3433,7 @@ function renderRiskBadge(){
   }
   el.hidden=false;
 }
-function render(fromRemote){renderSrcBar();renderRiskBadge();renderStats();renderRotation();renderRankChange();renderFilter();renderTape();renderGrid();drawSparklines();wireEditForms();
+function render(fromRemote){renderSrcBar();renderRiskBadge();renderStats();renderRotation();renderFilter();renderTape();renderGrid();drawSparklines();wireEditForms();
   if(!document.getElementById("newsModal").hidden)renderNews();
   if(!document.getElementById("reportsModal").hidden&&!reportForm)renderReports();
   if(!fromRemote)scheduleWrite();}
