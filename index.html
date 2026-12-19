@@ -384,6 +384,20 @@
   /* zaman çizgisi (bump) */
   .bump-wrap{padding:4px 0 14px;overflow-x:auto}
   .bump-canvas{width:100%;min-width:560px;height:auto;border:1px solid var(--line-cool);border-radius:12px;background:rgba(0,0,0,.18)}
+  /* sıralama değişimi (slope) */
+  .rk-wrap{padding:2px 0 4px;overflow:hidden}
+  .rk-svg{display:block;font-family:var(--sans)}
+  .rk-grid{stroke:var(--line-cool);stroke-width:1}
+  .rk-hd{fill:var(--faint);font-family:var(--mono);font-size:10.5px}
+  .rk-t{fill:var(--muted)}.rk-n{font-weight:650}
+  .rk-f{font-family:var(--mono);fill:var(--faint)}
+  .rk-l{fill:none;stroke:var(--faint);stroke-width:1.6;opacity:.55}
+  .rk-d{fill:var(--faint)}
+  .rk-g{cursor:pointer}
+  .rk-g.up .rk-l{stroke:var(--good);opacity:.9}.rk-g.up .rk-d{fill:var(--good)}.rk-g.up .rk-t,.rk-g.up .rk-f{fill:var(--good)}
+  .rk-g.down .rk-l{stroke:var(--bad);opacity:.9}.rk-g.down .rk-d{fill:var(--bad)}.rk-g.down .rk-t,.rk-g.down .rk-f{fill:var(--bad)}
+  .rk-g:hover .rk-l{stroke-width:3;opacity:1}
+  .rk-svg.sel .rk-g{opacity:.22}.rk-svg.sel .rk-g.on{opacity:1}.rk-svg.sel .rk-g.on .rk-l{stroke-width:3.2;opacity:1}
   /* momentum ısı-şeridi (heatmap) */
   .heat-wrap{padding:4px 0 14px;overflow-x:auto}
   .heat-wrap{position:relative}
@@ -943,6 +957,7 @@
 <div class="tape" aria-hidden="true"><div class="tape-track" id="tape"></div></div>
 <div class="stats" id="stats"></div>
 <div class="rotation" id="rotation"></div>
+<div class="rotation" id="rankChange" hidden></div>
 <div class="filterbar" id="filterbar"></div>
 
 <div class="viewer-empty" id="viewerEmpty"></div>
@@ -2993,9 +3008,9 @@ function heatColor(v){
   const c=heatRGB(Math.max(0,Math.min(1,v)));return `rgb(${c[0]},${c[1]},${c[2]})`;
 }
 function heatGradientCss(){return "linear-gradient(90deg,"+heatStops().map(s=>`rgb(${s[1].join(",")}) ${Math.round(s[0]*100)}%`).join(",")+")";}
-function heatData(){
+function heatData(mode){
   const D=refDates();if(!D||D.length<12)return null;
-  const ytd=heatMode==="ytd";
+  const ytd=(mode||heatMode)==="ytd";
   let EXT,OFF;
   if(ytd){   // baz = önceki yılın son kapanışı (geçmiş oraya uzanmıyorsa eldeki ilk gün)
     const y0=D[D.length-1].slice(0,4)+"-01-01";let bi=0;
@@ -3255,6 +3270,99 @@ function renderRotation(){
   }
 }
 
+/* ===== Sıralama Değişimi (slope / bump) — sektörlerin sırası 1 gün · 1 hafta · 1 ay içinde nasıl değişti =====
+   Sıra, Isı-şeridiyle aynı motordan gelir (heatData): her gün sektörler eşit ağırlıklı endekslerinin
+   YTD getirisine (ya da 3 aylık momentumuna) göre kendi aralarında sıralanır, 1 = lider.
+   Burada yumuşatma yok; her sütun o günün ham sırasıdır. Fark = ilk sütundaki sıra − bugünkü sıra (artı = yükseldi). */
+const RANK_WINDOWS=[["1G",[1,0],"1 gün"],["1H",[5,4,3,2,1,0],"1 hafta"],["1A",[21,15,10,5,0],"1 ay"]];
+let rankWin=localStorage.getItem("sm-rankwin")||"1H"; if(!RANK_WINDOWS.some(w=>w[0]===rankWin))rankWin="1H";
+let rankBasis=localStorage.getItem("sm-rankbasis")==="3a"?"3a":"ytd";
+let rankOpen=localStorage.getItem("sm-rankopen")!=="0";
+let rankSel=null, rankLastW=0;
+function rankChangeData(){
+  const H=heatData(rankBasis);if(!H||H.dispLen<2)return null;
+  const last=H.dispLen-1,offs=(RANK_WINDOWS.find(w=>w[0]===rankWin)||RANK_WINDOWS[1])[1];
+  const cols=offs.filter(o=>last-o>=0).map(o=>last-o);
+  if(cols.length<2)return {short:true};
+  const c0=cols[0],cl=cols[cols.length-1];
+  const rows=H.rows.map(r=>({name:r.name,ranks:cols.map(c=>r.rank[c]),
+      d:(r.rank[c0]!=null&&r.rank[cl]!=null)?r.rank[c0]-r.rank[cl]:null}))
+    .filter(r=>r.ranks[r.ranks.length-1]!=null);
+  const maxR=Math.max(1,...cols.map(c=>H.cnt[c]||0));
+  return {rows,cols,dates:cols.map(c=>H.dates[c]),maxR,full:cols.length===offs.length};
+}
+function rankShortName(n){return n.replace(/\s*\([^)]*\)\s*/g," ").replace(/\s+/g," ").trim();}
+function rankFit(s,maxPx,px){const cap=Math.max(4,Math.floor(maxPx/(px*0.56)));return s.length>cap?s.slice(0,cap-1)+"…":s;}
+function rankSvg(R,W){
+  const narrow=W<560,fs=narrow?11.5:12,rowH=narrow?23:24,padT=30,padB=8;
+  const H=padT+R.maxR*rowH+padB;
+  const farkW=34,leftW=narrow?30:Math.min(300,Math.round(W*0.3));
+  const chartW=narrow?Math.max(80,Math.round(W*0.27)):Math.min(380,Math.round(W*0.3));
+  const x0=leftW+6,x1=x0+chartW,lx=x1+8,rightMax=Math.min(W-farkW-lx-6,narrow?9999:360),fx=Math.min(W-2,lx+rightMax+farkW);
+  const n=R.cols.length,xs=R.cols.map((_,i)=>x0+8+(n===1?0:i*(chartW-16)/(n-1)));
+  const Y=r=>padT+(r-0.5)*rowH;
+  let s=`<svg class="rk-svg${rankSel?' sel':''}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sektör sıralama değişimi">`;
+  xs.forEach((x,i)=>{s+=`<line class="rk-grid" x1="${x}" y1="${padT-6}" x2="${x}" y2="${H-padB}"/>`;
+    // dar ekranda yalnız ilk ve son tarih yazılır (sütunlar üst üste binmesin)
+    if(narrow&&n>2&&i>0&&i<n-1)return;
+    const anc=narrow&&n>2?(i===0?"start":"end"):"middle",tx=narrow&&n>2?(i===0?x-4:x+4):x;
+    s+=`<text class="rk-hd" x="${tx}" y="${padT-12}" text-anchor="${anc}">${esc(fDay(R.dates[i]))}</text>`;});
+  s+=`<text class="rk-hd" x="${fx}" y="${padT-12}" text-anchor="end">Fark</text>`;
+  R.rows.forEach((r,k)=>{
+    const cls=r.d==null?"flat":(r.d>0?"up":(r.d<0?"down":"flat"));
+    const pts=[];r.ranks.forEach((rk,i)=>{if(rk!=null)pts.push([xs[i],Y(rk)]);});
+    const rf=r.ranks[0],rl=r.ranks[r.ranks.length-1];
+    const nmR=rankFit(narrow?rankShortName(r.name):r.name,rightMax-26,fs);
+    const nmL=rankFit(r.name,leftW-28,fs);
+    s+=`<g class="rk-g ${cls}${rankSel===r.name?' on':''}" data-rk="${esc(r.name)}"><title>${esc(r.name)}: ${r.ranks.map(v=>v==null?"—":v).join(" → ")}</title>`;
+    s+=`<polyline class="rk-l" points="${pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}"/>`;
+    pts.forEach(p=>{s+=`<circle class="rk-d" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.6"/>`;});
+    if(rf!=null){const yf=(Y(rf)+4).toFixed(1);
+      s+=`<text class="rk-t rk-n" x="${x0-4}" y="${yf}" text-anchor="end" font-size="${fs}">${rf}</text>`;
+      if(!narrow)s+=`<text class="rk-t" x="${x0-26}" y="${yf}" text-anchor="end" font-size="${fs}">${esc(nmL)}</text>`;}
+    const yl=(Y(rl)+4).toFixed(1);
+    s+=`<text class="rk-t rk-n" x="${lx+18}" y="${yl}" text-anchor="end" font-size="${fs}">${rl}</text>`;
+    s+=`<text class="rk-t" x="${lx+24}" y="${yl}" font-size="${fs}">${esc(nmR)}</text>`;
+    s+=`<text class="rk-f" x="${fx}" y="${yl}" text-anchor="end" font-size="${fs}">${r.d==null?"—":(r.d>0?"+"+r.d:(r.d<0?"−"+Math.abs(r.d):"0"))}</text>`;
+    s+=`</g>`;
+  });
+  return s+`</svg>`;
+}
+function renderRankChange(){
+  const el=document.getElementById("rankChange");if(!el)return;
+  if(!priceData||!priceData.quotes||!state.sectors||!state.sectors.length){el.innerHTML="";el.hidden=true;return;}
+  el.hidden=false;
+  const winBtns=RANK_WINDOWS.map(w=>`<button class="rotwin ${rankWin===w[0]?'on':''}" data-rkw="${w[0]}">${w[2]}</button>`).join("");
+  const basisBtns=[["ytd","YTD"],["3a","3A mom."]].map(b=>`<button class="rotview ${rankBasis===b[0]?'on':''}" data-rkb="${b[0]}" title="${b[0]==='ytd'?'Sıra: yıl başından bugüne getiri':'Sıra: 3 aylık momentum'}">${b[1]}</button>`).join("");
+  const ctrls=`<span class="rot-win">${winBtns}</span><span class="rot-klabel">Sıra ölçütü</span><span class="rot-view">${basisBtns}</span>`;
+  let body="";
+  if(rankOpen){
+    const R=rankChangeData();
+    if(!R)body=`<div class="rrg-empty">Sıralama için yeterli fiyat geçmişi yok — verileri güncelle.</div>`;
+    else if(R.short)body=`<div class="rrg-empty">${rankBasis==="ytd"?"Yılın ilk günlerinde YTD sırası için yeterli gün yok; 3A mom. ölçütünü dene.":"Bu pencere için yeterli fiyat geçmişi yok."}</div>`;
+    else{
+      const up=R.rows.filter(r=>r.d>0).sort((a,b)=>b.d-a.d)[0],dn=R.rows.filter(r=>r.d<0).sort((a,b)=>a.d-b.d)[0];
+      const sum=[up?`en çok yükselen <b class="up">${esc(rankShortName(up.name))} +${up.d}</b>`:"",dn?`en çok düşen <b class="down">${esc(rankShortName(dn.name))} −${Math.abs(dn.d)}</b>`:""].filter(Boolean).join(" · ");
+      body=`<div class="rrg-note" style="margin-bottom:6px">${sum?sum+" · ":""}${fDay(R.dates[0])} → ${fDay(R.dates[R.dates.length-1])}${R.full?"":" (geçmiş kısa, pencere kısaltıldı)"}</div>
+        <div class="rk-wrap" id="rkWrap"></div>
+        <div class="rrg-note" style="margin:4px 0 12px">Her gün sektörler eşit ağırlıklı ${rankBasis==="ytd"?"yıl başından o güne kadarki getiriye (YTD)":"3 aylık momentuma"} göre kendi aralarında sıralanır, 1 = lider · yeşil = sırası yükseldi, kırmızı = düştü · Fark = ilk sütundaki sıra − bugünkü sıra · bir çizgiye dokun → öne çıkar</div>`;
+    }
+  }
+  el.innerHTML=`<div class="rot-head"><span class="rot-title">Sıralama Değişimi</span>${rankOpen?ctrls:""}<span class="rot-spacer"></span><button class="rot-toggle">${rankOpen?"gizle ▾":"göster ▸"}</button></div>`+body;
+  const tg=el.querySelector(".rot-toggle");if(tg)tg.onclick=()=>{rankOpen=!rankOpen;localStorage.setItem("sm-rankopen",rankOpen?"1":"0");renderRankChange();};
+  el.querySelectorAll("[data-rkw]").forEach(b=>b.onclick=()=>{rankWin=b.dataset.rkw;localStorage.setItem("sm-rankwin",rankWin);renderRankChange();});
+  el.querySelectorAll("[data-rkb]").forEach(b=>b.onclick=()=>{rankBasis=b.dataset.rkb;localStorage.setItem("sm-rankbasis",rankBasis);renderRankChange();});
+  const wrap=document.getElementById("rkWrap");
+  if(wrap){
+    const R=rankChangeData();const W=Math.max(320,Math.floor(wrap.clientWidth||el.clientWidth||600));rankLastW=W;
+    wrap.innerHTML=rankSvg(R,W);
+    wrap.querySelectorAll(".rk-g").forEach(g=>g.onclick=()=>{const k=g.dataset.rk;rankSel=(rankSel===k)?null:k;
+      const svg=wrap.querySelector(".rk-svg");svg.classList.toggle("sel",!!rankSel);
+      wrap.querySelectorAll(".rk-g").forEach(x=>x.classList.toggle("on",x.dataset.rk===rankSel));});
+  }
+}
+window.addEventListener("resize",()=>{clearTimeout(renderRankChange._t);renderRankChange._t=setTimeout(()=>{const w=document.getElementById("rkWrap");if(w&&Math.abs(Math.floor(w.clientWidth)-rankLastW)>8)renderRankChange();},200);});
+
 const REGIME_NAMES_TR=["Risk-On","Nötr","Risk-Off"];
 function fmtClock(t){try{const d=new Date(t);if(isNaN(d))return "";return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");}catch(e){return "";}}
 // Canlı (gün içi) Risk İştahı paneli — rozet penceresinin üst kısmı
@@ -3327,7 +3435,7 @@ function renderRiskBadge(){
   }
   el.hidden=false;
 }
-function render(fromRemote){renderSrcBar();renderRiskBadge();renderStats();renderRotation();renderFilter();renderTape();renderGrid();drawSparklines();wireEditForms();
+function render(fromRemote){renderSrcBar();renderRiskBadge();renderStats();renderRotation();renderRankChange();renderFilter();renderTape();renderGrid();drawSparklines();wireEditForms();
   if(!document.getElementById("newsModal").hidden)renderNews();
   if(!document.getElementById("reportsModal").hidden&&!reportForm)renderReports();
   if(!fromRemote)scheduleWrite();}
