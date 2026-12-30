@@ -1095,6 +1095,15 @@
   <div class="opt-body" id="komBody"></div>
 </div>
 
+<div class="modal" id="komDet" hidden style="z-index:95">
+  <div class="modal-bg" data-close="komd"></div>
+  <div class="modal-card big" style="width:min(1080px,96vw);max-height:92vh">
+    <button class="modal-x" data-close="komd" title="Kapat">✕</button>
+    <div id="komDetBody" lang="tr"></div>
+  </div>
+</div>
+<div class="kom-ip" id="komIp" hidden></div>
+
 <style>
 body.viewer #komBtn{display:none !important}
 .kom-ctl{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;margin:12px 0 10px}
@@ -1136,6 +1145,55 @@ table.kom .bos{color:var(--faint)}
 .kom-frm textarea{min-height:52px;resize:vertical}
 .kom-frm .w{margin-top:10px}
 .kom-frm .act{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.kom-lej{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--muted);margin:4px 0 12px}
+.kom-lej span{display:inline-flex;align-items:center;gap:6px}
+.kom-lej i{width:18px;height:0;border-top:2px solid var(--accent-2)}
+.kom-lej i.l0{border-color:var(--faint)}.kom-lej i.l2{border-top:2px dashed var(--accent)}
+.kom-lej svg{width:12px;height:12px}
+.kom-kutular{display:grid;gap:14px;grid-auto-flow:dense}
+.kom-kutu{border:1px solid var(--line-cool);border-radius:10px;background:var(--surface);padding:10px 12px 12px;min-width:0}
+.kom-kutu header{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.kom-kutu h4{margin:0;font-size:14px;color:var(--text);flex:1 1 auto}
+.kom-kutu .kom-ck{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6}
+.kom-kutu .kom-ck a{color:var(--text)}
+.kom-kartlar{display:grid;gap:10px}
+.kom-kart{border:1px solid var(--line);border-radius:8px;background:var(--ground);padding:8px 9px;min-width:0;cursor:pointer}
+.kom-kart:hover,.kom-kart:focus-visible{border-color:var(--accent-2);outline:none}
+.kom-kart .ks{display:flex;gap:7px;align-items:baseline;font-size:13px}
+.kom-kart .ks .ad{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:11.5px}
+.kom-kart .ks .g{font-weight:700;white-space:nowrap}
+.kom-kart .ka{font-size:11.5px;color:var(--muted);line-height:1.5}
+.kom-kart svg,.kom-buyuk svg{display:block;width:100%;height:auto;margin:4px 0;touch-action:pan-y}
+.kom-yok{font-size:12px;color:var(--faint);padding:34px 0;text-align:center}
+svg .kg-f,svg .kg-d,svg .kg-m{fill:none;stroke-linejoin:round}
+svg .kg-f{stroke:var(--accent-2);stroke-width:1.8}
+svg .kg-d{stroke:var(--faint);stroke-width:1.1}
+svg .kg-m{stroke:var(--accent);stroke-width:1.4;stroke-dasharray:4 3}
+svg .kg-al{fill:var(--good);stroke:var(--ground);stroke-width:1}
+svg .kg-sa{fill:var(--bad);stroke:var(--ground);stroke-width:1}
+svg .kg-iz{stroke:var(--line-cool);stroke-width:.7}
+svg .kg-c{stroke:var(--muted);stroke-width:.8}
+svg[data-kg] text{font-size:9px;fill:var(--muted);font-family:var(--sans)}
+.kom-buyuk svg text{font-size:11px}
+#komDetBody{overflow:auto;flex:1;min-height:0;width:100%}
+.kom-bar+.kom-bar{margin-top:10px}
+.kom-bar{display:grid;padding:4px 6px 12px}
+.kom-bar .kb{padding:0 6px;min-width:0}
+.kom-bar .kc{position:relative}
+.kom-bar .kc i{position:absolute;left:18%;right:18%}
+.kom-bar .kc i.p{background:var(--good);border-radius:4px 4px 0 0}
+.kom-bar .kc i.n{background:var(--bad);border-radius:0 0 4px 4px}
+.kom-bar .kc b{position:absolute;left:0;right:0;text-align:center;font-size:12.5px;font-variant-numeric:tabular-nums}
+.kom-bar .kc u{position:absolute;left:-6px;right:-6px;border-top:1px solid var(--muted)}
+.kom-bar .kn{font-size:12px;font-weight:600;line-height:1.3;min-height:48px;text-align:center;overflow-wrap:anywhere}
+.kom-bar ul{list-style:none;margin:6px 0 0;padding:6px 0 0;border-top:1px solid var(--line)}
+.kom-bar li{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;line-height:1.65;cursor:pointer;font-variant-numeric:tabular-nums}
+.kom-bar li:hover{background:var(--surface-2)}
+.kom-bar li>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kom-bar li.ck>span:first-child{color:var(--faint)}
+.kom-det{margin:18px 0}.kom-det summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.kom-ip{position:fixed;z-index:99;pointer-events:none;background:var(--surface-2);border:1px solid var(--line-cool);border-radius:7px;padding:7px 10px;font-size:12px;line-height:1.5;color:var(--text);max-width:260px}
+.kom-ip[hidden]{display:none}
 @media(max-width:700px){.opt-body{padding:4px 10px 24px}table.kom td .ad{display:none}}
 </style>
 
@@ -1513,7 +1571,7 @@ async function writeNow(){
 }
 /* ================= GitHub canlı senkron ================= */
 const GH={user:"laraarin",repo:"sektor-masasi",pubRepo:"prizma-veri",   // pubRepo: ziyaretçilerin okuduğu herkese açık kopya (yayin-esitle iş akışı günceller)
-  branch:"main",dataFile:"sektor-masasi-veri.json",priceFile:"piyasa-verileri.json",newsFile:"haberler.json",regimeFile:"rejim.json",canliFile:"rejim-canli.json",regimeChartFile:"rejim_spx.png",fonFile:"fon_portfoy.json",taramaFile:"sektor-tarama.json",akisFile:"sektor_akis.json",quantFile:"quant.json",raporFiles:{BV1:"bv1-rapor.json",BVD:"bvd-rapor.json"},trHisseFile:"tr-hisse-verileri.json",shortFile:"short-interest.json",optionFile:"option-screening.json",sepetFile:"rotasyon-sepet.json",notesFile:"grafik-notlari.json",komiteFonFile:"komite-fon.json",kararFile:"komite-kararlari.json"};
+  branch:"main",dataFile:"sektor-masasi-veri.json",priceFile:"piyasa-verileri.json",newsFile:"haberler.json",regimeFile:"rejim.json",canliFile:"rejim-canli.json",regimeChartFile:"rejim_spx.png",fonFile:"fon_portfoy.json",taramaFile:"sektor-tarama.json",akisFile:"sektor_akis.json",quantFile:"quant.json",raporFiles:{BV1:"bv1-rapor.json",BVD:"bvd-rapor.json"},trHisseFile:"tr-hisse-verileri.json",shortFile:"short-interest.json",optionFile:"option-screening.json",sepetFile:"rotasyon-sepet.json",notesFile:"grafik-notlari.json",komiteFonFile:"komite-fon.json",komiteHisseFile:"komite-hisse.json",kararFile:"komite-kararlari.json"};
 let ghToken=localStorage.getItem("sm-gh-token")||"";
 // Rol: admin = özel veri deposuna erişen yönetici anahtarı · guest = yalnızca yayın kopyasını okuyan (süreli) misafir anahtarı
 let ghRole=ghToken?(localStorage.getItem("sm-gh-role")==="guest"?"guest":"admin"):"";
@@ -4680,12 +4738,13 @@ document.getElementById("optBtn").onclick=openOpt;
 document.getElementById("optSearch").oninput=e=>{optQ=e.target.value;renderOpt();};
 document.querySelectorAll('[data-close="opt"]').forEach(el=>el.onclick=closeOpt);
 document.querySelectorAll('[data-close="optd"]').forEach(el=>el.onclick=closeOptDetail);
-/* ================= Komite (komite-fon.json · komite-kararlari.json) =================
+/* ================= Komite (komite-fon.json · komite-hisse.json · komite-kararlari.json) =================
    Tematik fonların pozisyonları, günlük ağırlık değişimi, sektör dağılımı ve komite kararları.
    Veri yalnızca özel depoda durur ve yalnızca yönetici anahtarıyla okunur; tarayıcıya kaydedilmez.
    Bu dosya herkese açıktır: buraya pozisyon, karar ya da örnek veri yazmayın. */
+let komHis=null, komHisCommit=null;
 let komData=null, komCommit=null, komKarar=null, komKararCommit=null, komErr="", komBusy=false;
-const kom={tab:"poz",fon:"ALL",per:"1g",q:"",sort:null,form:null};
+const kom={tab:"poz",fon:"ALL",per:"1g",don:"hep",tablo:false,q:"",sort:null,form:null};
 const KOM_TABS=[["poz","Pozisyonlar"],["deg","Ağırlık değişimi"],["sek","Sektör dağılımı"],["kar","Kararlar"]];
 const KOM_PER=[["1g","Önceki rapor"],["1h","1 hafta"],["1a","1 ay"],["3a","3 ay"]];
 const KOM_ISLEM=["Al","Artır","Azalt","Sat","Koru","İzle"];
@@ -4693,13 +4752,17 @@ const KOM_DURUM=["Açık","Uygulandı","İptal","Kapandı"];
 
 async function komLoad(){
   if(!ghReady())return;
-  const r=await ghApi("/contents/"+GH.komiteFonFile+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders({Accept:"application/vnd.github.raw"}),cache:"no-store"});
-  if(r.status===404)komErr="Fon verisi henüz oluşmadı. fon-portfoy-uret.py bir kez çalışınca burada görünür.";
-  else if(!r.ok)komErr="Fon verisi okunamadı ("+r.status+").";
-  else{const d=JSON.parse(await r.text());if(d&&d.fon){komData=d;komErr="";}}
-  komCommit=await ghLatestCommit(GH.komiteFonFile);
-  try{const g=await komFetchKarar();komKarar=g.data;}catch(e){komKarar=null;}
-  komKararCommit=await ghLatestCommit(GH.kararFile);
+  // sürüm içerikten önce okunur: arada güncelleme gelirse bir sonraki yoklama yakalar
+  const cf=await ghLatestCommit(GH.komiteFonFile),ch=await ghLatestCommit(GH.komiteHisseFile),ck=await ghLatestCommit(GH.kararFile);
+  const oku=f=>ghApi("/contents/"+f+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders({Accept:"application/vnd.github.raw"}),cache:"no-store"});
+  if(!komData||cf!==komCommit){
+    const r=await oku(GH.komiteFonFile);
+    if(r.status===404)komErr="Fon verisi henüz oluşmadı. fon-portfoy-uret.py bir kez çalışınca burada görünür.";
+    else if(!r.ok)komErr="Fon verisi okunamadı ("+r.status+").";
+    else{const d=JSON.parse(await r.text());if(d&&d.fon){komData=d;komErr="";komCommit=cf;}}
+  }
+  if(!komHis||ch!==komHisCommit){try{const r=await oku(GH.komiteHisseFile);if(r.ok){const d=JSON.parse(await r.text());if(d&&d.hisse){komHis=d;komHisCommit=ch;}}}catch(e){}}
+  if(!komKarar||ck!==komKararCommit){try{const g=await komFetchKarar();komKarar=g.data;komKararCommit=ck;}catch(e){}}
 }
 async function komFetchKarar(){
   const r=await ghApi("/contents/"+GH.kararFile+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders(),cache:"no-store"});
@@ -4728,13 +4791,13 @@ async function komSave(degistir,mesaj){
 }
 async function komPoll(){
   if(!komData)return;
-  const acik=!document.getElementById("komSheet").hidden;
-  const c=await ghLatestCommit(GH.komiteFonFile),k=await ghLatestCommit(GH.kararFile);
-  if((c&&c!==komCommit)||(k&&k!==komKararCommit)){await komLoad();if(acik&&!kom.form)renderKom();}
+  const a=[komCommit,komHisCommit,komKararCommit].join();await komLoad();
+  if(a!==[komCommit,komHisCommit,komKararCommit].join()&&!document.getElementById("komSheet").hidden&&!kom.form)renderKom();
 }
 function openKom(){
   document.getElementById("komSheet").hidden=false;renderKom();
-  if(!komData)komLoad().catch(e=>{komErr="Fon verisi okunamadı: "+e.message;}).then(()=>{if(!document.getElementById("komSheet").hidden)renderKom();});
+  if(komData)komPoll().catch(()=>{});
+  else komLoad().catch(e=>{komErr="Fon verisi okunamadı: "+e.message;}).then(()=>{if(!document.getElementById("komSheet").hidden)renderKom();});
 }
 function closeKom(){document.getElementById("komSheet").hidden=true;}
 
@@ -4790,12 +4853,16 @@ function renderKom(){
   const keep=body.scrollTop,ax=document.activeElement&&document.activeElement.id==="komQ"?document.activeElement.selectionStart:null;
   body.innerHTML=({poz:komPozHtml,deg:komDegHtml,sek:komSekHtml,kar:komKarHtml})[kom.tab]();
   komWire(body);body.scrollTop=keep;
+  if(kom.tab==="poz"&&komHis)komGrafikHover(body);
   if(ax!=null){const q=document.getElementById("komQ");if(q){q.focus();q.setSelectionRange(ax,ax);}}
 }
 function komWire(b){
   b.querySelectorAll("[data-kf]").forEach(x=>x.onclick=()=>{kom.fon=x.dataset.kf;kom.sort=null;renderKom();});
   b.querySelectorAll("[data-kp]").forEach(x=>x.onclick=()=>{kom.per=x.dataset.kp;renderKom();});
   b.querySelectorAll("[data-ks]").forEach(x=>x.onclick=()=>{const k=x.dataset.ks;kom.sort=(kom.sort&&kom.sort.k===k)?{k,d:-kom.sort.d}:{k,d:k==="ad"||k==="sek"?1:-1};renderKom();});
+  b.querySelectorAll("[data-kdn]").forEach(x=>x.onclick=()=>{kom.don=x.dataset.kdn;renderKom();});
+  b.querySelectorAll("[data-kh]").forEach(x=>{x.onclick=e=>{e.preventDefault();komDetay(x.dataset.kh);};x.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();komDetay(x.dataset.kh);}};});
+  const tb=b.querySelector("#komTablo");if(tb&&komHis)tb.ontoggle=()=>{kom.tablo=tb.open;};
   const q=b.querySelector("#komQ");if(q)q.oninput=()=>{kom.q=q.value;renderKom();};
   komWireKar(b);
 }
@@ -4814,24 +4881,7 @@ function komBazNot(){
   const y=komFonlar().filter(f=>{const F=komData.fon[f];return !F.ftd[F.gun.length-1];});
   return "Ağırlıklar fon toplam değerine göredir."+(y.length?` ${y.join(", ")} için son günün fon toplam değeri gelmedi, bu fonlarda pozisyonların toplamı kullanıldı.`:"");
 }
-function komOzetHtml(){
-  let h=`<div class="kom-wrap"><table class="kom"><thead><tr><th class="l">Fon</th><th>Pozisyon tarihi</th><th>Fon toplamı (mn TL)</th><th>Hisse</th><th>En büyük 5</th><th>Kıyas günü</th><th>Pay fiyatı</th><th>Dolaşımdaki pay</th></tr></thead><tbody>`;
-  for(const f of komFonlar()){
-    const F=komData.fon[f],n=F.gun.length-1,j=komKiyasIdx(F),B=komBaz(F,n);
-    const his=F.kiymet.filter(komHisse).reduce((s,k)=>s+k.tl[n],0)/B[n]*100;
-    const b5=F.kiymet.map(k=>k.tl[n]).sort((a,b)=>b-a).slice(0,5).reduce((s,x)=>s+x,0)/B[n]*100;
-    const dg=(A)=>j>=0&&A[n]&&A[j]?(A[n]/A[j]-1)*100:null,p=dg(F.fiyat),q=dg(F.pay);
-    h+=`<tr class="sec${kom.fon===f?" on":""}" data-kf="${kom.fon===f?"ALL":f}"><td class="l"><b>${f}</b></td><td>${fDate(F.gun[n])}</td><td>${komMn(B[n])}${F.ftd[n]?"":" <span class=\"bos\">pozisyon</span>"}</td><td>${fPct(his,1)}</td><td>${fPct(b5,1)}</td><td>${j>=0?fDate(F.gun[j]):"—"}</td><td>${p==null?'<span class="bos">—</span>':`<span class="${p>=0?"kom-up":"kom-dn"}">${komYz(p,1)}</span>`}</td><td>${komYz(q,1)}</td></tr>`;
-  }
-  return h+"</tbody></table></div>";
-}
 function komAra(k){const q=kom.q.trim().toLocaleLowerCase("tr");return !q||(k.kod+" "+k.ad+" "+komGrup(k)+" "+k.id+" "+(k.p&&typeof srName==="function"?srName(k.p):"")).toLocaleLowerCase("tr").includes(q);}
-function komPozHtml(){
-  let h=`<div class="kom-ctl">${komFonChips()}${komPerChips()}<div class="search"><span>⌕</span><input id="komQ" type="text" placeholder="Kıymet veya sektör ara" aria-label="Kıymet veya sektör ara" value="${esc(kom.q)}"></div></div>${komUyarilar()}`;
-  h+=komOzetHtml();
-  h+=kom.fon==="ALL"?komMatrisHtml():komFonHtml(kom.fon);
-  return h+`<p class="kom-not">${esc(komBazNot())} Aynı kıymetin satırları toplanır; bekleyen satışlar ve ayrılan karşılıklar düşülmüştür. * işaretli sektör Prizma'nın sektör listesinde yok, önerilen eşlemedir.</p>`;
-}
 function komMatrisHtml(){
   const fs=komFonlar(),m={};
   fs.forEach(f=>{const F=komData.fon[f],n=F.gun.length-1,B=komBaz(F,n);
@@ -4894,6 +4944,149 @@ function komSekHtml(){
     <div class="kom-wrap"><table class="kom">${bas("Sektör")}<tbody>${H.map(satir).join("")}${top(H,"Hisse toplamı")}</tbody></table></div>
     <div class="kom-h">Hisse dışı</div><div class="kom-wrap"><table class="kom">${bas("Tür")}<tbody>${D.map(satir).join("")}${top(D,"Hisse dışı toplam")}</tbody></table></div>
     <p class="kom-not">Soldaki sayı ağırlık, yanındaki işaretli sayı seçilen döneme göre puan farkı. Başka fonların içine bakılmaz: örneğin BVV payı, BVV'nin sektörlerine dağıtılmaz. * içinde Prizma'nın sektör listesinde olmayan ve önerilen eşlemeyle konmuş hisse var. ${esc(komBazNot())}</p>`;
+}
+
+/* ---- Pozisyonlar: sektör kutuları, hisse grafikleri, sektör kazançları (komite-hisse.json) ----
+   Olay kodları: O kayıt başında elde · G ilk giriş · A artırma · S azaltma · C çıkış
+   [gün sırası, kod, adet farkı, fiyat, işlem sonrası ortalama maliyet, işlem sonrası adet] */
+const KOM_DON=[["1a","1 ay"],["3a","3 ay"],["hep",""]];
+const KOM_OLAY={O:"Kayıt başında elde",G:"Giriş",A:"Artırma",S:"Azaltma",C:"Çıkış"};
+function komGrupH(h){return h.sek||(h.tur==="Yabancı BYF"?"Yabancı borsa yatırım fonları":h.tur);}
+function komPara(v){return v===undefined||v===null?"—":fNum(v,Math.abs(v)>=1000?0:Math.abs(v)>=1?2:4);}
+function komKar(v,b){return `<span class="${v>0?"kom-up":v<0?"kom-dn":"bos"}">${Math.abs(v)<5000?fNum(0,2):fSgn(v/1e6,2)}${b?" mn TL":""}</span>`;}
+function komDonBas(){   // dönemin ilk gün sırası; kazanç bu günden SONRAKİ günlerde birikir
+  const G=komHis.gun;if(kom.don==="hep")return 0;
+  const d=komKay(G[G.length-1],kom.don);let k=0;for(let i=0;i<G.length&&G[i]<=d;i++)k=i;return k;
+}
+// Seçili fonlardaki aynı hisseyi tek pozisyonda toplar.
+function komTopla(id,fs){
+  const h=komHis.hisse[id],N=komHis.gun.length,r={id,h,n:0,tl:0,mt:0,mn:0,f:null,kz:0,ol:[],fon:[],ad:new Float64Array(N),ma:new Float64Array(N)},b0=komDonBas();
+  for(const f of fs){
+    const o=(komHis.fon[f]||{})[id];if(!o)continue;
+    r.fon.push(f);
+    if(o.n){r.n+=o.n;r.tl+=o.tl;r.f=o.f;r.mn+=o.n;r.mt+=o.n*o.m;}
+    if(o.kz)for(let i=Math.max(0,b0+1-o.k0);i<o.kz.length;i++)r.kz+=o.kz[i];
+    o.ol.forEach((e,x)=>{r.ol.push({i:e[0],t:e[1],dn:e[2],p:e[3],m:e[4],n:e[5],al:e[6],f});
+      const son=x+1<o.ol.length?o.ol[x+1][0]:N;for(let i=e[0];i<son;i++){r.ad[i]+=e[5];r.ma[i]+=e[5]*e[4];}});
+  }
+  r.ol.sort((a,b)=>a.i-b.i);r.m=r.mn?r.mt/r.mn:null;
+  r.g=r.m>0&&r.f?(r.f/r.m-1)*100:null;
+  return r;
+}
+// Fiyat serisi: Prizma'daki günlük kapanışlar; yoksa Misyon'un fon değerleme fiyatları.
+function komSeri(id){
+  const h=komHis.hisse[id],b=komHis.gun[0],x=h.p&&histOf(h.p);
+  if(x&&x.d&&x.d.length>20&&(x.d[0]<=b||!komHis.seri[id])){let k=0;while(k<x.d.length&&x.d[k]<b)k++;return {d:x.d.slice(k),c:x.c.slice(k),k:"Prizma"};}
+  const s=komHis.seri[id];return s?{d:s[0].map(i=>komHis.gun[i]),c:s[1],k:"Misyon"}:{d:[],c:[],k:""};
+}
+// Bir günün olaylarını birleştirir; fonlar aynı gün aynı yönde işlem yaptıysa tek işaret olur.
+function komIsaret(r,b0){
+  const m={};r.ol.forEach(e=>{if(e.t==="O"||e.i<b0)return;const al=e.dn>0,k=e.i+(al?"a":"s"),x=m[k]||(m[k]={i:e.i,al,dn:0,tp:0,ev:[]});x.dn+=e.dn;x.tp+=e.dn*e.p;x.ev.push(e);});
+  return Object.values(m).map(x=>{const once=x.i?r.ad[x.i-1]:0;x.p=x.tp/x.dn;x.gir=x.al&&!once;x.cik=!x.al&&!r.ad[x.i];x.oran=once?Math.abs(x.dn)/once*100:100;return x;});
+}
+function komSvg(r,W,H,buyuk){
+  const G=komHis.gun,b0=komDonBas(),t0=Date.parse(G[b0]),S=komSeri(r.id),P=[];
+  S.d.forEach((d,i)=>{const t=Date.parse(d);if(t>=t0&&S.c[i]!=null)P.push([t,S.c[i],d]);});
+  if(P.length<2)return `<div class="kom-yok">Bu dönemde fiyat verisi yok</div>`;
+  const I=komIsaret(r,b0).filter(x=>x.al||x.cik||x.oran>=5),t1=Math.max(P[P.length-1][0],Date.parse(G[G.length-1]));
+  const M=[];for(let i=b0;i<G.length;i++)if(r.ad[i]>0&&r.ma[i]>0)M.push([Date.parse(G[i]),r.ma[i]/r.ad[i],i]);
+  let lo=Infinity,hi=-Infinity;P.forEach(p=>{lo=Math.min(lo,p[1]);hi=Math.max(hi,p[1]);});M.forEach(p=>{lo=Math.min(lo,p[1]);hi=Math.max(hi,p[1]);});I.forEach(p=>{lo=Math.min(lo,p.p);hi=Math.max(hi,p.p);});
+  const L=buyuk?56:6,R=6,T=10,B=16,pay=(hi-lo)*0.06||1;lo-=pay;hi+=pay;
+  const X=t=>L+(t-t0)/(t1-t0||1)*(W-L-R),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B),q=v=>v.toFixed(1);
+  // elde tutulan aralıklar koyu, diğerleri soluk
+  const elde=d=>{let k=-1;for(let a=0,b=G.length-1;a<=b;){const m=(a+b)>>1;if(G[m]<=d){k=m;a=m+1;}else b=m-1;}return k>=0&&r.ad[k]>0;};
+  let yol=[["",false]];P.forEach((p,i)=>{const e=elde(p[2]);const s=q(X(p[0]))+" "+q(Y(p[1]));if(!i)yol=[["M"+s,e]];else{const z=yol[yol.length-1];if(z[1]===e)z[0]+="L"+s;else{z[0]+="L"+s;yol.push(["M"+s,e]);}}});
+  let mal="",onc=null;M.forEach(p=>{const x=q(X(p[0])),y=q(Y(p[1]));mal+=onc&&p[2]===onc[2]+1?`H${x}V${y}`:`M${x} ${y}`;onc=p;});
+  let s=`<svg viewBox="0 0 ${W} ${H}" data-kg="${esc(r.id)}" role="img" aria-label="${esc(r.h.kod)} fiyatı, ortalama maliyet ve işlemler">`;
+  if(buyuk){const h=(hi-lo)/5,k=Math.pow(10,Math.floor(Math.log10(h))),a=[1,2,2.5,5,10].find(m=>m*k>=h)*k;for(let v=Math.ceil(lo/a)*a;v<=hi;v+=a){s+=`<line x1="${L}" x2="${W-R}" y1="${q(Y(v))}" y2="${q(Y(v))}" class="kg-iz"/><text x="${L-6}" y="${q(Y(v)+4)}" text-anchor="end">${fNum(v,a<0.1?2:a<1?1:0)}</text>`;}}
+  const AYS=[];{const d=new Date(t0);d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+1);while(+d<t1){AYS.push(+d);d.setUTCMonth(d.getUTCMonth()+1);}}
+  const ad=Math.ceil(AYS.length/(buyuk?12:4));AYS.forEach((t,i)=>{if(i%ad||X(t)>W-22)return;s+=`<line x1="${q(X(t))}" x2="${q(X(t))}" y1="${T}" y2="${H-B}" class="kg-iz"/><text x="${q(X(t)+2)}" y="${H-4}">${AYLAR[new Date(t).getUTCMonth()]}</text>`;});
+  if(!AYS.length||kom.don==="1a")s+=`<text x="${L}" y="${H-4}">${fDay(G[b0])}</text>`;
+  yol.forEach(y=>{s+=`<path d="${y[0]}" class="${y[1]?"kg-f":"kg-d"}"/>`;});
+  if(mal)s+=`<path d="${mal}" class="kg-m"/>`;
+  const z=buyuk?1.35:1;
+  I.forEach(x=>{const a=X(Date.parse(G[x.i])),b=Y(x.p);
+    if(x.gir)s+=`<circle cx="${q(a)}" cy="${q(b)}" r="${4.2*z}" class="kg-al"/>`;
+    else if(x.al)s+=`<path d="M${q(a)} ${q(b-4.6*z)}l${4.6*z} ${8*z}h${-9.2*z}z" class="kg-al"/>`;
+    else s+=`<path d="M${q(a)} ${q(b+4.6*z)}l${4.6*z} ${-8*z}h${-9.2*z}z" class="kg-sa"/>`;});
+  return s+`<line class="kg-c" y1="${T}" y2="${H-B}" x1="-9" x2="-9"/></svg>`;
+}
+function komOzetSatir(r){
+  const G=komHis.gun;let b=G.length-1;if(!r.ad[b])return "";
+  while(b>0&&r.ad[b-1]>0)b--;                      // eldeki pozisyonun başladığı gün
+  const gn=[...new Set(r.ol.filter(e=>e.dn>0&&e.t!=="O"&&e.i>b).map(e=>e.i))];
+  const bas=b?(r.ol.some(e=>e.i<b)?"Yeniden giriş ":"Giriş ")+fDate(G[b]):fDay(G[0])+" öncesinde alınmış";
+  return bas+(gn.length?` · ${gn.length} artırma, son ${fDay(G[gn[gn.length-1]])}`:"");
+}
+function komKart(r,top){
+  const h=r.h,ad=(h.p&&srName(h.p))||h.ad||"";
+  return `<div class="kom-kart" data-kh="${esc(r.id)}" tabindex="0" role="button" aria-label="${esc(h.kod)} ayrıntısı"><div class="ks"><b>${esc(h.kod)}</b><span class="ad">${esc(ad)}</span><span class="g">${r.g==null?'<span class="bos">maliyet yok</span>':`<span class="${r.g>=0?"kom-up":"kom-dn"}">${komYz(r.g,1)}</span>`}</span></div>
+    ${komSvg(r,250,112)}<div class="ka">Maliyet ${komPara(r.m||null)} · Son ${komPara(r.f)} ${esc(h.dvz)}</div><div class="ka">${top?fPct(r.tl/top*100,2)+" ağırlık":fNum(r.tl/1e6,2)+" mn TL"} · Kazanç ${komKar(r.kz,1)}</div><div class="ka">${esc(komOzetSatir(r))}</div></div>`;
+}
+function komFonTop(){   // tek fon seçiliyken ağırlığın paydası
+  if(kom.fon==="ALL")return null;const F=komData.fon[kom.fon],n=F.gun.length-1;return komBaz(F,n)[n];
+}
+function komPozHtml(){
+  let h=`<div class="kom-ctl">${komFonChips()}`;
+  if(!komHis)return h+`</div>${komUyarilar()}<p class="kom-not">Hisse grafikleri için veri henüz oluşmadı, bir sonraki günlük güncellemede gelecek.</p>${komTabloHtml(true)}`;
+  const G=komHis.gun,b0=komDonBas(),fs=kom.fon==="ALL"?komHis.fonlar:[kom.fon],top=komFonTop();
+  h+=`<div class="grp"><span class="lbl">Dönem</span>${KOM_DON.map(p=>`<button class="opt-chip${kom.don===p[0]?" on":""}" data-kdn="${p[0]}">${p[1]||fDay(G[0])+"'tan beri"}</button>`).join("")}</div><div class="search"><span>⌕</span><input id="komQ" type="text" placeholder="Hisse veya sektör ara" aria-label="Hisse veya sektör ara" value="${esc(kom.q)}"></div></div>${komUyarilar()}`;
+  const ids=[...new Set(fs.flatMap(f=>Object.keys(komHis.fon[f]||{})))],q=kom.q.trim().toLocaleLowerCase("tr"),S={};
+  ids.forEach(id=>{const r=komTopla(id,fs),g=komGrupH(r.h);
+    if(q&&!(r.h.kod+" "+r.h.ad+" "+(r.h.p?srName(r.h.p):"")+" "+g).toLocaleLowerCase("tr").includes(q))return;
+    let donem=r.n>0;for(let i=b0;!donem&&i<G.length;i++)donem=r.ad[i]>0;if(!donem)return;
+    const e=S[g]||(S[g]={ad:g,one:false,R:[],tl:0,kz:0});e.R.push(r);e.tl+=r.tl;e.kz+=r.kz;e.one=e.one||!!r.h.one&&r.n>0;});
+  const L=Object.values(S),kut=L.filter(e=>e.R.some(r=>r.n>0)).sort((a,b)=>b.tl-a.tl);
+  if(!L.length)return h+`<p class="kom-not">Aramaya uyan hisse yok.</p>`;
+  h+=`<div class="kom-lej"><span><i class="l1"></i>Fiyat, elde tutulurken</span><span><i class="l0"></i>Fiyat, elde değilken</span><span><i class="l2"></i>Ortalama maliyet</span><span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.2" class="kg-al"/></svg>Giriş</span><span><svg viewBox="0 0 12 12"><path d="M6 1.4l4.6 8h-9.2z" class="kg-al"/></svg>Artırma</span><span><svg viewBox="0 0 12 12"><path d="M6 10.6l4.6-8h-9.2z" class="kg-sa"/></svg>Azaltma (%5 ve üstü) ya da çıkış</span></div><p class="kom-not" style="margin-top:0">Hisse adının sağındaki yüzde, ortalama maliyete göre getiridir. Kazanç, seçilen dönemde TL olarak kazanılan ya da kaybedilen tutardır.</p>`;
+  const W=(document.getElementById("komBody").clientWidth||1800)-32,kol=Math.max(1,Math.floor((W+14)/264));
+  h+=`<div class="kom-kutular" style="grid-template-columns:repeat(${kol},minmax(0,1fr))">`+kut.map(e=>{
+    const el=e.R.filter(r=>r.n>0).sort((a,b)=>b.tl-a.tl),ck=e.R.filter(r=>!(r.n>0)).sort((a,b)=>b.kz-a.kz),s=Math.min(kol,el.length);
+    return `<section class="kom-kutu" style="grid-column:span ${s}"><header><h4>${esc(e.ad)}${e.one?" *":""}</h4><span>${top?fPct(e.tl/top*100,1):fNum(e.tl/1e6,1)+" mn TL"}</span><span>Kazanç ${komKar(e.kz,1)}</span></header><div class="kom-kartlar" style="grid-template-columns:repeat(${s},minmax(0,1fr))">${el.map(r=>komKart(r,top)).join("")}</div>${ck.length?`<div class="kom-ck">Dönem içinde çıkılan: ${ck.map(r=>`<a href="#" data-kh="${esc(r.id)}">${esc(r.h.kod)}</a> ${komKar(r.kz)}`).join(", ")}</div>`:""}</section>`;}).join("")+"</div>";
+  h+=komBarHtml(L);
+  h+=`<p class="kom-not">Getiri hissenin kendi para birimindedir. Kazanç; değer değişimini, kur farkını ve satışları içerir, temettü ve komisyon içermez. Ortalama maliyet Misyon raporundan gelir; alış fiyatı bu ortalamanın değişiminden hesaplanır. Raporda satış fiyatı yazmadığı için o günün değerleme fiyatı kullanılır. Kayıtlar ${fDate(G[0])} tarihinde başlıyor, daha önceki alışlar görünmez. * önerilen sektör eşlemesi.</p>`;
+  return h+komTabloHtml(false);
+}
+function komBarHtml(L){
+  // Sütunlar ekrana sığacak kadar yan yana, fazlası aynı ölçekle alt sıraya geçer
+  const S=[...L].sort((a,b)=>b.kz-a.kz),mx=Math.max(0,...S.map(e=>e.kz)),mn=Math.min(0,...S.map(e=>e.kz)),o=(mx-mn)||1,H=190,top=S.reduce((s,e)=>s+e.kz,0),G=komHis.gun;
+  const g=document.getElementById("komBody").clientWidth||1200,sig=Math.max(2,Math.floor((g-46)/112)),sr=Math.ceil(S.length/sig)||1,per=Math.ceil(S.length/sr)||1;
+  let h=`<div class="kom-h">Sektörlerin kazancı<small>${kom.fon==="ALL"?"beş fon toplamı":kom.fon}, ${fDay(G[komDonBas()])} – ${fDate(G[G.length-1])}, mn TL · toplam ${komKar(top,1)}</small></div><div class="kom-wrap">`;
+  for(let q=0;q<sr;q++){
+    const T=S.slice(q*per,(q+1)*per),ust=Math.max(0,...T.map(e=>e.kz))/o*H,alt=-Math.min(0,...T.map(e=>e.kz))/o*H;
+    h+=`<div class="kom-bar" style="grid-template-columns:repeat(${per},minmax(0,1fr))">`+
+    T.map(e=>{const y=Math.abs(e.kz)/o*H,p=e.kz>=0;return `<div class="kb"><div class="kc" style="height:${Math.round(ust+alt+(T.some(x=>x.kz<0)?52:32))}px"><i class="${p?"p":"n"}" style="top:${(20+(p?ust-y:ust)).toFixed(1)}px;height:${Math.max(1,y).toFixed(1)}px"></i><b style="top:${(p?20+ust-y-18:20+ust+y+3).toFixed(1)}px">${komKar(e.kz)}</b><u style="top:${(20+ust).toFixed(1)}px"></u></div><div class="kn">${esc(rankShortName(e.ad))}${e.one?" *":""}</div><ul>${[...e.R].sort((a,b)=>b.kz-a.kz).map(r=>`<li data-kh="${esc(r.id)}"${r.n>0?"":' class="ck" title="Dönem içinde çıkıldı"'}><span>${esc(r.h.kod)}</span>${komKar(r.kz)}</li>`).join("")}</ul></div>`;}).join("")+`</div>`;}
+  return h+`</div><p class="kom-not">${sr>1?"Bütün sıralar aynı ölçektedir. ":""}Her sütunun altındaki hisselerin toplamı sütunun değerini verir. Soluk yazılan hisselerden dönem içinde çıkıldı.</p>`;
+}
+function komTabloHtml(acik){
+  return `<details class="kom-det" id="komTablo"${acik||kom.tablo?" open":""}><summary>Bütün pozisyonlar, tablo olarak (nakit, fon ve borçlanma araçları dahil)</summary><div class="kom-ctl">${komPerChips()}</div>${kom.fon==="ALL"?komMatrisHtml():komFonHtml(kom.fon)}<p class="kom-not">${esc(komBazNot())} Aynı kıymetin satırları toplanır; bekleyen satışlar ve ayrılan karşılıklar düşülmüştür. * işaretli sektör Prizma'nın sektör listesinde yok, önerilen eşlemedir.</p></details>`;
+}
+function komDetay(id){
+  const fs=kom.fon==="ALL"?komHis.fonlar:[kom.fon],r=komTopla(id,fs),h=r.h,G=komHis.gun,b=document.getElementById("komDetBody");
+  b.innerHTML=`<div class="od-head"><span class="tk">${esc(h.kod)}</span><span class="nm">${esc((h.p&&srName(h.p))||h.ad||"")} · ${esc(komGrupH(h))}${h.one?" *":""}</span></div>
+    <p class="kom-not">${esc(r.fon.join(", "))} · ${r.n?`${fNum(r.n,0)} adet, ${fNum(r.tl/1e6,2)} mn TL · Maliyet ${komPara(r.m||null)}, son ${komPara(r.f)} ${esc(h.dvz)} · Getiri ${r.g==null?"—":komYz(r.g,1)}`:"Elde yok"} · Dönem kazancı ${komKar(r.kz,1)}</p>
+    <div class="kom-buyuk">${komSvg(r,980,340,true)}</div>
+    <div class="kom-wrap" style="margin-top:12px"><table class="kom"><thead><tr><th class="l">Tarih</th><th>Fon</th><th class="l">İşlem</th><th>Adet</th><th>Fiyat (${esc(h.dvz)})</th><th>Ortalama maliyet</th><th>Kalan adet</th></tr></thead><tbody>${[...r.ol].reverse().map(e=>`<tr><td class="l">${fDate(G[e.i])}</td><td>${e.f}</td><td class="l">${KOM_OLAY[e.t]}${e.al?`<span class="ad">son alış ${esc(fDate(e.al))}</span>`:""}</td><td>${e.t==="O"?"":fSgn(e.dn,0)}</td><td>${e.p==null?"—":komPara(e.p)}</td><td>${komPara(e.m||null)}</td><td>${fNum(e.n,0)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="kom-not">Alış fiyatı ortalama maliyetin değişiminden hesaplanır, satışta o günün değerleme fiyatı yazar.${h.bol?" Bölünme öncesi adet ve fiyatlar bugünkü paya çevrildi ("+h.bol.map(x=>fDate(x[0])+", 1'e "+fNum(x[1],Number.isInteger(x[1])?0:2)).join("; ")+").":""}</p>`;
+  document.getElementById("komDet").hidden=false;b.scrollTop=0;komGrafikHover(b);
+}
+// İmleç: en yakın günün fiyatı, maliyeti, adedi ve o günkü işlemler
+function komGrafikHover(kok){
+  const ip=document.getElementById("komIp");
+  kok.querySelectorAll("svg[data-kg]").forEach(s=>{
+    const fs=kom.fon==="ALL"?komHis.fonlar:[kom.fon],G=komHis.gun;let r=null,S=null;
+    s.onpointermove=e=>{
+      if(!r){r=komTopla(s.dataset.kg,fs);S=komSeri(s.dataset.kg);}
+      const k=s.getBoundingClientRect(),W=s.viewBox.baseVal.width,L=W>500?56:6,t0=Date.parse(G[komDonBas()]),t1=Math.max(Date.parse(S.d[S.d.length-1]),Date.parse(G[G.length-1]));
+      const x=(e.clientX-k.left)/k.width*W,t=t0+Math.min(1,Math.max(0,(x-L)/(W-L-6)))*(t1-t0);
+      let j=0;S.d.forEach((d,i)=>{if(Math.abs(Date.parse(d)-t)<Math.abs(Date.parse(S.d[j])-t))j=i;});
+      const d=S.d[j];let g=-1;for(let i=0;i<G.length&&G[i]<=d;i++)g=i;
+      const c=s.querySelector(".kg-c"),cx=L+(Date.parse(d)-t0)/(t1-t0)*(W-L-6);c.setAttribute("x1",cx);c.setAttribute("x2",cx);
+      const ev=r.ol.filter(o=>o.i===g&&G[g]===d&&o.t!=="O");
+      ip.innerHTML=`<b>${fDate(d)}</b><div>Fiyat ${komPara(S.c[j])} ${esc(r.h.dvz)}</div>${g>=0&&r.ad[g]>0?`<div>Maliyet ${komPara(r.ma[g]/r.ad[g]||null)}</div><div>${fNum(r.ad[g],0)} adet</div>`:"<div>Elde yok</div>"}${ev.map(o=>`<div>${o.f}: ${KOM_OLAY[o.t].toLocaleLowerCase("tr")} ${fSgn(o.dn,0)} adet, ${komPara(o.p)}</div>`).join("")}`;
+      ip.hidden=false;const w=ip.offsetWidth,hh=ip.offsetHeight;ip.style.left=Math.min(e.clientX+14,innerWidth-w-8)+"px";ip.style.top=(e.clientY+hh+20>innerHeight?e.clientY-hh-12:e.clientY+14)+"px";};
+    s.onpointerleave=()=>{ip.hidden=true;s.querySelector(".kg-c").setAttribute("x1",-9);s.querySelector(".kg-c").setAttribute("x2",-9);};
+  });
 }
 
 /* ---- kararlar ---- */
@@ -4982,7 +5175,9 @@ function komWireKar(b){
 }
 document.getElementById("komBtn").onclick=openKom;
 document.querySelectorAll('[data-close="kom"]').forEach(el=>el.onclick=closeKom);
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.getElementById("komSheet").hidden&&!kom.form)closeKom();});
+document.querySelectorAll('[data-close="komd"]').forEach(el=>el.onclick=()=>{document.getElementById("komDet").hidden=true;document.getElementById("komIp").hidden=true;});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape"||document.getElementById("komSheet").hidden)return;const d=document.getElementById("komDet");if(!d.hidden){d.hidden=true;document.getElementById("komIp").hidden=true;}else if(!kom.form)closeKom();});
+window.addEventListener("resize",()=>{clearTimeout(window._komRz);window._komRz=setTimeout(()=>{if(!document.getElementById("komSheet").hidden&&kom.tab==="poz"&&komData)renderKom();},200);});
 
 document.getElementById("riskBadge").onclick=openRegimeModal;
 // Temalar: koyu → açık → pastel (pastel = açık temanın üstüne data-skin="pastel")
