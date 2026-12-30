@@ -1182,6 +1182,7 @@ svg[data-kg] text{font-size:9px;fill:var(--muted);font-family:var(--sans)}
 .kom-bar .kc{position:relative}
 .kom-bar .kc i{position:absolute;left:18%;right:18%}
 .kom-bar .kc i.p{background:var(--good);border-radius:4px 4px 0 0}
+.kom-bar .kc i.w{background:var(--accent-2);border-radius:4px 4px 0 0}
 .kom-bar .kc i.n{background:var(--bad);border-radius:0 0 4px 4px}
 .kom-bar .kc b{position:absolute;left:0;right:0;text-align:center;font-size:12.5px;font-variant-numeric:tabular-nums}
 .kom-bar .kc u{position:absolute;left:-6px;right:-6px;border-top:1px solid var(--muted)}
@@ -5047,16 +5048,29 @@ function komPozHtml(){
   h+=`<p class="kom-not">Getiri hissenin kendi para birimindedir. Kazanç; değer değişimini, kur farkını ve satışları içerir, temettü ve komisyon içermez. Ortalama maliyet Misyon raporundan gelir; alış fiyatı bu ortalamanın değişiminden hesaplanır. Raporda satış fiyatı yazmadığı için o günün değerleme fiyatı kullanılır. Kayıtlar ${fDate(G[0])} tarihinde başlıyor, daha önceki alışlar görünmez. * önerilen sektör eşlemesi.</p>`;
   return h+komTabloHtml(false);
 }
-function komBarHtml(L){
-  // Sütunlar ekrana sığacak kadar yan yana, fazlası aynı ölçekle alt sıraya geçer
-  const S=[...L].sort((a,b)=>b.kz-a.kz),mx=Math.max(0,...S.map(e=>e.kz)),mn=Math.min(0,...S.map(e=>e.kz)),o=(mx-mn)||1,H=190,top=S.reduce((s,e)=>s+e.kz,0),G=komHis.gun;
-  const g=document.getElementById("komBody").clientWidth||1200,sig=Math.max(2,Math.floor((g-46)/112)),sr=Math.ceil(S.length/sig)||1,per=Math.ceil(S.length/sr)||1;
-  let h=`<div class="kom-h">Sektörlerin kazancı<small>${kom.fon==="ALL"?"beş fon toplamı":kom.fon}, ${fDay(G[komDonBas()])} – ${fDate(G[G.length-1])}, mn TL · toplam ${komKar(top,1)}</small></div><div class="kom-wrap">`;
+// Yan yana sütunlar ve altında hisseler. Ekrana sığmayan sektörler aynı ölçekle alt sıraya geçer.
+// v: değeri veren fonksiyon (sektör ya da hisse), yaz: değerin metni, sinif: sütun rengi, sat: listelenecek hisseler
+function komSutun(S,v,yaz,sinif,sat){
+  const mx=Math.max(0,...S.map(v)),mn=Math.min(0,...S.map(v)),o=(mx-mn)||1,H=190,g=document.getElementById("komBody").clientWidth||1200;
+  const sr=Math.ceil(S.length/Math.max(2,Math.floor((g-46)/112)))||1,per=Math.ceil(S.length/sr)||1;
+  let h='<div class="kom-wrap">';
   for(let q=0;q<sr;q++){
-    const T=S.slice(q*per,(q+1)*per),ust=Math.max(0,...T.map(e=>e.kz))/o*H,alt=-Math.min(0,...T.map(e=>e.kz))/o*H;
+    const T=S.slice(q*per,(q+1)*per),ust=Math.max(0,...T.map(v))/o*H,alt=-Math.min(0,...T.map(v))/o*H;
     h+=`<div class="kom-bar" style="grid-template-columns:repeat(${per},minmax(0,1fr))">`+
-    T.map(e=>{const y=Math.abs(e.kz)/o*H,p=e.kz>=0;return `<div class="kb"><div class="kc" style="height:${Math.round(ust+alt+(T.some(x=>x.kz<0)?52:32))}px"><i class="${p?"p":"n"}" style="top:${(20+(p?ust-y:ust)).toFixed(1)}px;height:${Math.max(1,y).toFixed(1)}px"></i><b style="top:${(p?20+ust-y-18:20+ust+y+3).toFixed(1)}px">${komKar(e.kz)}</b><u style="top:${(20+ust).toFixed(1)}px"></u></div><div class="kn">${esc(rankShortName(e.ad))}${e.one?" *":""}</div><ul>${[...e.R].sort((a,b)=>b.kz-a.kz).map(r=>`<li data-kh="${esc(r.id)}"${r.n>0?"":' class="ck" title="Dönem içinde çıkıldı"'}><span>${esc(r.h.kod)}</span>${komKar(r.kz)}</li>`).join("")}</ul></div>`;}).join("")+`</div>`;}
-  return h+`</div><p class="kom-not">${sr>1?"Bütün sıralar aynı ölçektedir. ":""}Her sütunun altındaki hisselerin toplamı sütunun değerini verir. Soluk yazılan hisselerden dönem içinde çıkıldı.</p>`;
+    T.map(e=>{const x=v(e),y=Math.abs(x)/o*H,p=x>=0;return `<div class="kb"><div class="kc" style="height:${Math.round(ust+alt+(T.some(z=>v(z)<0)?52:32))}px"><i class="${sinif(x)}" style="top:${(20+(p?ust-y:ust)).toFixed(1)}px;height:${(x?Math.max(1,y):0).toFixed(1)}px"></i><b style="top:${(p?20+ust-y-18:20+ust+y+3).toFixed(1)}px">${yaz(x)}</b><u style="top:${(20+ust).toFixed(1)}px"></u></div><div class="kn">${esc(rankShortName(e.ad))}${e.one?" *":""}</div><ul>${sat(e).sort((a,b)=>v(b)-v(a)).map(r=>`<li data-kh="${esc(r.id)}"${r.n>0?"":' class="ck" title="Dönem içinde çıkıldı"'}><span>${esc(r.h.kod)}</span>${yaz(v(r))}</li>`).join("")}</ul></div>`;}).join("")+"</div>";}
+  return {h:h+"</div>",sr};
+}
+function komBarHtml(L){
+  const S=[...L].sort((a,b)=>b.kz-a.kz),G=komHis.gun,top=S.reduce((s,e)=>s+e.kz,0),k=komSutun(S,e=>e.kz,x=>komKar(x),x=>x>=0?"p":"n",e=>[...e.R]);
+  return `<div class="kom-h">Sektörlerin kazancı<small>${kom.fon==="ALL"?"beş fon toplamı":kom.fon}, ${fDay(G[komDonBas()])} – ${fDate(G[G.length-1])}, mn TL · toplam ${komKar(top,1)}</small></div>${k.h}<p class="kom-not">${k.sr>1?"Bütün sıralar aynı ölçektedir. ":""}Her sütunun altındaki hisselerin toplamı sütunun değerini verir. Soluk yazılan hisselerden dönem içinde çıkıldı.</p>`+komAgirBar(S);
+}
+// Pozisyon tarihindeki ağırlıklar, kazanç grafiğiyle aynı sektör sırasında. Payda: seçili fonların toplam değeri.
+function komAgirBar(S){
+  const all=kom.fon==="ALL",fs=all?komHis.fonlar:[kom.fon],F=fs.map(f=>komData.fon[f]).filter(Boolean),B=F.reduce((s,x)=>{const n=x.gun.length-1;return s+komBaz(x,n)[n];},0);
+  if(!(B>0))return "";
+  const v=e=>e.tl/B*100,top=S.reduce((s,e)=>s+v(e),0),k=komSutun(S,v,x=>x?fPct(x,2):'<span class="bos">—</span>',()=>"w",e=>e.R.filter(r=>r.n>0));
+  const g=[...new Set(F.map(x=>x.gun[x.gun.length-1]))].sort(),gt=g.length>1?fDay(g[0])+" – "+fDate(g[g.length-1]):fDate(g[0]);
+  return `<div class="kom-h">Sektörlerin ağırlığı<small>${all?"beş fonun toplam değerine göre":kom.fon+" fon toplam değerine göre"}, ${gt} · toplam ${fPct(top,2)}${kom.q.trim()?"":` · kalan ${fPct(100-top,2)} nakit, fon, borçlanma aracı ve diğerleri`}</small></div>${k.h}<p class="kom-not">Sektörler kazanç grafiğiyle aynı sırada. Kazanç seçilen döneme, ağırlık pozisyon tarihine aittir. Dönem içinde tamamen çıkılan sektörde ağırlık yoktur.</p>`;
 }
 function komTabloHtml(acik){
   return `<details class="kom-det" id="komTablo"${acik||kom.tablo?" open":""}><summary>Bütün pozisyonlar, tablo olarak (nakit, fon ve borçlanma araçları dahil)</summary><div class="kom-ctl">${komPerChips()}</div>${kom.fon==="ALL"?komMatrisHtml():komFonHtml(kom.fon)}<p class="kom-not">${esc(komBazNot())} Aynı kıymetin satırları toplanır; bekleyen satışlar ve ayrılan karşılıklar düşülmüştür. * işaretli sektör Prizma'nın sektör listesinde yok, önerilen eşlemedir.</p></details>`;
