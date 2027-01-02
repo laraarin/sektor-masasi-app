@@ -947,6 +947,7 @@
     <button class="btn primary" id="shortBtn" title="Açığa satış pozisyonları: azalan/artan, kadran ve sektörel görünüm">Açığa Satış</button>
     <button class="btn primary" id="optBtn" title="Opsiyon konumlanması (P/C açık pozisyon, IV/skew, max pain), sahiplik ve içeriden işlemler · ABD hisseleri">Opsiyonlar</button>
     <button class="btn primary" id="komBtn" title="Yatırım komitesi: tematik fonların pozisyonları, ağırlık değişimi, sektör dağılımı ve kararlar">Komite</button>
+    <button class="btn primary" id="bmBtn" title="Fon karşılaştırma ölçütleri: bileşenler, üye hisseler, fonda olanlar ve ölçüte göre ağırlık farkı">Benchmark</button>
     <button class="btn" id="exportBtn" title="Verinin yedeğini indir">Yedek al</button>
     <button class="btn" id="importBtn" title="Yedekten geri yükle">İçe aktar</button>
     <button class="btn ghost" id="themeBtn" title="Tema">Koyu</button>
@@ -1103,6 +1104,57 @@
   </div>
 </div>
 <div class="kom-ip" id="komIp" hidden></div>
+
+<div class="opt-sheet" id="bmSheet" hidden lang="tr">
+  <div class="opt-bar">
+    <span class="opt-title">Benchmark</span>
+    <div class="bm-fonlar" id="bmFonlar"></div>
+    <div class="search opt-search"><span>⌕</span><input id="bmQ" type="text" placeholder="Ticker / şirket ara" aria-label="Ara" /></div>
+    <span id="bmUpd" class="opt-upd"></span>
+    <button class="btn ghost sm" data-close="bm" title="Prizma'ya dön" style="margin-left:auto">✕ Kapat</button>
+  </div>
+  <div class="opt-secbar" id="bmChips"></div>
+  <div class="opt-body" id="bmBody"></div>
+</div>
+<style>
+.bm-fonlar{display:flex;gap:6px;flex-wrap:wrap}
+.bm-fonlar .opt-chip[disabled]{opacity:.45;cursor:not-allowed}
+#bmChips .sep{width:1px;background:var(--line-cool);margin:0 4px}
+#bmChips .opt-chip .w{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-left:6px}
+#bmChips .opt-chip.on .w{color:var(--accent)}
+.bm-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:16px;margin:12px 0 16px}
+@media (max-width:980px){.bm-top{grid-template-columns:1fr}}
+.bm-box{background:var(--surface);border:1px solid var(--line-cool);border-radius:10px;padding:12px 14px}
+.bm-box h3{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--text)}
+.bm-box .alt{font-size:11.5px;color:var(--muted);line-height:1.5}
+.bm-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.bm-tbl th{font-weight:500;color:var(--muted);text-align:right;padding:5px 8px;border-bottom:1px solid var(--line-cool);white-space:nowrap}
+.bm-tbl th:first-child,.bm-tbl td:first-child{text-align:left}
+.bm-tbl td{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.04);text-align:right;font-family:var(--mono);white-space:nowrap}
+.bm-tbl td:first-child{font-family:var(--sans)}
+.bm-tbl tr.tot td{border-top:1px solid var(--line-cool);font-weight:600}
+.bm-tbl tr.sub td{color:var(--muted)}
+.bm-tbl tr[data-bmc]{cursor:pointer}
+.bm-tbl tr[data-bmc]:hover td{background:rgba(233,165,60,.05)}
+.bm-tbl .nm{font-weight:600}
+.bm-tbl .ad{color:var(--faint);font-size:11px;margin-left:6px}
+.bm-up{color:var(--good)}.bm-dn{color:var(--bad)}.bm-bos{color:var(--faint)}
+.bm-bar{position:relative;height:6px;border-radius:3px;background:var(--ground);min-width:90px}
+.bm-bar i{position:absolute;top:0;bottom:0;border-radius:3px}
+.bm-perf canvas{width:100%;height:170px;display:block}
+.bm-perf .leg{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:6px}
+.bm-perf .leg b{font-family:var(--mono);font-weight:600;color:var(--text)}
+.bm-perf .leg i{display:inline-block;width:10px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.bm-grid{margin-top:4px}
+.bm-card .ch-chart .seczbig-head{white-space:nowrap}
+.bm-fonda{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:10.5px;font-weight:600;border-radius:5px;padding:2px 7px;white-space:nowrap;color:var(--good);background:rgba(127,176,105,.12);border:1px solid rgba(127,176,105,.45)}
+.bm-yok{font-family:var(--mono);font-size:10px;color:var(--faint);border:1px dashed var(--line-cool);border-radius:5px;padding:2px 7px;white-space:nowrap}
+.bm-w{font-family:var(--mono);font-size:9.5px;color:var(--accent);border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin-left:4px;white-space:nowrap}
+.bm-kaynak{font-size:11px;color:var(--faint);margin:8px 0 0 4px}
+.bm-more{display:block;width:100%;margin:6px 0 10px;background:none;border:1px dashed var(--line-cool);color:var(--muted);border-radius:7px;padding:7px;cursor:pointer;font-size:12px}
+.bm-more:hover{color:var(--text);border-color:var(--accent-2)}
+.co.bm-in{box-shadow:inset 3px 0 0 var(--good);padding-left:8px}
+</style>
 
 <style>
 body.viewer #komBtn{display:none !important}
@@ -1572,7 +1624,7 @@ async function writeNow(){
 }
 /* ================= GitHub canlı senkron ================= */
 const GH={user:"laraarin",repo:"sektor-masasi",pubRepo:"prizma-veri",   // pubRepo: ziyaretçilerin okuduğu herkese açık kopya (yayin-esitle iş akışı günceller)
-  branch:"main",dataFile:"sektor-masasi-veri.json",priceFile:"piyasa-verileri.json",newsFile:"haberler.json",regimeFile:"rejim.json",canliFile:"rejim-canli.json",regimeChartFile:"rejim_spx.png",fonFile:"fon_portfoy.json",taramaFile:"sektor-tarama.json",akisFile:"sektor_akis.json",quantFile:"quant.json",raporFiles:{BV1:"bv1-rapor.json",BVD:"bvd-rapor.json"},trHisseFile:"tr-hisse-verileri.json",shortFile:"short-interest.json",optionFile:"option-screening.json",sepetFile:"rotasyon-sepet.json",notesFile:"grafik-notlari.json",komiteFonFile:"komite-fon.json",komiteHisseFile:"komite-hisse.json",kararFile:"komite-kararlari.json"};
+  branch:"main",dataFile:"sektor-masasi-veri.json",priceFile:"piyasa-verileri.json",newsFile:"haberler.json",regimeFile:"rejim.json",canliFile:"rejim-canli.json",regimeChartFile:"rejim_spx.png",fonFile:"fon_portfoy.json",taramaFile:"sektor-tarama.json",akisFile:"sektor_akis.json",quantFile:"quant.json",raporFiles:{BV1:"bv1-rapor.json",BVD:"bvd-rapor.json"},trHisseFile:"tr-hisse-verileri.json",shortFile:"short-interest.json",optionFile:"option-screening.json",sepetFile:"rotasyon-sepet.json",notesFile:"grafik-notlari.json",komiteFonFile:"komite-fon.json",benchmarkFile:"benchmark-veri.json",bmFiyatFile:"benchmark-fiyat.json",komiteHisseFile:"komite-hisse.json",kararFile:"komite-kararlari.json"};
 let ghToken=localStorage.getItem("sm-gh-token")||"";
 // Rol: admin = özel veri deposuna erişen yönetici anahtarı · guest = yalnızca yayın kopyasını okuyan (süreli) misafir anahtarı
 let ghRole=ghToken?(localStorage.getItem("sm-gh-role")==="guest"?"guest":"admin"):"";
@@ -1890,7 +1942,8 @@ async function disconnect(){
 }
 
 /* ---------- market data (read-only feed from Python script) ---------- */
-function ccySym(q){const c=q&&q.ccy;return c==="TRY"?"₺":(c==="EUR"?"€":"$");}
+const CCY_SYM={TRY:"₺",EUR:"€",USD:"$",JPY:"¥",CNY:"¥",GBP:"£",GBp:"p",CHF:"CHF",HKD:"HK$",KRW:"₩",SEK:"kr",NOK:"kr",CAD:"C$",TWD:"NT$",ILS:"₪",AUD:"A$"};
+function ccySym(q){const c=q&&q.ccy;return CCY_SYM[c]||"$";}
 function fmtMC(v,sym){if(!v)return "";sym=sym||"$";const a=Math.abs(v);return fBig(v,sym);}
 async function readPriceFile(){
   const f=await priceHandle.getFile();priceLastMod=f.lastModified;
@@ -1930,7 +1983,7 @@ try{sortPref=JSON.parse(localStorage.getItem("sm-sort")||"{}")||{};}catch(e){sor
 function saveSort(){try{localStorage.setItem("sm-sort",JSON.stringify(sortPref));}catch(e){}}
 const SORT_KEYS=[["manual","Manuel"],["mcap","Piyasa Değeri"],["pe","F/K"],["epsG","HBK Büyümesi"],["chg","Değişim %"],["upside","Hedef Potansiyeli"]];
 function sortDefaultDir(k){return k==="pe"?"asc":"desc";} // F/K'da düşük=ucuz; diğerlerinde yüksek önce
-function quoteOf(t){return (priceData&&priceData.quotes)?priceData.quotes[(t||"").toUpperCase()]:null;}
+function quoteOf(t){const k=(t||"").toUpperCase();return ((priceData&&priceData.quotes)?priceData.quotes[k]:null)||((typeof bmFiyat!=="undefined"&&bmFiyat&&bmFiyat.quotes)?bmFiyat.quotes[k]:null)||null;}
 function sortVal(c,key){
   const q=quoteOf(c.ticker);if(!q)return null;
   const v={mcap:q.marketCap,pe:q.pe,epsG:q.epsG,chg:q.changePct,upside:q.upside}[key];
@@ -2040,7 +2093,7 @@ function drawAxisChart(cv,hist,range){
   const rn=(RANGES.find(r=>r[0]===range)||RANGES[3])[1];
   const closes=hist.c.slice(-rn),dates=hist.d.slice(-rn),n=closes.length;
   if(n<2)return;
-  const csym=ccySym(quoteOf(cv.dataset.spark));
+  const csym=cv.dataset.nosym?"":ccySym(quoteOf(cv.dataset.spark));
   const padL=46,padR=8,padT=8,padB=20;
   const mn=Math.min(...closes),mx=Math.max(...closes),rng=(mx-mn)||1;
   const X=i=>padL+(i/(n-1))*(W-padL-padR);
@@ -5187,6 +5240,266 @@ function komWireKar(b){
     kom.form=eski?y:Object.assign({},y,{id:undefined});   // kayıt başarısız olursa yazılanlar formda kalsın
     komSave(D=>{const i=D.kararlar.findIndex(k=>k.id===y.id);if(i>=0)D.kararlar[i]=y;else D.kararlar.push(y);},"komite kararı").then(ok=>{if(ok)kom.form=null;renderKom();});};
 }
+/* ================= Benchmark (benchmark-veri.json · benchmark-fiyat.json · komite-fon.json) =================
+   Fonların karşılaştırma ölçütleri (KAP / izahname): bileşenler, bileşenlerin üye hisseleri (ana paneldeki
+   sektör kartları gibi), fonda olanlar ve ölçüte göre ağırlık farkı. Ölçüt ve üye verisi herkese açık bilgidir;
+   fon pozisyonları yalnızca yönetici anahtarıyla (komite-fon.json) okunur ve tarayıcıya kaydedilmez. */
+var bmTanim=null, bmFiyat=null, bmErr="", bmBusy=false;
+const bm={fon:"RUT",sel:new Set(),fonda:"hep",q:"",acik:{}};
+const BM_LIMIT=40;   // "Tümü" görünümünde bileşen başına ilk gösterilen üye sayısı
+async function bmOku(f){
+  const r=await ghApi("/contents/"+f+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders({Accept:"application/vnd.github.raw"}),cache:"no-store"});
+  if(!r.ok)throw new Error(f+" okunamadı ("+r.status+")");
+  return JSON.parse(await r.text());
+}
+async function bmLoad(){
+  if(bmBusy)return;bmBusy=true;
+  try{
+    const [t,f]=await Promise.all([bmOku(GH.benchmarkFile),bmOku(GH.bmFiyatFile).catch(()=>null)]);
+    bmTanim=t;bmFiyat=f;bmErr="";
+    if(!bmFiyat)bmErr="Fiyat verisi henüz oluşmadı (benchmark-uret.py bir kez çalışınca görünür).";
+    if(ghReady()&&!komData)await komLoad().catch(()=>{});
+  }catch(e){bmErr=e.message;}
+  finally{bmBusy=false;}
+}
+function openBm(){
+  document.getElementById("bmSheet").hidden=false;renderBm();
+  if(!bmTanim)bmLoad().then(()=>{if(!document.getElementById("bmSheet").hidden)renderBm();});
+}
+function closeBm(){document.getElementById("bmSheet").hidden=true;}
+
+/* ---- veri yardımcıları ---- */
+function bmFon(){return bmTanim&&bmTanim.fonlar?bmTanim.fonlar[bm.fon]:null;}
+function bmBil(){const f=bmFon();return (f&&f.bilesenler)||[];}
+function bmQ(m){return (bmFiyat&&bmFiyat.quotes&&m.y&&bmFiyat.quotes[m.y])||quoteOf(m.t)||null;}
+function bmUyeW(b,m){
+  if(b.tip==="bist"){const a=bmFiyat&&bmFiyat.agirlik&&bmFiyat.agirlik[bm.fon]&&bmFiyat.agirlik[bm.fon][b.id];return a&&m.y?(a[m.y]??null):null;}
+  return m.w;
+}
+const BM_SFX={BIT:".MI",TYO:".T",FRA:".DE",ETR:".DE",EPA:".PA",LON:".L",AMS:".AS",HKG:".HK",SWX:".SW"};
+function bmYahoo(t){t=(t||"").toUpperCase();if(t.includes(":")){const [x,s]=t.split(":");return s+(BM_SFX[x]||"");}return t;}
+let _bmCoMap=null,_bmCoKey="";
+function bmPrizmaCo(m){   // üye Prizma'nın sektör listesinde varsa notu ve sektörü
+  const key=state.sectors.length+":"+state.sectors.reduce((a,s)=>a+s.companies.length,0);
+  if(!_bmCoMap||_bmCoKey!==key){
+    _bmCoMap={};_bmCoKey=key;
+    state.sectors.forEach(s=>s.companies.forEach(c=>{const o={c,sec:s.name};_bmCoMap[(c.ticker||"").toUpperCase()]=o;_bmCoMap[bmYahoo(c.ticker)]=o;}));
+  }
+  return _bmCoMap[(m.y||"").toUpperCase()]||_bmCoMap[(m.t||"").toUpperCase()]||null;
+}
+// Fon pozisyonları (komite-fon.json, son gün): ISIN → ağırlık
+function bmPoz(){
+  if(!komData||!komData.fon||!komData.fon[bm.fon])return null;
+  const F=komData.fon[bm.fon],n=F.gun.length-1,B=F.ftd[n]?F.ftd:F.top;if(!B[n])return null;
+  const L=F.kiymet.map(k=>({k,w:k.tl[n]/B[n]*100})).filter(o=>Math.abs(o.w)>=0.005);
+  const isin={},kod={},pz={};
+  L.forEach(o=>{if(o.k.id)isin[o.k.id]=o;const kd=(o.k.kod||"").split(" ")[0].toUpperCase();kod[kd]=o;if(o.k.p){pz[o.k.p.toUpperCase()]=o;pz[bmYahoo(o.k.p)]=o;}});
+  return {L,isin,kod,pz,gun:F.gun[n]};
+}
+function bmEsle(m,P){
+  if(!P)return null;
+  if(m.isin&&P.isin[m.isin])return P.isin[m.isin];
+  const t=(m.t||"").toUpperCase(),y=(m.y||"").toUpperCase();
+  if(y.endsWith(".IS")&&P.kod[y.slice(0,-3)])return P.kod[y.slice(0,-3)];
+  return P.pz[t]||P.pz[y]||null;
+}
+// Her fon pozisyonu tek bir bileşene atanır: ölçüte katkısı (bileşen ağırlığı × üye ağırlığı) en büyük olana.
+function bmAtama(P){
+  const at=new Map(),uyeSay={};
+  bmBil().forEach(b=>{let s=0;(b.uyeler||[]).forEach(m=>{const o=bmEsle(m,P);if(!o)return;s++;const w=bmUyeW(b,m)||0,sk=b.agirlik*w;const e=at.get(o);if(!e||sk>e.sk)at.set(o,{b:b.id,sk});});uyeSay[b.id]=s;});
+  const top={},dis=[],nakit=[],fon=[];
+  P.L.forEach(o=>{
+    const a=at.get(o);if(a){top[a.b]=(top[a.b]||0)+o.w;return;}
+    const tr=o.k.tur||"",ad=(o.k.ad||"").toUpperCase();
+    if(/Döviz nakdi|Özel sektör borcu|Devlet|Repo|Mevduat/i.test(tr)||ad.includes("PARA PİYASASI"))nakit.push(o);
+    else if(/fonu|Diğer fon/i.test(tr))fon.push(o);
+    else dis.push(o);
+  });
+  const sum=a=>a.reduce((x,o)=>x+o.w,0);
+  const rb=bmBil().find(b=>b.tip==="nakit");if(rb)top[rb.id]=(top[rb.id]||0)+sum(nakit);
+  return {top,uyeSay,dis,nakit,fon,disW:sum(dis),fonW:sum(fon),nakitW:sum(nakit)};
+}
+// TL bazlı seriler (tarih takvimi: USD/TRY serisi); yabancı varlıklar 1 gün gecikmeli eşlenebilir
+function bmFx(){const q=bmFiyat&&bmFiyat.quotes&&bmFiyat.quotes["TRY=X"];return q&&q.hist;}
+function bmAt(h,d,lag){   // d tarihindeki (lag: d'den önceki) son değer
+  if(!h)return null;const D=h.d;let lo=0,hi=D.length-1,k=-1;
+  while(lo<=hi){const m=(lo+hi)>>1;if(lag?D[m]<d:D[m]<=d){k=m;lo=m+1;}else hi=m-1;}
+  return k<0?null:h.c[k];
+}
+function bmTlAt(q,d,lag){
+  if(!q||!q.hist)return null;const v=bmAt(q.hist,d,lag);if(v==null)return null;
+  if(q.ccy==="TRY")return v;if(q.ccy==="USD"){const f=bmAt(bmFx(),d,lag);return f==null?null:v*f;}return v;   // diğer para birimleri yerel (kur verisi yok)
+}
+function bmBilSeri(b,days,lag){   // bileşenin days üzerindeki TL endeks değerleri (ilk gün = 100)
+  const out=new Array(days.length).fill(null);
+  if(b.tip==="nakit"){const g=((bmTanim.repoYillik||38)/100)/365;let v=100;out[0]=v;for(let i=1;i<days.length;i++){v*=1+g*Math.max(1,Math.round((Date.parse(days[i])-Date.parse(days[i-1]))/864e5));out[i]=v;}return out;}
+  if(b.tip==="etf"){const q=bmFiyat.quotes[b.vekil];const v=days.map(d=>bmTlAt(q,d,lag));const b0=v.find(x=>x!=null);return v.map(x=>x==null||!b0?null:x/b0*100);}
+  // bist sepeti: ağırlıklı, günlük zincirleme
+  const U=(b.uyeler||[]).map(m=>({q:bmFiyat.quotes[m.y],w:bmUyeW(b,m)||0})).filter(o=>o.q&&o.w>0);
+  let v=100;out[0]=v;
+  for(let i=1;i<days.length;i++){let s=0,ws=0;U.forEach(o=>{const a=bmAt(o.q.hist,days[i-1]),c=bmAt(o.q.hist,days[i]);if(a&&c){s+=o.w*(c/a-1);ws+=o.w;}});v*=1+(ws?s/ws:0);out[i]=v;}
+  return out;
+}
+function bmGetiri(seri,n){const L=seri.length-1,i=L-n;if(i<0||seri[L]==null||seri[i]==null)return null;return (seri[L]/seri[i]-1)*100;}
+function bmRenk(v,d){if(v==null)return '<span class="bm-bos">—</span>';return `<span class="${v>0.004?"bm-up":(v<-0.004?"bm-dn":"")}">${fPctS(v,d==null?1:d)}</span>`;}
+function bmPuan(v){if(v==null)return '<span class="bm-bos">—</span>';if(Math.abs(v)<0.05)return '<span class="bm-bos">0,0</span>';return `<span class="${v>0?"bm-up":"bm-dn"}">${fSgn(v,1)}</span>`;}
+
+/* ---- ekran ---- */
+function renderBm(){
+  const body=document.getElementById("bmBody"),chips=document.getElementById("bmChips"),fonlar=document.getElementById("bmFonlar"),upd=document.getElementById("bmUpd");
+  if(!bmTanim){chips.innerHTML="";fonlar.innerHTML="";upd.textContent="";body.innerHTML=`<div class="sr-empty">${esc(bmErr||"Yükleniyor…")}</div>`;return;}
+  fonlar.innerHTML=Object.entries(bmTanim.fonlar).map(([k,f])=>{const ok=f.bilesenler&&f.bilesenler.length;return `<button class="opt-chip${bm.fon===k?" on":""}" data-bmf="${esc(k)}" ${ok?"":"disabled"} title="${esc(f.ad||k)}${ok?"":" · yakında"}">${esc(k)}</button>`;}).join("");
+  fonlar.querySelectorAll("[data-bmf]:not([disabled])").forEach(b=>b.onclick=()=>{bm.fon=b.dataset.bmf;bm.sel=new Set();renderBm();});
+  const B=bmBil(),P=ghReady()?bmPoz():null,A=P?bmAtama(P):null;
+  upd.innerHTML=`${bmFiyat?"Fiyat "+esc(fDate((bmFiyat.updated||"").slice(0,10))):""}${P?" · Pozisyon "+esc(fDate(P.gun)):""}`;
+  // bileşen çipleri (ana paneldeki sektör filtreleri gibi)
+  let h=`<button class="opt-chip${bm.sel.size===0?" on":""}" data-bmall="1">Tümü</button>`;
+  h+=B.filter(b=>b.tip!=="nakit").map(b=>`<button class="opt-chip${bm.sel.has(b.id)?" on":""}" data-bmc="${esc(b.id)}" title="${esc(b.ad)}">${esc(b.kisa)}<span class="w">%${fNum(b.agirlik,0)}</span></button>`).join("");
+  if(P)h+=`<span class="sep"></span><button class="opt-chip${bm.sel.has("_DIS")?" on":""}" data-bmc="_DIS" title="Fonda olup ölçütte olmayan pozisyonlar">Ölçüt dışı<span class="w">%${fNum(A.disW,1)}</span></button>`;
+  if(P)h+=`<span class="sep"></span>`+[["hep","Tüm üyeler"],["var","Fonda olanlar"],["yok","Fonda olmayanlar"]].map(o=>`<button class="opt-chip${bm.fonda===o[0]?" on":""}" data-bmfd="${o[0]}">${o[1]}</button>`).join("");
+  chips.innerHTML=h;
+  chips.querySelector("[data-bmall]").onclick=()=>{bm.sel=new Set();renderBm();};
+  chips.querySelectorAll("[data-bmc]").forEach(b=>b.onclick=()=>{const id=b.dataset.bmc;if(bm.sel.has(id))bm.sel.delete(id);else bm.sel.add(id);renderBm();});
+  chips.querySelectorAll("[data-bmfd]").forEach(b=>b.onclick=()=>{bm.fonda=b.dataset.bmfd;renderBm();});
+  const keep=body.scrollTop;
+  body.innerHTML=bmUstHtml(B,P,A)+`<div class="grid bm-grid" id="bmGrid"></div>`;
+  const grid=document.getElementById("bmGrid"),secili=B.filter(b=>b.tip!=="nakit"&&(bm.sel.size===0||bm.sel.has(b.id)));
+  secili.forEach((b,i)=>grid.appendChild(bmKart(b,i,P)));
+  if(P&&(bm.sel.size===0?false:bm.sel.has("_DIS")))grid.appendChild(bmDisKart(A));
+  const tek=(secili.length+(bm.sel.has("_DIS")?1:0))===1;
+  grid.style.gridTemplateColumns=tek?"minmax(0,1fr)":(bm.sel.size===2?"repeat(2,minmax(0,1fr))":"");
+  bmCiz(body);bmWire(body);body.scrollTop=keep;
+}
+function bmUstHtml(B,P,A){
+  const cal=(bmFx()||{}).d||[],days=cal.slice(-253);
+  const rows=B.map(b=>{
+    const s=days.length>1?bmBilSeri(b,days,false):[];
+    const fw=A?(A.top[b.id]||0):null,fark=A?fw-b.agirlik:null;
+    const uyeN=(b.uyeler||[]).length,fondaN=A?(A.uyeSay[b.id]||0):null;
+    const bar=A?`<div class="bm-bar" title="Ölçüt %${fNum(b.agirlik,1)} · Fon %${fNum(fw,1)}"><i style="left:0;width:${Math.min(100,b.agirlik/40*100)}%;background:var(--line-cool)"></i><i style="left:0;width:${Math.min(100,fw/40*100)}%;height:3px;top:1.5px;background:${fark>=0?"var(--good)":"var(--bad)"}"></i></div>`:"";
+    return `<tr${b.tip!=="nakit"?` data-bmc="${esc(b.id)}"`:""}><td><span class="nm">${esc(b.kisa)}</span><span class="ad">${esc(b.ad.length>46?b.ad.slice(0,45)+"…":b.ad)}</span></td>
+      <td>%${fNum(b.agirlik,0)}</td>${A?`<td>%${fNum(fw,1)}</td><td>${bmPuan(fark)}</td><td>${bar}</td><td>${b.tip==="nakit"?"—":fondaN+" / "+uyeN}</td>`:`<td>${b.tip==="nakit"?"—":uyeN}</td>`}
+      <td>${bmRenk(bmGetiri(s,21))}</td><td>${bmRenk(bmGetiri(s,63))}</td><td>${bmRenk(bmGetiri(s,days.length-1))}</td></tr>`;
+  }).join("");
+  const ek=A?`<tr class="sub"><td>Ölçüt dışı hisseler <span class="ad">${A.dis.length} pozisyon</span></td><td>—</td><td>%${fNum(A.disW,1)}</td><td>${bmPuan(A.disW)}</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="sub"><td>Fon payları <span class="ad">${esc(A.fon.map(o=>(o.k.kod||"").split(" ")[0]).join(", "))}</span></td><td>—</td><td>%${fNum(A.fonW,1)}</td><td>${bmPuan(A.fonW)}</td><td></td><td></td><td></td><td></td><td></td></tr>`:"";
+  const tbl=`<div class="bm-box"><h3>${esc(bm.fon)} · karşılaştırma ölçütü</h3>
+    <table class="bm-tbl"><tr><th>Bileşen</th><th>Ölçüt</th>${A?"<th>Fonda</th><th>Fark</th><th></th><th>Fondaki üye</th>":"<th>Üye</th>"}<th>1A</th><th>3A</th><th>1Y</th></tr>${rows}${ek}</table>
+    <div class="alt" style="margin-top:8px">Getiriler TL bazında; yabancı bileşenler vekil ETF'lerle (UFO, BOTZ, ROBT) ölçülür, BIST bileşenleri üye hisselerden hesaplanır, repo yıllık %${fNum(bmTanim.repoYillik||38,0)} varsayımıyla. ${A?"Fondaki ağırlık: her pozisyon ölçüte en çok katkı yaptığı tek bileşene sayılır; nakit, tahvil ve para piyasası fonu repo satırında.":"Fon pozisyonları ve ağırlık farkı yönetici anahtarıyla görünür."}</div></div>`;
+  return `<div class="bm-top">${tbl}${bmPerfHtml(B,P)}</div>`;
+}
+// Fon birim pay fiyatı ve bileşik ölçüt (komite-fon.json penceresi; yabancı bileşenler 1 gün gecikmeli)
+function bmPerf(B){
+  const F=komData&&komData.fon&&komData.fon[bm.fon];if(!F||!F.fiyat||F.fiyat.length<5||!bmFiyat)return null;
+  const days=F.gun,S=B.map(b=>({w:b.agirlik/100,s:bmBilSeri(b,days,b.tip==="etf")}));
+  const bmS=[100];
+  for(let i=1;i<days.length;i++){let r=0;S.forEach(o=>{const a=o.s[i-1],c=o.s[i];if(a&&c)r+=o.w*(c/a-1);});bmS.push(bmS[i-1]*(1+r));}
+  const fon=F.fiyat.map(v=>v/F.fiyat[0]*100);
+  return {days,fon,bm:bmS};
+}
+function bmPerfHtml(B,P){
+  if(!P)return `<div class="bm-box"><h3>Performans</h3><div class="alt">Fonun birim pay fiyatı ve ölçüte göre getirisi yönetici anahtarıyla görünür.</div></div>`;
+  const R=bmPerf(B);if(!R)return `<div class="bm-box"><h3>Performans</h3><div class="alt">Fon fiyat verisi yok.</div></div>`;
+  const n=R.days.length-1,g=(s,k)=>(s[n]/s[Math.max(0,n-k)]-1)*100;
+  const f=g(R.fon,n),b=g(R.bm,n);
+  return `<div class="bm-box bm-perf"><h3>Performans · ${esc(fDate(R.days[0]))} – ${esc(fDate(R.days[n]))}</h3>
+    <canvas id="bmPerfCv" width="560" height="170"></canvas>
+    <div class="leg"><span><i style="background:var(--text)"></i>${esc(bm.fon)} <b>${fPctS(f,1)}</b></span><span><i style="background:var(--accent)"></i>Ölçüt <b>${fPctS(b,1)}</b></span><span>Fark <b>${fSgn(f-b,1)}</b> puan</span>
+    <span>1 ay: ${esc(bm.fon)} ${bmRenk(g(R.fon,21))} · ölçüt ${bmRenk(g(R.bm,21))}</span></div>
+    <div class="alt" style="margin-top:6px">Fon getirisi yönetim ücreti sonrası (yıllık ~%2,5); ölçüt ücretsiz endeks getirisi.</div></div>`;
+}
+function bmKart(b,i,P){
+  const card=document.createElement("div");card.className="card bm-card";
+  let U=(b.uyeler||[]).map(m=>({m,w:bmUyeW(b,m),o:bmEsle(m,P),q:bmQ(m)}));
+  U.sort((a,c)=>((c.o?c.o.w*1000:0)+(c.w||0))-((a.o?a.o.w*1000:0)+(a.w||0)));   // önce fondakiler, sonra endeks ağırlığı
+  const fondaN=U.filter(u=>u.o).length,fondaW=U.reduce((s,u)=>s+(u.o?u.o.w:0),0);
+  const q=bm.q.trim().toUpperCase();
+  let G=U.filter(u=>(bm.fonda==="hep"||(bm.fonda==="var")===!!u.o)&&(!q||(u.m.t||"").toUpperCase().includes(q)||(u.m.ad||"").toUpperCase().includes(q)||((u.q&&u.q.name)||"").toUpperCase().includes(q)));
+  const tek=bm.sel.size===1,limit=(tek||bm.acik[b.id]||q)?G.length:BM_LIMIT,gizli=G.length-limit;
+  G=G.slice(0,limit);
+  const vq=b.vekil&&bmFiyat&&bmFiyat.quotes[b.vekil];
+  const chart=`<div class="seczbig-wrap"><div class="seczbig-head">${b.vekil?esc(b.vekil)+" · 1 yıl":"Sepet · 1 yıl (TL)"} ${vq&&vq.changePct!=null?bmRenk(vq.changePct,2):""}</div><canvas class="seczbig" data-bmkart="${esc(b.id)}" width="${tek?320:160}" height="${tek?150:100}"></canvas></div>`;
+  const stats=`<div class="sec-stats">Ölçüt ağırlığı <b>%${fNum(b.agirlik,0)}</b> <span class="dim">· ${(b.uyeler||[]).length} üye${P?` · fonda ${fondaN} üye, fon ağırlığı %${fNum(fondaW,1)}`:""}</span></div>`;
+  card.innerHTML=`<div class="card-head"><div class="ch-row"><div class="ch-main"><div class="card-top"><span class="idx">${String(i+1).padStart(2,"0")}</span><h2>${esc(b.kisa)} · ${esc(b.ad)}</h2></div>
+      <p class="thesis">${esc(b.aciklama||"")}</p>${stats}<div class="bm-kaynak">${esc(b.kaynak||"")}</div></div><div class="ch-chart">${chart}</div></div></div>
+    <div class="card-body">${G.length?G.map(u=>bmSatir(u,tek,P)).join(""):'<div class="empty-note">Bu filtrede üye yok.</div>'}${gizli>0?`<button class="bm-more" data-bmacik="${esc(b.id)}">+ ${gizli} üye daha</button>`:""}</div>`;
+  return card;
+}
+function bmSatir(u,tek,P){
+  const m=u.m,q=u.q,pc=bmPrizmaCo(m),T=esc(m.t||m.y||"—"),ana=!!histOf(pc?pc.c.ticker:m.t);
+  const hist=q&&q.hist&&q.hist.c&&q.hist.c.length>1?q.hist:null;
+  let px="";if(q&&q.price!=null){const c=q.changePct;px=`<span class="px">${fMoney(q.price,2,ccySym(q))}${c!=null?` <span class="chg ${c>0?"up":(c<0?"down":"")}">${fPctS(c,2)}</span>`:""}</span>`;}
+  const met=[];if(q){if(q.pe!=null)met.push(`<span class="m">F/K <b>${fNum(q.pe,1)}</b></span>`);if(q.fwdPe!=null)met.push(`<span class="m">İleri F/K <b>${fNum(q.fwdPe,1)}</b></span>`);
+    if(q.upside!=null)met.push(`<span class="m">Hedef <span class="chg ${q.upside>0?"up":"down"}">${fPctS(q.upside,0)}</span></span>`);
+    if(hist&&hist.c.length>200){const c=hist.c,r=(c[c.length-1]/c[Math.max(0,c.length-253)]-1)*100;met.push(`<span class="m">1Y <span class="chg ${r>0?"up":"down"}">${fPctS(r,0)}</span></span>`);}}
+  const metrics=met.length?`<div class="metrics">${met.join("")}</div>`:"";
+  const ad=(pc&&pc.c.name)||m.ad||(q&&q.name)||"";
+  const mc=q&&q.marketCap?`<span class="mc-tag" title="Piyasa değeri${q.capTahmini?" (tahmini)":""}">${fmtMC(q.marketCap,ccySym(q))}${q.capTahmini?"~":""}</span>`:"";
+  const wTag=u.w!=null?`<span class="bm-w" title="Endeksteki ağırlık">endeks %${fNum(u.w,u.w<1?2:1)}</span>`:"";
+  const secTag=pc?`<span class="size-tag" title="Prizma sektörü">${esc(pc.sec)}</span>`:"";
+  const not=(pc&&pc.c.note)||(q&&q.summary)||"";
+  const fonda=P?(u.o?`<span class="bm-fonda" title="${esc(bm.fon)} fonunda, ${esc(u.o.k.kod)}">✓ Fonda %${fNum(u.o.w,2)}</span>`:`<span class="bm-yok">Fonda yok</span>`):"";
+  const tkr=`<span class="tkr${hist?" live":""}"${ana?` data-chart="${esc(pc?pc.c.ticker:m.t)}"`:""}>${T}</span>`;
+  const key=esc(m.y||m.t||"");
+  if(tek){
+    const ir=inlineRange[(m.y||"").toUpperCase()]||"6A";
+    const chart=hist?`<div class="cochart-wrap"><div class="irange">${RANGES.map(r=>`<button class="ir ${ir===r[0]?"on":""}" data-bmir="${r[0]}" data-k="${key}">${r[0]}</button>`).join("")}</div><canvas class="cochart" data-spark="${key}" data-bmk="${key}" width="280" height="200"></canvas></div>`:`<div class="cochart-wrap"><div class="cochart noh">grafik yok</div></div>`;
+    return `<div class="co cofx${u.o?" bm-in":""}"><div class="cofx-fin"><div class="cofx-id">${tkr}${px}</div>${metrics}<div class="cofx-cv">${fonda}</div></div>
+      <div class="cofx-text"><div class="cofx-name">${esc(ad)} ${wTag}${mc}${secTag}</div>${not?`<div class="note">${esc(not)}</div>`:""}</div>${chart}</div>`;
+  }
+  return `<div class="co${u.o?" bm-in":""}"><div class="co-id">${tkr}${px}${metrics}${hist?`<canvas class="spark" data-bmsp="${key}" width="150" height="36"></canvas>`:""}</div>
+    <div class="co-right">${fonda}</div>
+    <div class="meta"><div class="nm">${esc(ad)} ${wTag}${mc}${secTag}</div>${not?`<div class="note">${esc(not.length>240?not.slice(0,239)+"…":not)}</div>`:""}</div></div>`;
+}
+function bmDisKart(A){
+  const card=document.createElement("div");card.className="card bm-card bm-dis";
+  const L=[...A.dis].sort((a,b)=>b.w-a.w);
+  card.innerHTML=`<div class="card-head"><div class="card-top"><span class="idx">—</span><h2>Ölçüt dışı pozisyonlar</h2></div>
+    <p class="thesis">${esc(bm.fon)} fonunda olup ölçütün hiçbir bileşeninde yer almayan hisseler. Ölçüte göre en büyük aktif pozisyonlar bunlardır.</p>
+    <div class="sec-stats">Toplam <b>%${fNum(A.disW,1)}</b> <span class="dim">· ${L.length} pozisyon</span></div></div>
+    <div class="card-body">${L.map(o=>{const k=o.k,p=k.p||(k.kod||"").split(" ")[0],q=quoteOf(p),hist=q&&q.hist&&q.hist.c&&q.hist.c.length>1?q.hist:null;
+      const c=q&&q.changePct;const px=q&&q.price!=null?`<span class="px">${fMoney(q.price,2,ccySym(q))}${c!=null?` <span class="chg ${c>0?"up":(c<0?"down":"")}">${fPctS(c,2)}</span>`:""}</span>`:"";
+      return `<div class="co bm-in"><div class="co-id"><span class="tkr${hist?" live":""}"${hist?` data-chart="${esc(p)}"`:""}>${esc((k.kod||"").split(" ")[0])}</span>${px}${hist?`<canvas class="spark" data-bmsp="${esc(p.toUpperCase())}" width="150" height="36"></canvas>`:""}</div>
+        <div class="co-right"><span class="bm-fonda">✓ Fonda %${fNum(o.w,2)}</span></div>
+        <div class="meta"><div class="nm">${esc(((bmPrizmaCo({t:p,y:bmYahoo(p)})||{}).c||{}).name||k.ad||"")} ${k.sek?`<span class="size-tag">${esc(k.sek)}</span>`:""}</div></div></div>`;}).join("")||'<div class="empty-note">Yok.</div>'}</div>`;
+  return card;
+}
+function bmCiz(root){
+  root.querySelectorAll("canvas[data-bmsp]").forEach(cv=>{const q=quoteOf(cv.dataset.bmsp);if(q&&q.hist)drawSeries(cv,q.hist.c.slice(-126),{lw:1.3,pad:2});});
+  root.querySelectorAll("canvas[data-bmk]").forEach(cv=>{const q=quoteOf(cv.dataset.bmk);if(q&&q.hist)drawAxisChart(cv,q.hist,inlineRange[cv.dataset.bmk]||"6A");});
+  const cal=(bmFx()||{}).d||[],days=cal.slice(-253);
+  root.querySelectorAll("canvas[data-bmkart]").forEach(cv=>{
+    const b=bmBil().find(x=>x.id===cv.dataset.bmkart);if(!b)return;
+    if(b.tip==="etf"){const q=bmFiyat&&bmFiyat.quotes[b.vekil];if(q&&q.hist){cv.dataset.spark=b.vekil;drawAxisChart(cv,q.hist,"1Y");}return;}
+    cv.dataset.nosym="1";const s=bmBilSeri(b,days,false);drawAxisChart(cv,{d:days,c:s.map(v=>v==null?100:v)},"1Y");
+  });
+  const pc=document.getElementById("bmPerfCv");
+  if(pc){const R=bmPerf(bmBil());if(R)bmPerfCiz(pc,R);}
+}
+function bmPerfCiz(cv,R){
+  const ctx=cv.getContext("2d"),W=cv.width=cv.clientWidth*(window.devicePixelRatio||1)||560,H=cv.height=170*(window.devicePixelRatio||1);
+  const dpr=window.devicePixelRatio||1;ctx.clearRect(0,0,W,H);
+  const all=R.fon.concat(R.bm),mn=Math.min(...all),mx=Math.max(...all),rng=(mx-mn)||1,n=R.days.length;
+  const pL=38*dpr,pR=8*dpr,pT=8*dpr,pB=18*dpr,X=i=>pL+i/(n-1)*(W-pL-pR),Y=v=>pT+(1-(v-mn)/rng)*(H-pT-pB);
+  const css=getComputedStyle(document.documentElement);
+  ctx.font=`${10*dpr}px ui-monospace,monospace`;ctx.fillStyle=css.getPropertyValue("--faint")||"#888";ctx.strokeStyle=css.getPropertyValue("--line-cool")||"#333";ctx.lineWidth=1;
+  [mn,(mn+mx)/2,mx].forEach(v=>{ctx.beginPath();ctx.moveTo(pL,Y(v));ctx.lineTo(W-pR,Y(v));ctx.stroke();ctx.fillText(fSgn(v-100,0)+"%",2,Y(v)+3*dpr);});
+  ctx.fillText(fDate(R.days[0]),pL,H-4*dpr);const e=fDate(R.days[n-1]);ctx.fillText(e,W-pR-ctx.measureText(e).width,H-4*dpr);
+  const ln=(s,c,w)=>{ctx.beginPath();s.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));ctx.strokeStyle=c;ctx.lineWidth=w*dpr;ctx.stroke();};
+  ln(R.bm,(css.getPropertyValue("--accent")||"#E9A53C").trim(),1.6);ln(R.fon,(css.getPropertyValue("--text")||"#ddd").trim(),2);
+}
+function bmWire(root){
+  root.querySelectorAll("tr[data-bmc]").forEach(tr=>tr.onclick=()=>{bm.sel=new Set([tr.dataset.bmc]);renderBm();document.getElementById("bmBody").scrollTop=0;});
+  root.querySelectorAll("[data-bmacik]").forEach(b=>b.onclick=()=>{bm.acik[b.dataset.bmacik]=true;renderBm();});
+  root.querySelectorAll("[data-chart]").forEach(b=>b.onclick=e=>{e.stopPropagation();openChart(b.dataset.chart);});
+  root.querySelectorAll("[data-bmir]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;inlineRange[k]=b.dataset.bmir;const w=b.closest(".cochart-wrap");w.querySelectorAll("[data-bmir]").forEach(x=>x.classList.toggle("on",x===b));const cv=w.querySelector("canvas");const q=quoteOf(k);if(cv&&q&&q.hist)drawAxisChart(cv,q.hist,b.dataset.bmir);});
+}
+document.getElementById("bmBtn").onclick=openBm;
+document.querySelectorAll('[data-close="bm"]').forEach(el=>el.onclick=closeBm);
+document.getElementById("bmQ").oninput=e=>{bm.q=e.target.value;clearTimeout(window._bmQt);window._bmQt=setTimeout(renderBm,180);};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.getElementById("bmSheet").hidden&&document.getElementById("chartModal").hidden)closeBm();});
+window.addEventListener("resize",()=>{clearTimeout(window._bmRz);window._bmRz=setTimeout(()=>{if(!document.getElementById("bmSheet").hidden&&bmTanim)renderBm();},200);});
+
 document.getElementById("komBtn").onclick=openKom;
 document.querySelectorAll('[data-close="kom"]').forEach(el=>el.onclick=closeKom);
 document.querySelectorAll('[data-close="komd"]').forEach(el=>el.onclick=()=>{document.getElementById("komDet").hidden=true;document.getElementById("komIp").hidden=true;});
