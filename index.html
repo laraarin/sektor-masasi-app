@@ -5308,6 +5308,8 @@ function bmEsle(m,P){
 function bmAtama(P){
   const at=new Map(),uyeSay={};
   bmBil().forEach(b=>{let s=0;(b.uyeler||[]).forEach(m=>{const o=bmEsle(m,P);if(!o)return;s++;const w=bmUyeW(b,m)||0,sk=b.agirlik*w;const e=at.get(o);if(!e||sk>e.sk)at.set(o,{b:b.id,sk});});uyeSay[b.id]=s;});
+  // fonun doğrudan tuttuğu vekil ETF (ör. REMX) o bileşenin birebir karşılığıdır
+  bmBil().forEach(b=>{if(b.tip!=="etf"||!b.vekil)return;const o=P.kod[b.vekil.toUpperCase()]||bmEsle({t:b.vekil,y:b.vekil},P);if(o)at.set(o,{b:b.id,sk:1e9});});
   const top={},dis=[],nakit=[],fon=[];
   P.L.forEach(o=>{
     const a=at.get(o);if(a){top[a.b]=(top[a.b]||0)+o.w;return;}
