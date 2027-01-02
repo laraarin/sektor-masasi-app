@@ -5311,7 +5311,7 @@ function bmAtama(P){
   P.L.forEach(o=>{
     const a=at.get(o);if(a){top[a.b]=(top[a.b]||0)+o.w;return;}
     const tr=o.k.tur||"",ad=(o.k.ad||"").toUpperCase();
-    if(/Döviz nakdi|Özel sektör borcu|Devlet|Repo|Mevduat/i.test(tr)||ad.includes("PARA PİYASASI"))nakit.push(o);
+    if(/nakdi|borcu|Devlet|Repo|Mevduat|Katılım|Kira sertifika|Sukuk|Tahvil|Bono/i.test(tr)||ad.includes("PARA PİYASASI"))nakit.push(o);
     else if(/fonu|Diğer fon/i.test(tr))fon.push(o);
     else dis.push(o);
   });
@@ -5332,7 +5332,7 @@ function bmTlAt(q,d,lag){
 }
 function bmBilSeri(b,days,lag){   // bileşenin days üzerindeki TL endeks değerleri (ilk gün = 100)
   const out=new Array(days.length).fill(null);
-  if(b.tip==="nakit"){const g=((bmTanim.repoYillik||38)/100)/365;let v=100;out[0]=v;for(let i=1;i<days.length;i++){v*=1+g*Math.max(1,Math.round((Date.parse(days[i])-Date.parse(days[i-1]))/864e5));out[i]=v;}return out;}
+  if(b.tip==="nakit"){const g=((b.yillik||bmTanim.repoYillik||38)/100)/365;let v=100;out[0]=v;for(let i=1;i<days.length;i++){v*=1+g*Math.max(1,Math.round((Date.parse(days[i])-Date.parse(days[i-1]))/864e5));out[i]=v;}return out;}
   if(b.tip==="etf"){const q=bmFiyat.quotes[b.vekil];const v=days.map(d=>bmTlAt(q,d,lag));const b0=v.find(x=>x!=null);return v.map(x=>x==null||!b0?null:x/b0*100);}
   // bist sepeti: ağırlıklı, günlük zincirleme
   const U=(b.uyeler||[]).map(m=>({q:bmFiyat.quotes[m.y],w:bmUyeW(b,m)||0})).filter(o=>o.q&&o.w>0);
@@ -5371,6 +5371,7 @@ function renderBm(){
   bmCiz(body);bmWire(body);body.scrollTop=keep;
 }
 function bmUstHtml(B,P,A){
+  const nb=B.find(b=>b.tip==="nakit");
   const cal=(bmFx()||{}).d||[],days=cal.slice(-253);
   const rows=B.map(b=>{
     const s=days.length>1?bmBilSeri(b,days,false):[];
@@ -5385,7 +5386,7 @@ function bmUstHtml(B,P,A){
     <tr class="sub"><td>Fon payları <span class="ad">${esc(A.fon.map(o=>(o.k.kod||"").split(" ")[0]).join(", "))}</span></td><td>—</td><td>%${fNum(A.fonW,1)}</td><td>${bmPuan(A.fonW)}</td><td></td><td></td><td></td><td></td><td></td></tr>`:"";
   const tbl=`<div class="bm-box"><h3>${esc(bm.fon)} · karşılaştırma ölçütü</h3>
     <table class="bm-tbl"><tr><th>Bileşen</th><th>Ölçüt</th>${A?"<th>Fonda</th><th>Fark</th><th></th><th>Fondaki üye</th>":"<th>Üye</th>"}<th>1A</th><th>3A</th><th>1Y</th></tr>${rows}${ek}</table>
-    <div class="alt" style="margin-top:8px">Getiriler TL bazında; yabancı bileşenler vekil ETF'lerle (UFO, BOTZ, ROBT) ölçülür, BIST bileşenleri üye hisselerden hesaplanır, repo yıllık %${fNum(bmTanim.repoYillik||38,0)} varsayımıyla. ${A?"Fondaki ağırlık: her pozisyon ölçüte en çok katkı yaptığı tek bileşene sayılır; nakit, tahvil ve para piyasası fonu repo satırında.":"Fon pozisyonları ve ağırlık farkı yönetici anahtarıyla görünür."}</div></div>`;
+    <div class="alt" style="margin-top:8px">Getiriler TL bazında; yabancı bileşenler vekil ETF'lerle (${esc(B.filter(b=>b.vekil).map(b=>b.vekil).join(", "))}) ölçülür, BIST bileşenleri üye hisselerden hesaplanır${nb?`, ${esc(nb.kisa.toLowerCase())} yıllık %${fNum(nb.yillik||bmTanim.repoYillik||38,0)} varsayımıyla`:""}. ${A?`Fondaki ağırlık: her pozisyon ölçüte en çok katkı yaptığı tek bileşene sayılır; nakit, tahvil ve para piyasası fonu ${esc(nb?nb.kisa:"nakit")} satırında.`:"Fon pozisyonları ve ağırlık farkı yönetici anahtarıyla görünür."}</div></div>`;
   return `<div class="bm-top">${tbl}${bmPerfHtml(B,P)}</div>`;
 }
 // Fon birim pay fiyatı ve bileşik ölçüt (komite-fon.json penceresi; yabancı bileşenler 1 gün gecikmeli)
@@ -5406,7 +5407,7 @@ function bmPerfHtml(B,P){
     <canvas id="bmPerfCv" width="560" height="170"></canvas>
     <div class="leg"><span><i style="background:var(--text)"></i>${esc(bm.fon)} <b>${fPctS(f,1)}</b></span><span><i style="background:var(--accent)"></i>Ölçüt <b>${fPctS(b,1)}</b></span><span>Fark <b>${fSgn(f-b,1)}</b> puan</span>
     <span>1 ay: ${esc(bm.fon)} ${bmRenk(g(R.fon,21))} · ölçüt ${bmRenk(g(R.bm,21))}</span></div>
-    <div class="alt" style="margin-top:6px">Fon getirisi yönetim ücreti sonrası (yıllık ~%2,5); ölçüt ücretsiz endeks getirisi.</div></div>`;
+    <div class="alt" style="margin-top:6px">Fon getirisi yönetim ücreti sonrası; ölçüt ücretsiz endeks getirisi.</div></div>`;
 }
 function bmKart(b,i,P){
   const card=document.createElement("div");card.className="card bm-card";
